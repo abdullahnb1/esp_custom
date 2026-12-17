@@ -1,65 +1,53 @@
-# Component Selection and Technical Specifications
+# Component Selection and Technical Specifications (v2)
 
-Technical specifications for the primary ICs and power architecture of the **Little Daisies Custom ESP32 Robotics HAT (`esp_custom`)**.
-
----
-
-## 1. 9-DOF Absolute Orientation IMU (`U9`): Bosch **BNO055**
-* **Package:** `Package_LGA:LGA-28_5.2x3.8mm_P0.5mm`
-* **Type:** Intelligent 9-axis sensor (3-axis accelerometer, 3-axis gyroscope, 3-axis magnetometer + Cortex-M0+ sensor fusion).
-* **Supply Rail:** `+3V3_SENS` (from `U8` MAX6793 OUT1) with `C21`, `C22` (`100 nF`) decoupling and `C23` (`100 nF`) on `CAP` (pin 9).
-* **Interface:** I2C (`PS0 = GND`, `PS1 = GND`), 7-bit address **`0x28`** (`COM3 = GND`).
-* **Connections:**
-  * `COM1` (pin 19) → `SDA` (ESP32 GPIO21)
-  * `COM0` (pin 20) → `SCL` (ESP32 GPIO22)
-  * `INT` (pin 14) → `IMU_INT` (ESP32 GPIO36 / `SENSOR_VP`)
-  * `~RESET` (pin 11) → `BNO_NRST` (driven by `U8` MAX6793 `~RESET`, 10 kΩ pull-up `R28`)
-  * `~BOOT_LOAD_PIN` (pin 4) → 10 kΩ pull-up `R27` to `+3V3_SENS`
+Technical specifications for all primary ICs, power regulators, motor drivers, communication transceivers, and UI components on the **Little Daisies Dual-MCU Robotics HAT v2 (`esp_custom`)**.
 
 ---
 
-## 2. High-Voltage Dual LDO & Supervisor (`U8`): ADI **MAX6793TPSD2+T**
-* **Package:** `Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm`
-* **Input Range:** 5 V – 72 V (`+12V` battery rail, `C16` `1 µF` bypass).
-* **Regulated Outputs:**
-  * **OUT1 (`+3V3_SENS`):** Fixed `+3.3 V` (`SET1 = GND`), 150 mA max, `C17` (`10 µF` 0805) — dedicated low-noise rail for `BNO055` and `INA3221`.
-  * **OUT2 (`+5V_AUX`):** Fixed `+5.0 V`, 150 mA max, `C18` (`10 µF` 0805) — clean auxiliary 5 V rail.
-* **Supervisory Features:**
-  * Active-low push-pull `~RESET` (pin 8) connected to `BNO_NRST` (87.5% reset threshold on OUT1).
-  * Power-Fail Comparator (`PFI` pin 16) monitoring `+12V` via `R30` (`100 kΩ`) / `R31` (`15 kΩ`) → triggers `~PFO` (`PWR_FAIL_N`, `R32` 10 kΩ pull-up) below ~9.44 V.
-  * Watchdog disabled by default (`WD-DIS = GND`, `WDI = GND`); `CSWT`, `CSRT`, `~HOLD` tied to `+3V3_SENS`.
+## 1. Dual Microcontrollers (`U3`, `U11`, `U12`)
+* **Motion & Wireless MCU (`U3`): Espressif `ESP32-WROOM-32E`** (`F.Cu`)
+  * Dual-core Xtensa LX6, 2.4 GHz Wi-Fi + Bluetooth/BLE, dedicated PCB antenna keepout zone on all 4 layers.
+  * Dedicated to real-time motor control (`TB6612FNG` DC motors, `TMC2209-LA` stepper, 4× RC servos) and USB-C programming (`CH340G`).
+* **Comms, Sensor & UI MCU (`U11`): Raspberry Pi `RP2040`** (`QFN-56-1EP_7x7mm_P0.4mm`, `F.Cu`)
+  * Dual-core ARM Cortex-M0+ (133 MHz), 264 KB SRAM, 2× UART, 2× SPI, 2× I2C, 8× PIO state machines, 12 MHz crystal (`Y2`), internal 1.1V LDO (`RP_1V1`), tactile `BOOTSEL` switch (`SW3`).
+  * **External QSPI Flash (`U12`): Winbond `W25Q16JVSS`** (`SOIC-8`, 16 Mbit / 2 MB, `F.Cu`).
 
 ---
 
-## 3. Triple-Channel Power Monitor (`U10`): TI **INA3221**
-* **Package:** `Package_DFN_QFN:Texas_RGV0016A_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm`
-* **Supply Rail:** `+3V3_SENS` (`VS` pin 4, `VPU` pin 16, `C24` `100 nF` bypass).
-* **Interface:** I2C (`A0 = GND`, 7-bit address **`0x40`**), shared on ESP32 GPIO21/GPIO22.
-* **Channels (all `10 mΩ` 1206 shunts):**
-  * **CH1 (`R24`):** `+12V_IN` → `+12V` (total battery input voltage & current)
-  * **CH2 (`R25`):** `+5V_BUCK` → `+5V` (5 V buck converter output voltage & current)
-  * **CH3 (`R26`):** `+3V3_REG` → `+3V3` (3.3 V LDO output voltage & current)
-* **Alerts:** `WARNING` (pin 8) & `CRITICAL` (pin 9) wired-OR to `BMS_ALERT` (`R29` 10 kΩ pull-up) → ESP32 GPIO39 (`SENSOR_VN`).
+## 2. NEMA Stepper & Dual DC Motor Drivers (`U13`, `U6` — Bottom Thermal Pad Zone)
+* **NEMA Stepper Motor Driver (`U13`): Trinamic `TMC2209-LA`** (`QFN-28-1EP_5x5mm_P0.5mm`, `B.Cu`)
+  * Up to 2.0 A RMS (2.8 A peak), 4.75 V – 29 V (`+12V` VM), 256 microstepping interpolation, StealthChop2 silent operation, SpreadCycle, StallGuard4 (`STEP_DIAG` → ESP32 GPIO22), single-wire UART (`STEP_UART` → ESP32 GPIO21).
+  * `STEP` (ESP32 GPIO18), `DIR` (ESP32 GPIO19), `STEP_EN` (ESP32 GPIO23), dual `0.11 Ω` sense resistors (`BRA`/`BRB`), charge-pump caps (`CPO`/`CPI`/`VCP`), `5VOUT` bypass, and 4-pin **JST XH 2.50 mm** output (`J27`).
+* **Dual DC Motor Driver (`U6`): Toshiba `TB6612FNG`** (`SSOP-24`, `B.Cu`)
+  * Dual H-bridge (`+12V` VM), 1.2 A continuous / 3.2 A peak per channel, driving `J15` (Motor A) and `J10` (Motor B), with ESP32-controlled `MOTOR_STBY` (GPIO5).
 
 ---
 
-## 4. Main Power Converters (`U4`, `U2`)
-* **5 V Buck Converter (`U4`, LM2596S-5, TO-263-5):** Converts `+12V` to `+5V_BUCK` (3 A) using `L1` (`33 µH`), `D2` (`SS34` SMA Schottky), `C19` (`22 µF` 1206 input), `C20` (`22 µF` 1206 output), and `C25` (`100 nF`).
-* **3.3 V Main LDO (`U2`, AMS1117-3.3, SOT-223):** Converts `+5V` to `+3V3_REG` (800 mA) for ESP32-WROOM-32E, TB6612FNG logic, level shifters, and Raspberry Pi HAT header.
+## 3. Industrial Serial Converters with Horizontal JST GH 1.25 mm Connectors (`U14`–`U17`, `J23`–`J25`)
+* **CAN-to-Serial (`U14`, `U15`, `J23`, `F.Cu`):**
+  * **Controller (`U14`): Microchip `MCP2515-I/ST`** (`TSSOP-20`) — CAN 2.0B controller on `RP2040` SPI0 (`CAN_SCK/MOSI/MISO/CS/INT`) with external 8 MHz crystal (`Y3`).
+  * **Transceiver (`U15`): TI `SN65HVD230`** (`SOIC-8`) — 3.3V CAN bus transceiver with `120 Ω` bus termination.
+  * **Connector (`J23`):** JST GH 4-pin horizontal SMD (`SM04B-GHS-TB`, 1.25 mm pitch) — `+5V`, `CANH`, `CANL`, `GND`.
+* **RS485-to-Serial (`U16`, `J24`, `F.Cu`):**
+  * **Transceiver (`U16`): Maxim/ADI `MAX3485`** (`SOIC-8`) — 3.3V low-power 10 Mbps half-duplex RS485 transceiver on `RP2040` UART1 (`RS485_TX/RX/DE`), `120 Ω` termination and fail-safe biasing resistors.
+  * **Connector (`J24`):** JST GH 4-pin horizontal SMD (`SM04B-GHS-TB`, 1.25 mm pitch) — `+5V`, `RS485_A`, `RS485_B`, `GND`.
+* **TTL-to-Serial (`U17`, `J25`, `F.Cu`):**
+  * **Level Shifter (`U17`): TI `TXS0102DCU`** (`VSSOP-8`) — 2-bit auto-direction 3.3V ↔ 5V bidirectional voltage translator on `RP2040` (`TTL_TX`/`TTL_RX`).
+  * **Connector (`J25`):** JST GH 4-pin horizontal SMD (`SM04B-GHS-TB`, 1.25 mm pitch) — `+5V`, `TTL_TX_5V`, `TTL_RX_5V`, `GND`.
 
 ---
 
-## 5. Dual DC Motor Driver (`U6`): Toshiba **TB6612FNG**
-* **Package:** `Package_SO:SSOP-24_5.3x8.2mm_P0.65mm`
-* **Motor Power (`VM`):** `+12V` (`C11` `10 µF/50 V` electrolytic + `C12` `100 nF`).
-* **Control Pins:** `AIN1` (GPIO16), `AIN2` (GPIO17), `PWMA` (GPIO4), `BIN1` (GPIO2 + `R7` 10 kΩ pull-down), `BIN2` (GPIO15), `PWMB` (GPIO27), `STBY` (`R11` 10 kΩ pull-up to `+3V3`).
-* **Outputs:** `J15` (`DC_A+`/`DC_A-`), `J10` (`DC_B-`/`DC_B+`).
+## 4. Onboard User Interface (`J26`, `D3`–`D8`, `SW1`–`SW3`)
+* **Onboard OLED Socket (`J26`, `F.Cu`):** 1×4 2.54 mm female header (`GND`, `+3V3`, `SCL`, `SDA`) for standard 0.91" 128×32 SSD1306 I2C OLED modules.
+* **RGB Status Bar (`D3`–`D6`, `F.Cu`):** 4× `WS2812B-2020` addressable RGB LEDs arranged horizontally at `3.1 mm` pitch directly under the OLED, driven by `RP2040` GPIO25 through a 330 Ω series resistor (`R48`).
+* **Power Indicators (`D7`, `D8`, `F.Cu`):** Dedicated `+3V3` green SMD LED (`D7`) and `+5V` amber SMD LED (`D8`).
+* **Buttons (`SW1`–`SW3`, `F.Cu`):** SMD tactile `ESP RST` (`SW1`), `ESP BOOT` (`SW2`), and `RP2040 BOOTSEL` (`SW3`).
 
 ---
 
-## 6. Interfaces, Level Shifters & Buttons
-* **USB-C & UART (`J1`, `U1`, `U5`, `Y1`):** CH340G + 12 MHz crystal + USBLC6-2SC6 ESD + 5.1 kΩ CC1/CC2 pull-downs (`R1`, `R2`).
-* **Level Shifters (`Q3`–`Q8`, BSS138):** 4× SPI (`J11`) and 2× I2C (`J14`) channels translating between `+3V3` and `+XV` (selectable 3.3 V / 5 V via `J12`).
-* **Servos & Analog (`J2`–`J9`):** 4× 3-pin servo headers (`SERVO_1`–`SERVO_4`) and 4× 3-pin ADC/DAC sockets (`ADC_1`, `ADC_2`, `DAC_1`, `DAC_2`).
-* **Raspberry Pi 4 Header (`J13`):** 2×20 HAT connector providing `+3V3`, `+5V`, and `GND`.
-* **Buttons (`SW1`, `SW2`):** SMD tactile `EN` (Reset) and `BOOT` (GPIO0) buttons with RC debounce/delay networks.
+## 5. Sensors, Power Architecture & Bottom Thermal-Pad Zone (`U8`–`U10`, `U4`, `U2`)
+* **9-DOF IMU (`U9`): Bosch `BNO055`** (`LGA-28`, `F.Cu`) — I2C address `0x28`, powered by isolated `+3V3_SENS`, `IMU_INT` → `RP2040` GPIO14, `BNO_NRST` supervised by `U8`.
+* **3-Channel Power Monitor (`U10`): TI `INA3221`** (`VQFN-16`, `B.Cu`) — I2C address `0x40`, monitors `+12V` (`R24`), `+5V` (`R25`), and `+3V3` (`R26`) via 10 mΩ 1206 shunts (`B.Cu`); `BMS_ALERT` → `RP2040` GPIO15.
+* **HV Dual LDO & Supervisor (`U8`): ADI `MAX6793TPSD2+T`** (`TQFN-20`, `B.Cu`) — 5–72 V input (`+12V`), clean `+3V3_SENS` (150 mA) & `+5V_AUX` (150 mA), 3S low-battery PFI (~9.44 V) → `PWR_FAIL_N` (`RP2040` GPIO23).
+* **5V Buck (`U4`, `LM2596S-5`, TO-263-5, `B.Cu`) & 3.3V LDO (`U2`, `AMS1117-3.3`, SOT-223, `B.Cu`):** Main 12V→5V (3 A) buck (`L1` 33 µH, `D2` SS34) and 5V→3.3V (800 mA) LDO positioned in the `B.Cu` thermal-pad zone for direct heatsink contact.
+* **Raspberry Pi 40-Pin HAT (`J13`) + CSI Camera Slot:** Direct UART0, SPI0, I2C1, IRQ, and dual-MCU Reset lines, plus a milled **17.0 × 3.0 mm** rounded CSI ribbon pass-through cutout (`Edge.Cuts`) clear of all copper and components.
