@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "esp_custom")(type "KiCad")(uri "${KIPRJMOD}/libs/esp_custom.kicad_sym")(options "")(descr "Custom symbols for ESP32 robotics board"))
+)

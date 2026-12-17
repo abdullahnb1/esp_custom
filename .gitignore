@@ -1,0 +1,30 @@
+# KiCad temporary, cache, and backup files
+*-backups/
+_restore_backup_*/
+_autosave-*
+*.lck
+~*.lck
+fp-info-cache
+*.kicad_prl
+*-cache.lib
+*.bak
+*.bck
+*.dsn
+*.ses
+*.erc
+*.drc
+*.rpt
+.history/
+
+# Python / kicad-tools environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
