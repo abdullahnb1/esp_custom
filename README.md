@@ -83,6 +83,7 @@ esp_custom/
 │   └── libs/
 │       └── esp_custom.kicad_sym            # Custom symbols (MAX6793, RP2040, TMC2209, MCP2515, SN65HVD230, MAX3485, TXS0102)
 ├── manufacturing/                          # JLCPCB production outputs (double-sided SMD + THT)
+│   ├── README.md                           # Step-by-step JLCPCB ordering, PCBA & thermal-pad guide
 │   ├── gerbers/                            # 4-layer Gerber X2 + Excellon drill + drill maps
 │   ├── gerbers_jlcpcb.zip                  # Ready-to-upload JLCPCB Gerber archive
 │   ├── bom_jlcpcb.csv                      # Grouped JLCPCB BOM (138 components)
