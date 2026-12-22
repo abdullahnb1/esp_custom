@@ -1,101 +1,24 @@
 (kicad_sch
-	(version 20260306)
-	(generator "eeschema")
+	(version 20250114)
+	(generator "esp_custom_v3")
 	(generator_version "10.0")
-	(uuid "1d7f8a23-917d-4aaf-9484-e227942640a5")
+	(uuid "e5064929-9337-5c40-83d7-ff1b8047d085")
 	(paper "A4")
+	(title_block (title "Little Daisies Dual-MCU Robotics HAT v3 (ROMER Edition)") (rev "3.0") (company "ROMER / Little Daisies"))
 	(lib_symbols)
-	(sheet
-		(at 34.29 43.18)
-		(size 74.93 58.42)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill (color 0 0 0 0)
-		)
-		(uuid "cfc3d48e-7a3b-4f9d-b699-4f7359090067")
-		(property "Sheetname" "ESP_main_board"
-			(at 34.29 42.4684 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "esp_main_board.kicad_sch"
-			(at 34.29 102.1846 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "little_daisies_dev_board"
-				(path "/1d7f8a23-917d-4aaf-9484-e227942640a5" (page "2")
-				)
-			)
-		)
+	(sheet (at 35.56 40.64) (size 81.28 45.72) (fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000))
+		(uuid "9ca23490-672a-519e-8d2e-6c8d581746ba")
+		(property "Sheetname" "ESP_main_board" (at 35.56 39.92 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "esp_main_board.kicad_sch" (at 35.56 86.94 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "little_daisies_dev_board" (path "/e5064929-9337-5c40-83d7-ff1b8047d085" (page "2"))))
 	)
-	(sheet
-		(at 127.0 43.18)
-		(size 74.93 58.42)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill (color 0 0 0 0)
-		)
-		(uuid "a2e7c910-4b83-4d62-9f11-8c3e5a7b2d40")
-		(property "Sheetname" "RP2040_Comms_Stepper_UI"
-			(at 127.0 42.4684 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "rp2040_comms_peripherals.kicad_sch"
-			(at 127.0 102.1846 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "little_daisies_dev_board"
-				(path "/1d7f8a23-917d-4aaf-9484-e227942640a5" (page "3")
-				)
-			)
-		)
+	(sheet (at 132.08 40.64) (size 81.28 45.72) (fields_autoplaced yes)
+		(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000))
+		(uuid "fcf63892-53e0-52f3-ae49-e8ff4ffb607c")
+		(property "Sheetname" "RP2040_Comms_Peripherals" (at 132.08 39.92 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Sheetfile" "rp2040_comms_peripherals.kicad_sch" (at 132.08 86.94 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(instances (project "little_daisies_dev_board" (path "/e5064929-9337-5c40-83d7-ff1b8047d085" (page "3"))))
 	)
-	(sheet_instances
-		(path "/" (page "1")
-		)
-	)
-	(embedded_fonts no)
+	(sheet_instances (path "/" (page "1")))
 )
