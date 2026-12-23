@@ -26,8 +26,12 @@ Designed in **KiCad 10**, validated and synced with [`kicad-tools`](https://gith
 * **Selectable `3.3V / 5V` Logic Voltage for BOTH I2C & SPI:**
   * **I2C Voltage Select (`SW4` + `U18` `TXS0102DCUR` → `J14`):** Slide switch `SW4` selects `3.3V` or `5V` for external I2C devices on `J14` (`GND`, `V_I2C`, `EXT_SCL`, `EXT_SDA`).
   * **SPI Voltage Select (`SW5` + `U19` `TXS0104EPWR` → `J11`):** Slide switch `SW5` selects `3.3V` or `5V` for external SPI devices on `J11` (`V_SPI`, `GND`, `SCK`, `MOSI`, `MISO`, `CS`).
-* **Dedicated Power Distribution Outputs (8× JST-XH 2.50/2.54 mm 2-Pin):**
-  * **4× `+12V OUT` (`J28`–`J31`)** and **4× `+5V OUT` (`J32`–`J35`)** vertical 2-pin JST-XH headers (`B2B-XH-A`) for powering cameras, LIDARs, fans, servos, and peripheral boards directly from the HAT.
+* **Dedicated Power Distribution Outputs (2× JST-XH 2.50/2.54 mm 2-Pin):**
+  * **1× `+12V OUT` (`J28`)** and **1× `+5V OUT` (`J32`)** vertical 2-pin JST-XH headers (`B2B-XH-A`) in the lower-right corner for powering peripheral boards, cameras, LIDARs, or fans directly from the HAT.
+* **Ergonomic Reorganized Edge Layout:**
+  * **Right Edge (Aligned with Raspberry Pi 4B USB Hubs):** USB-C (`J1`, centered at `y = 29.0 mm` aligned with the RPi USB 3.0 hub) flanked by **`SW1` (RST)** on one side and **`SW2` (BOOT)** on the other, preserving the native ESP32-S3 USB-C + `USBLC6-2SC6` (`U1`) connection style.
+  * **Left Edge:** `ESP32-S3-WROOM-1-N16` (`U3`) with outward-facing PCB antenna and dedicated 4-layer antenna keepout zone, above the `12V_IN` (`J16`) and DC motor (`J15`, `J10`) screw terminals.
+  * **Bottom Edge (`F.Cu`, Aligned in One Line):** Horizontal JST-GH 4-pin industrial communication ports — **`J23` (CAN)**, **`J24` (RS485)**, and **`J25` (5V TTL)** — evenly spaced along the bottom edge.
 * **Industrial Serial Ports (Horizontal JST-GH 1.25 mm) with Selectable CAN `60 Ω / 120 Ω` Termination:**
   * **CAN Bus (`J23`):** `MCP2515-I/ST` (`U14`) + `SN65HVD230DR` (`U15`) + **2-position SMD DIP switch `SW6`** with dual `120 Ω` resistors (`R45`, `R51`):
     * **DIP 1 ON, DIP 2 OFF:** `120 Ω` standard end-node termination
@@ -60,7 +64,7 @@ Designed in **KiCad 10**, validated and synced with [`kicad-tools`](https://gith
 | **5V TTL Serial** | TI **TXS0102DCUR** (VSSOP-8) | `U17`, `J25` | Top | Purchase | Bidirectional 3.3V ↔ 5V UART shifter, JST-GH 4P horiz |
 | **3.3V/5V Selectable I2C** | **SW4** + TI **TXS0102DCUR** → `J14` | `SW4`, `U18`, `J14` | Top | Purchase | Slide switch selects `3.3V` or `5V` external I2C bus |
 | **3.3V/5V Selectable SPI** | **SW5** + TI **TXS0104EPWR** → `J11` | `SW5`, `U19`, `J11` | Top / Bot | Purchase | Slide switch selects `3.3V` or `5V` external SPI bus |
-| **Power Outputs (8×)** | 4× **+12V OUT** + 4× **+5V OUT** (`B2B-XH-A`) | `J28`–`J35` | Top | Purchase | 8× JST-XH 2.50/2.54 mm 2-pin headers |
+| **Power Outputs (2×)** | 1× **+12V OUT** + 1× **+5V OUT** (`B2B-XH-A`) | `J28`, `J32` | Top | Purchase | 2× JST-XH 2.50/2.54 mm 2-pin headers |
 | **9-DOF IMU** | Bosch **BNO055** (LGA-28) | `U9` | Top | Purchase | 9-axis sensor fusion on I2C (`0x28`), `IMU_INT`, `BNO_NRST` |
 | **3-Ch Power Monitor** | TI **INA3221AIRGVR** (VQFN-16) | `U10` | Bot | Purchase | I2C (`0x40`), monitors `+12V`/`+5V`/`+3V3` via 10 mΩ shunts |
 | **HV Dual LDO & Supv.** | ADI **MAX6793TPSD2+T** (TQFN-20) | `U8` | Bot | Purchase | Clean `+3V3_SENS` & `+5V_AUX`, ~9.44 V 3S PFI (`PWR_FAIL_N`) |

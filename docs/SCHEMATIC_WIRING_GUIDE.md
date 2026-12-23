@@ -77,8 +77,8 @@ Complete pin mapping, switch truth tables, and subsystem wiring reference for **
 | Connector | Type | Pinout |
 | :--- | :--- | :--- |
 | **`J16`** | 2-pin Screw Terminal (2.54 mm) | `1: +12V_IN`, `2: GND` (Main 12V / 3S LiPo battery input) |
-| **`J28`–`J31`** | 4× **JST-XH 2-pin** (`B2B-XH-A`) | `1: +12V`, `2: GND` (4× dedicated `+12V` power outputs) |
-| **`J32`–`J35`** | 4× **JST-XH 2-pin** (`B2B-XH-A`) | `1: +5V`, `2: GND` (4× dedicated `+5V` power outputs) |
+| **`J28`** | 1× **JST-XH 2-pin** (`B2B-XH-A`) | `1: +12V`, `2: GND` (Dedicated `+12V` power output) |
+| **`J32`** | 1× **JST-XH 2-pin** (`B2B-XH-A`) | `1: +5V`, `2: GND` (Dedicated `+5V` power output) |
 | **`J23`** (CAN) | **JST-GH 4-pin Horiz** (`SM04B-GHS-TB`) | `1: +5V`, `2: CANH`, `3: CANL`, `4: GND` |
 | **`J24`** (RS485) | **JST-GH 4-pin Horiz** (`SM04B-GHS-TB`) | `1: +5V`, `2: RS485_A`, `3: RS485_B`, `4: GND` |
 | **`J25`** (TTL 5V) | **JST-GH 4-pin Horiz** (`SM04B-GHS-TB`) | `1: +5V`, `2: TTL_TX_5V`, `3: TTL_RX_5V`, `4: GND` |
