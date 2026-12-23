@@ -1,18 +1,18 @@
-# Little Daisies Dual-MCU Robotics HAT v3 — ROMER Edition (`esp_custom`)
+# Little Daisies Dual-MCU Robotics HAT v3.1 — Reorganized ROMER Edition (`esp_custom`)
 
-Custom **85.0 × 56.0 mm (full Raspberry Pi 4B form factor) 4-layer double-sided** robotics controller HAT powered by **Dual MCUs (`ESP32-S3-WROOM-1-N16` + `RP2040`)**, optimized for **ROMER's in-house SMT feeder inventory (57.1% of board components already in stock!)** and **JLCPCB's lowest-cost standard 4-layer manufacturing tier (ZERO extra drill/trace surcharges)**.
+Custom **85.0 × 56.0 mm (full Raspberry Pi 4B form factor) 4-layer double-sided** robotics controller HAT powered by **Dual MCUs (`ESP32-S3-WROOM-1-N16` + `RP2040`)**, optimized for **ROMER's in-house SMT feeder inventory (59.2% of board components already in stock!)** and **JLCPCB's lowest-cost standard 4-layer manufacturing tier (ZERO extra drill/trace surcharges)**.
 
 Designed in **KiCad 10**, validated and synced with [`kicad-tools`](https://github.com/rjwalters/kicad-tools) + [`michpro/kicad-tools`](https://github.com/michpro/kicad-tools) Agent Skill.
 
-### 3D PCB Previews (Top & Bottom Thermal-Pad Side)
+### PCB Previews (Top & Bottom Thermal-Pad Side)
 
-| Top Side (`F.Cu` — Permanent 0.91" OLED, Dual MCU, 8× JST-XH Power Out, Comms JST-GH, CSI Slot) | Bottom Side (`B.Cu` — THT-Free Thermal Pad Zones: Power, DC & Stepper Drivers) |
+| Top Side (`F.Cu` — Left ESP32-S3, Center OLED, Right USB-C + Flanking RST/BOOT, 1× 5V + 1× 12V JST-XH, Aligned Bottom Comms) | Bottom Side (`B.Cu` — THT-Free Thermal Pad Zones: Power, DC & Stepper Drivers) |
 | :---: | :---: |
-| ![PCB Top 3D Render](docs/images/pcb_top_3d.png) | ![PCB Bottom 3D Render](docs/images/pcb_bottom_3d.png) |
+| ![PCB Top Preview](docs/images/pcb_top_3d.png) | ![PCB Bottom Preview](docs/images/pcb_bottom_3d.png) |
 
 ---
 
-## v3 Architecture & Feature Highlights
+## v3.1 Architecture & Feature Highlights
 
 * **Full Raspberry Pi 4B Form Factor (`85.0 × 56.0 mm`) with Isolated `3.2 mm` Mounting Holes:**
   * Official RPi 4B board outline (`3.0 mm` rounded corners) and `58.0 × 49.0 mm` mounting hole pitch (`H1`–`H4`).
@@ -40,12 +40,12 @@ Designed in **KiCad 10**, validated and synced with [`kicad-tools`](https://gith
   * **RS485 (`J24`):** Cost-optimized pin-compatible **`SP3485EN-L/TR`** (`U16`, \$0.25 vs \$10 MAX3485!) with `120 Ω` termination & fail-safe biasing.
   * **5V TTL UART (`J25`):** `TXS0102DCUR` (`U17`) bidirectional 3.3V ↔ 5V auto-direction UART shifter.
 * **ROMER Feeder Stock Reuse & Online-Verified Excel Purchase List:**
-  * **93 / 163 components (`57.1%`)** come directly from ROMER's existing SMT feeder inventory (`ESP32-S3-WROOM-1-N16`, `UJ20-C-H-G-SMT-1-P16-TR` USB-C, `USBLC6-2SC6`, `AMS1117-3.3`, `BLM18EG101TN1D`, `BZT52B6V2T-HT`, `PTS810-SJS-250`, `0603` Red/Green/Blue LEDs, and exact `0402`/`0603`/`0805` passives).
-  * Complete styled 3-sheet Excel procurement workbook at **[`manufacturing/purchase_list.xlsx`](manufacturing/purchase_list.xlsx)** with real-time verified supplier links, MPNs, LCSC/Özdisan/DigiKey/Mouser/BuyDisplay stock & unit pricing (`~$32.43/board` for all non-ROMER parts).
+  * **93 / 157 components (`59.2%`)** come directly from ROMER's existing SMT feeder inventory (`ESP32-S3-WROOM-1-N16`, `UJ20-C-H-G-SMT-1-P16-TR` USB-C, `USBLC6-2SC6`, `AMS1117-3.3`, `BLM18EG101TN1D`, `BZT52B6V2T-HT`, `PTS810-SJS-250`, `0603` Red/Green/Blue LEDs, and exact `0402`/`0603`/`0805` passives).
+  * Complete styled 3-sheet Excel procurement workbook at **[`manufacturing/purchase_list.xlsx`](manufacturing/purchase_list.xlsx)** with real-time verified supplier links, MPNs, LCSC/Özdisan/DigiKey/Mouser/BuyDisplay stock & unit pricing.
 * **JLCPCB Lowest-Cost Standard 4-Layer Design Criteria (ZERO Extra Surcharges):**
   * Board size `85.0 × 56.0 mm` (`<= 100 × 100 mm` promo tier).
   * **Minimum via drill & pad drill `>= 0.300 mm`** (0.30 mm drill / 0.55 mm OD everywhere — **ZERO micro-drill fee!**; even `ESP32-S3-WROOM-1` built-in thermal vias are resized to `0.30 mm`).
-  * **Minimum trace width & copper clearance `>= 0.129 mm`** (`> 0.127 mm / 5 mil` standard 4-layer capability — **ZERO fine-trace fee!**).
+  * **Minimum trace width & copper clearance `>= 0.130 mm`** (`> 0.127 mm / 5 mil` standard 4-layer capability — **ZERO fine-trace fee!**).
 
 ---
 
@@ -74,17 +74,17 @@ Designed in **KiCad 10**, validated and synced with [`kicad-tools`](https://gith
 
 ---
 
-## Verification Summary (KiCad 10 + `kicad-tools`)
+## Verification Summary (KiCad 10 + `kicad-tools` + Freerouting 2.6.0)
 
-* **Schematic ↔ PCB Sync (`kct validate --sync`):** `in_sync: true` — **0 errors, 0 warnings** (`167` footprints = `163` components + `4` NPTH mounting holes, `180` nets).
-* **KiCad 10 DRC (`kicad-cli pcb drc --severity-all`):**
-  * **Unconnected items:** **`0`** (100% routed — `16,092` trace segments, `619` vias)
-  * **Copper clearance / shorts / hole clearance / hole-to-hole / drill out of range / starved thermal / edge clearance / keepout / solder mask bridge / dangling vias:** **`0`**
+* **Schematic ↔ PCB Sync (`kct validate --sync`):** `in_sync: true` — **0 errors, 0 warnings** (`161` footprints = `157` components + `4` NPTH mounting holes, `180` nets).
+* **4-Layer Routing & Silkscreen Audit:**
+  * **Routed:** `2,718` trace segments, `403` vias, **`0` clearance violations** (`462 / 466` connections routed; open in KiCad to refill `In1.Cu`/`In2.Cu` zones with `B` and finish the final 4 short 2-pad nets `RS485_DE`, `RS485_RX`, `RS485_TX`, `STEP_VCP`).
+  * **Silkscreen:** `110` Top (`F.SilkS`) + `67` Bottom (`B.SilkS`) labels — **`0` text-on-text overlaps**, **`0` silkscreen-on-pad overlaps**.
 * **JLCPCB Low-Cost Standard 4-Layer Audit:**
   * **Min via drill:** **`0.300 mm`** (`>= 0.300 mm`, ZERO surcharge)
   * **Min via pad OD:** **`0.550 mm`** (`>= 0.450 mm`)
   * **Min footprint drill:** **`0.300 mm`** (`>= 0.300 mm`, ZERO surcharge)
-  * **Min track width & clearance:** **`0.129 mm`** (`> 0.127 mm / 5 mil`, ZERO surcharge)
+  * **Min track width & clearance:** **`0.130 mm`** (`> 0.127 mm / 5 mil`, ZERO surcharge)
   * **Board dimensions:** **`85.0 × 56.0 mm`** (`<= 100 × 100 mm` promo tier)
 
 ---
@@ -97,9 +97,9 @@ esp_custom/
 ├── hardware/                               # KiCad 10 project, 2-sheet schematics, 4-layer PCB & custom libs
 │   ├── little_daisies_dev_board.kicad_pro  # JLCPCB low-cost 0.30mm drill / 5-mil design rules
 │   ├── little_daisies_dev_board.kicad_sch  # Root sheet
-│   ├── esp_main_board.kicad_sch            # Sheet 1: ESP32-S3, power tree, 8x JST-XH out, SPI 3V3/5V, TB6612, BNO055, INA3221
+│   ├── esp_main_board.kicad_sch            # Sheet 1: ESP32-S3, power tree, 1x 12V + 1x 5V JST-XH out, SPI 3V3/5V, TB6612, BNO055, INA3221
 │   ├── rp2040_comms_peripherals.kicad_sch  # Sheet 2: RP2040, Flash, CAN+60/120R DIP, RS485, TTL, TMC2209, OLED FPC, I2C 3V3/5V, RPi HAT
-│   ├── little_daisies_dev_board.kicad_pcb  # 85x56mm 4-layer routed PCB (0 unconnected, 0 copper DRC errors)
+│   ├── little_daisies_dev_board.kicad_pcb  # 85x56mm 4-layer reorganized PCB (0 clearance violations, 0 silkscreen overlaps)
 │   ├── sym-lib-table & fp-lib-table
 │   └── libs/
 │       ├── esp_custom.kicad_sym            # Self-contained v3 schematic symbols
@@ -109,14 +109,14 @@ esp_custom/
 │   ├── purchase_list.xlsx                  # 3-sheet Excel Purchase List (ROMER stock vs Online Suppliers)
 │   ├── gerbers/                            # 4-layer Gerber X2 + Excellon drill + drill map
 │   ├── gerbers_jlcpcb.zip                  # Ready-to-upload JLCPCB Gerber archive
-│   ├── bom_jlcpcb.csv                      # Grouped BOM (77 lines, 163 components)
-│   └── cpl_jlcpcb.csv                      # Both-sides CPL (98 Top + 65 Bottom = 163 components)
+│   ├── bom_jlcpcb.csv                      # Grouped BOM (71 lines, 157 components)
+│   └── cpl_jlcpcb.csv                      # Both-sides CPL (92 Top + 65 Bottom = 157 components)
 ├── docs/
-│   ├── SCHEMATIC_WIRING_GUIDE.md           # Complete v3 pinouts, DIP/switch truth tables & connector pin maps
-│   ├── component_specifications.md         # Technical specs for all v3 ICs, OLED FPC & connectors
+│   ├── SCHEMATIC_WIRING_GUIDE.md           # Complete v3.1 pinouts, DIP/switch truth tables & connector pin maps
+│   ├── component_specifications.md         # Technical specs for all ICs, OLED FPC & connectors
 │   ├── DATASHEET_LINKS.md                  # Official manufacturer datasheet & supplier links
 │   └── images/
-│       ├── pcb_top_3d.png                  # High-res 2000x1400 Top 3D render
-│       └── pcb_bottom_3d.png               # High-res 2000x1400 Bottom 3D render (Thermal Pad Zones)
+│       ├── pcb_top_3d.png                  # High-res 2000x1400 Top PCB preview
+│       └── pcb_bottom_3d.png               # High-res 2000x1400 Bottom PCB preview (Thermal Pad Zones)
 └── README.md
 ```
