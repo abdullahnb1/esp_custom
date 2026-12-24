@@ -112,6 +112,7 @@ esp_custom/
 │   ├── bom_jlcpcb.csv                      # Grouped BOM (71 lines, 157 components)
 │   └── cpl_jlcpcb.csv                      # Both-sides CPL (92 Top + 65 Bottom = 157 components)
 ├── docs/
+│   ├── PCB_DESIGN_HANDOFF_SPEC.md          # Complete hardware handoff spec: component rationale, physical limits, 4L stackup, DFM & RP2040 vs Expander trade-off
 │   ├── SCHEMATIC_WIRING_GUIDE.md           # Complete v3.1 pinouts, DIP/switch truth tables & connector pin maps
 │   ├── component_specifications.md         # Technical specs for all ICs, OLED FPC & connectors
 │   ├── DATASHEET_LINKS.md                  # Official manufacturer datasheet & supplier links
