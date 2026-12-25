@@ -85,6 +85,8 @@ For the design:
 - `parts/cards/`: one card per part with facts from its datasheet and the page numbers.
 - `parts/symbols.yaml`: symbol and net of every pin.
 - `docs/review/`: pictures of the placement and a PDF of the schematic. They can be older than the KiCad files.
+- `docs/ordering.md`: how to order: which file goes to JLCPCB and which to ROMER, and the settings.
+- `release/A/`: the released files of revision A. `romer_assembly/`: the files for ROMER, with the script that makes them.
 - `.pcb-rules/project.yaml`: board class, manufacturer, supplies, mechanical limits.
 - `.pcb-rules/records/`: one record per design stage. `.pcb-rules/changes/`: the changes. `.pcb-rules/deviations.yaml`: accepted exceptions.
 
@@ -101,6 +103,6 @@ pcbrules power             # the power tree
 kicad-cli sch export pdf little_daisies_hat.kicad_sch -o /tmp/schematic.pdf
 ```
 
-On 2026-12-26 the layout was complete: all parts placed, all tracks and copper areas drawn, rule check without errors, checked by an independent reviewer. The owner accepted the open points of that review on the same day; they and their conditions are in `docs/review/final_review_points.md`. No order files exist yet. Buy U8 (MAX6793TPSD2+ or MAX6795TPSD2+) before ordering boards: no shop has confirmed stock. Do not order this board before `pcbrules status` shows the release stage as passed. Pictures of the board and its copper layers are in `docs/review/`.
+On 2026-12-26 the layout was complete: all parts placed, all tracks and copper areas drawn, rule check without errors, checked by an independent reviewer. The owner accepted the open points of that review on the same day; they and their conditions are in `docs/review/final_review_points.md`. The order files of revision A were made on the same day; **read `docs/ordering.md` before you send anything**. Buy U8 (MAX6793TPSD2+ or MAX6795TPSD2+) before ordering boards: no shop has confirmed stock. Revision A is not frozen yet: `pcbrules release freeze --rev A --by NAME` does that once the files are accepted. Pictures of the board and its copper layers are in `docs/review/`.
 
 KiCad files are changed only through Copperpour, not with a text editor.

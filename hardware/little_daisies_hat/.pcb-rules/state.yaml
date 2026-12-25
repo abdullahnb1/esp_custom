@@ -8562,9 +8562,9 @@ changes:
 - '0007'
 - 0008
 current:
-  unit: verification
+  unit: release
   block: null
-  time: '2026-12-26T00:37:21'
+  time: '2026-12-26T02:28:49'
 check_sets:
   084c683ecace:
     version: 0.2.0

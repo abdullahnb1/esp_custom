@@ -1,0 +1,2441 @@
+# Release manifest (pcbrules release build). Written by the tool; format in kb/SCHEMA.md ("Release manifest").
+manifest: 1
+rev: A
+board: little_daisies_hat.kicad_pcb
+date: '2026-12-26'
+time: '2026-12-26T02:28:58'
+by: zado
+fab: jlcpcb
+fab_set:
+  file: kb/release/jlcpcb.yaml
+  sha256: 1d11da59ce5505591bbb212113f984548c3e9e454f329129681dbf38b847403e
+  cited: {}
+  not_cited:
+  - gerbers
+  - drill
+  - gerber_zip
+  - bom
+  - cpl
+  - assembly_pdf
+  - fab_notes
+  - matrix
+  - schematic_pdf
+  - ibom
+board_sha256: 5433d16e8b06e409d675bf08516bfdc30c9c0aedcde34dacec1af037fd2e4dd5
+gate:
+  file: .pcb-rules/build/gate.json
+  sha256: 0a8fdb5ff7e687f3b1d4a4501faba12aabc90f773e2123383f40507c3ccb6825
+  time: '2026-12-26T01:04:52'
+  board_sha256: 5433d16e8b06e409d675bf08516bfdc30c9c0aedcde34dacec1af037fd2e4dd5
+  verdict: pass
+inspect:
+  file: .pcb-rules/build/inspect.json
+  sha256: 61c5e048b6b7c1b208a6d1be0314feac22fa864b22f205b2dd2116783924d781
+  time: '2026-12-26T01:05:15'
+  board_sha256: 5433d16e8b06e409d675bf08516bfdc30c9c0aedcde34dacec1af037fd2e4dd5
+  verdict: pass
+verification:
+  status: passed
+  by: Independent reviewer (separate Claude agent)
+  time: '2026-12-26T02:18:21'
+artifacts:
+  requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+  interview: ed8c2f6c47a7b902bab2f8dc804cdbfd6c802c92260ce361c8d715a851feb8fa
+  blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+  architecture: fd5bf998e27b9f34576c01d97fe3149f2075e5dabb7d39443296285049e73958
+  parts/root: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/power: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/power_in: 32e981ae782000cd80b347e593ddf9ad0a2f09e40729ddab376c88cc55a6947b
+  parts/buck_5v: 31e4f20064b1e07f42c14ac609cc3d38a62e67c1335517c9540550bc793b9589
+  parts/ldo_3v3: c24d66ff56919f5f28c98c66183f352a641816cfcb90776f20ba4d654b902755
+  parts/monitor: 5175e3bd8ad31b2d4b5c7a0a009e8a395e267e5d2bfc7cd568459e15fc7c1785
+  parts/sensor_ldo: a08c75d0decffb21f1f659e4bfe67956126b7739bec081d8da96141899105aae
+  parts/power_out: f20426e9d81f951afcfa18eed0433c17ae54f890bf82b1a608ac4ff6ccef6fe0
+  parts/motion: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/usb: a7dafc986c07531cadbf09fa081158997ea6e05be61ea3ba77d51cd8a3618686
+  parts/esp32: 6630809ec5b6dcf99d5f5b94cb6cb7a2087c4f6accb26cf189b65a592dd4b436
+  parts/dc_motors: 1957b0ee1fd3d75cfa8205e21137817c25d15e8ceec2b0684a5b46ab5c610efb
+  parts/stepper: 63fb11c62a72ee07259ddf2eb9302dabfa7ef843e82c3887e4ecb5a53fb7d134
+  parts/servos: a802b9c04ac07b636f7bbe5386f52e1ab672c3aef59c88afbbb76712332f60d8
+  parts/comms: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/rp2040: 36f17922eb7865370fcff2c25bee5dc0b0d061b3622452577410347b8597aa41
+  parts/can: c54d98bd08c0766b58fd907a709c0451e854d5eb2f3b54c123eb2b13f48adff2
+  parts/rs485: d3302f52e78a7f0555d4e723bd3e5819fa5c656ac33a6a5788cbc25b33ca7b3e
+  parts/ttl_uart: 3c01eeee7b0f66b53aac8bfe14ab980c061bbf05db720ad318d8b21852032a3c
+  parts/ext_i2c: 70965fa16794608faa3f6e621874de364933610783b23bc5d5060fd17a47546b
+  parts/ext_spi: e5cc7ad5adfa49c90838004c5057fc7628fa983bb62dcf2d49cdd808b91e080d
+  parts/pi_header: dad7840b47ebca4f7e6de22208f4381bdd8aa50e741588f428e90e6682e5df70
+  parts/ui: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/oled: 55b489a16362a3db721a412030a427916c8f4599890045ea0d039e0cbed3903d
+  parts/status_leds: ce3692706716bd915b8381b63a36ca2d75d1e4b0799c68fb2748a32a8cdb579f
+  parts/sensors: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/imu: 3eedcec38f7e01f984fca08304a2562414a693d5d8a6592963c04a6bf38fc5ce
+  parts/analog: 67c7309baa494ac9329155ea6f079b711842a5988869e61d796a7ee45c206a91
+  parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+  parts.cards.block/root: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/power: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/power_in: e35258bb26ca052992a2fb159559044f3533123c455ac685292ccdc94169aec8
+  parts.cards.block/buck_5v: 9fcee92a4c1429eb9a044170ca585505230623392a21f040617a36bf5aaecc88
+  parts.cards.block/ldo_3v3: 8f9eb91e6a4745b464728ce82241cde586731ebfe313051762e03a068e927ec3
+  parts.cards.block/monitor: c9bd3a6343f8e921bc1adc699429f94e3bcdad6cef8aaefe13e25ad335aed009
+  parts.cards.block/sensor_ldo: a80491373df6b2c928971b0a6d9555d6c33c3dfb87777cb283e0c24cb398bec8
+  parts.cards.block/power_out: 2ab6c0c2c28ff4e2b7d71e280a10c7ab68ab96b244b1b8338a129eae7b58496f
+  parts.cards.block/motion: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/usb: 4baf235d34e96723552f9ab27aab9fcc3050ea770a336baae9d829facc0a05c0
+  parts.cards.block/esp32: 7ebea4e817cd75c5ca48d9249da620349fd387dfe12b356b2c676117232cf0d4
+  parts.cards.block/dc_motors: 4a1b5a32a3787e322ba4a393f5cd71cc0d99b70c6da268f6108901466256a848
+  parts.cards.block/stepper: a262fc966c554b492cadebcfe0ad00f9fd8fe2c4039f2f809826345dd126bcd1
+  parts.cards.block/servos: 78f7cf37bc0944a3591231437113d2e4dd70b23541e6e8e125becf608759c66e
+  parts.cards.block/comms: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/rp2040: 8231a6b08ee498c42346c2c5afb3d5958ead10644b0f23e092c85fcaae999060
+  parts.cards.block/can: eb011504c54e3943993f4b5e2777b628e226de93de7341c518a1a21c97c9f7fc
+  parts.cards.block/rs485: dfc60f269264dbf0c29949347f924d163baf3e11b1680c3cca10a5600405ba3d
+  parts.cards.block/ttl_uart: dca2b4469f4c7fc6faee7e3508e733ab6b972cdd3a78e7ff459395544ee78461
+  parts.cards.block/ext_i2c: 211f2a9497a2f99a8650b4be93d9d2ab59341b8118050e266dd7a2b05cf17de4
+  parts.cards.block/ext_spi: a60a9d19d952116aaf9c10bfdc314389787f9d0c4237c61b986b91ada2a8b456
+  parts.cards.block/pi_header: ad09a9a344e1b748e15c3d9dd5364a289d4eed4b2dacc138c0fd5053476833e1
+  parts.cards.block/ui: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/oled: d7cbb4c84f9a6696b123cec7a4a0a297c31cb1e5fdbdcab1137d57aedf039b18
+  parts.cards.block/status_leds: 919aa45f27a784013e48014aa0f33587a13b094df25fe915807f695919658c0d
+  parts.cards.block/sensors: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/imu: 818fb2ce798263013fa366a580fd10563b3763840a762017c812fef6b1004c2a
+  parts.cards.block/analog: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.each/0451002.MRL: 82b61f315e6d88db00a11de0a573abf382530cd39b80c39512c3983cda1d1130
+  parts.cards.each/0451007.MRL: 0b49a9d50ed6bff5fe18cef84251d0536789e9afc33e4f1e2126a11fe54ceca0
+  parts.cards.each/1725656: c94797df30dfd7865ae3c1f294d0200da83147ed541ea68c9e8c5b5f5bfb0ca0
+  parts.cards.each/19-213SURCS530-A3TR8: 44eff9cdcbfcbfdb07dd0b30a16d0830f2b912323b9ccf6d285699c0d3015ade
+  parts.cards.each/219-2LPST: 3106b42b366ad3fcebb0ba53c569c0e0794131d80ac93998d532772e6b0c1f15
+  parts.cards.each/ABM8-272-T3: 7245883ab467544d5c55acc6ad3a5d16efa9fd2e6b986e651e0191b5dfd5e249
+  parts.cards.each/ABM8G-16.000MHZ-4Y-T3: 9200f75404e90b28227804b9987635a1851e906413c9ce9f81a3753ce9451510
+  parts.cards.each/AMS1117-3.3: 30fa083933bebe0b89c616aa43699b4cefdb48b17781997db8f237397a3fbd9f
+  parts.cards.each/AO3401A: 7ca542bba089f25d238062261ef577c9db33ff484e14f119bf9e3e94de0be181
+  parts.cards.each/AO4407A: 29782aea370786c6a76a92cd6728ec05d1601fac4b112a4e72c9266a4c07f84a
+  parts.cards.each/B2B-XH-A: 5ca065a3b2d150e17fde71e35c2c9df1d600d9deb20252d5e3a88e2ec4a07d6c
+  parts.cards.each/B4B-XH-A: 80ae184de704a4ee5ecd8d09689e54046749c266fa6db6e4017ff24d9f88113c
+  parts.cards.each/B540C-13-F: 05d5b2e33ea3ba988287295c8b42926382508ef2d7ff71567dd45bf6bca1efd9
+  parts.cards.each/B5819W: 7bca2820ed8a055e89eb93c95f8341c2b49bbebaf2756d7c29abcd1d528aa233
+  parts.cards.each/BNO055: d3a6cf3e80e383428c98ac4b4253cef590dda50886c357ebc47bbe106f9334f6
+  parts.cards.each/BSS138: 6e09d91ef4ce5a1ee052123742ff40e568dbc22ebcac2cd9b841d12d2c268c1f
+  parts.cards.each/ER-OLED0.91-3W: a6b833ae301a244c60a5fd36260a5f384bc78ce543fe5471db1e188f6e798db3
+  parts.cards.each/ESP32-S3-WROOM-1-N16: 5a6791fdf186f265671c5146f10c2f78e98355131798403bec057363018acfcc
+  parts.cards.each/HL-PST-1608H203BC: 3bbd03213435ddeb3a44d7df6ab807c8d666c3c174ceec0fce02bcdfa57e51b5
+  parts.cards.each/HL-PST-1608U51GC: 00ddf09b7b4a52a89fcf1d62e84a8a604abd4fdcabd00d2d48ab9ebd817fc648
+  parts.cards.each/INA3221AIRGVR: db8b6822759f98f47a4944bfd64af513358cac883f80ad93db78cc2d069fec99
+  parts.cards.each/LM2596S-5.0: e32b6ddea2947c8423e01fca4e945d3bae761223f558303f0ea8eb3b5a623659
+  parts.cards.each/MAX6793TPSD2+: ef87b9b738dcbb0b062335d8a264a4e7481515fbffe51f26e0018eea097ed347
+  parts.cards.each/MCP2515-I_ST: 39a8d8a18d3a8b7e6b813fee8ffbf721deda4d75ae2117025ddabc163dc08360
+  parts.cards.each/PCM12SMTR: f457b6d874db6a92241ca932277c8787cc7b1574bb7a7e807da44323bbac44d3
+  parts.cards.each/PTS810SJS250SMTRLFS: c1b9337eaa4ac478adebecd8e6ef2778e50663ab7c9fe4289651f37acb400da0
+  parts.cards.each/RP2040: c88fa3d10654700c3aa6f24ecbe1557a67e93fd8a7c1242f0b02c8e7ef1e54eb
+  parts.cards.each/SM04B-GHS-TB: 7c3794d3e4462e3adf5f76376efd018e5fb8a923cc24d0feda2d2eee3d9d2eee
+  parts.cards.each/SMBJ13A: 843a8ce33980b7fef2442e21d4353fa412deff6d65f8f89ff0b2c37405e2be6e
+  parts.cards.each/SN65HVD230DR: ce3d0441af4913d1cde46de830ebf2b4f034ea7cac19d1f20cfe5d5fe1d0e79b
+  parts.cards.each/SP3485EN-L_TR: 2c7eaacd926817954a6a98aabf566927490c49067c745d8b913384ec5db13975
+  parts.cards.each/SPX3819M5-L_TR: 62c996934c6f69898bd17fad5b3765c91fde49963d22db13750308ba41779bfe
+  parts.cards.each/SS34: e6b616517ad73c12ead7cfff8ce7138a72b8026bf8506bdc23fe1f9f393aee2a
+  parts.cards.each/SSW-104-01-T-S: f72ace49386407d1a5c4d7260436456112009ec0d8c172366eba0f1308a3c158
+  parts.cards.each/TB6612FNG: c4ae29dbeab6a3632a00a8a3445741a21720f258cfec695ef3b41a228be8b053
+  parts.cards.each/TMC2209-LA-T: 89376580e9edc51d7c0d976d9dbe7ac3454821eeb651684607d68bfeaa30c9fc
+  parts.cards.each/TSW-103-07-G-S: 8c24415ff33fffd80d70f2bb01f5fa3982607323fab660d9d457e794d478ab14
+  parts.cards.each/TSW-106-07-G-S: 17126c07068883555f75ec68e30e413f4b0afee6efbed0a6c3bf3206dd83114f
+  parts.cards.each/TXS0102DCUR: 01e9792371f6ca2d28b04a7050df19b444a91eace60e26595635207b7c18d651
+  parts.cards.each/TXS0104EPWR: 937d4851a207fb4a822373ebbfc74770b80e9bc0dfce01d2406ea33641f1f2b9
+  parts.cards.each/UJ20-C-H-G-SMT-1-P16-TR: 6dea8f3e6b97ed226b6182ca8e5f496bca244d685d015d2ec46389052c9de0d5
+  parts.cards.each/USBLC6-2SC6: 5070dacca4d48f1c6af8f2422797e470ad2e2428f39eee5df3578bb119140486
+  parts.cards.each/W25Q16JVSSIQ: cd4176c1cb8ad3a9cfd93b8ad75b6bb7c436ab0696fbf50d29a8e4964fdbf3b1
+  parts.cards.each/WS2812B-2020: 7e5741102e563576c517298607c21664172511d273ed0e29ed68ccb97c81d468
+  library: null
+  declaration.profile: 2f58834b3ecf0b9fac8d8257efcad6c8d09a9a5ca89994272d8f81f5e198ce25
+  declaration.rails: 39d26d09e32115dcc682324e4b1834e04e7c61424c1eec48c26dfb12b04b7153
+  declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+  declaration.compiled: 1f6bf7176bec5b98d65cd891681bd32a115904dfe885e40274dece621bd25651
+  declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+  declaration.layout: 65d2fd86188a638c964287e21e926b77f434ffa5fbb17f1aa8ef9a7fe449ad1d
+  declaration.mechanical: 0afd6d7757abe59f277183a50c78be246a8b3761531c73e8a024ecd9b58428e4
+  schematic/root: c8b88fbdf75fecd9098db8622a4e7a551e491b87b227deec76362b2e0f253838
+  schematic/power: 078b09a7c777e1ef0f4b9fa8a52ce3b0880c8a33c4ad29dcc31f83a1038d50b9
+  schematic/power_in: 5c159138432392a5f9f9b0f0264ec6e9627df24f54a6673500ee055f048768de
+  schematic/buck_5v: 19c1145f5dddf0a6d3659cb6ba5ca4b5198753b42fff36281c6f1f57c7572401
+  schematic/ldo_3v3: 680faf0b3ef8982d0cb3ad71106182c968cdaab5a8a9f76b939bf04224cc0c8d
+  schematic/monitor: 1ac16bc770255f46c5edaffd2c40160ef31d5050165a9f22b636acea8a333e9a
+  schematic/sensor_ldo: 06887a10fc47e96e29c66e998785e0019e3ec3a7100c2c730057f37d0c1d9b75
+  schematic/power_out: 76c2165c5f015c43fd034f7a1f5017c34f5a05d011e4cb134e5ebf42c91d8257
+  schematic/motion: 3ee85654235330db4f6d3ef34ba2a6af851119e762246aa5479c7db591fd5cdb
+  schematic/usb: 9a623b8505ea56d87231a6aa709e1e00b663c8fe0a3594e8bc79a541b902e468
+  schematic/esp32: b41491e3e41688845c10de2bba7855af27a670059fcfb63f16ca3f9f15c5efe7
+  schematic/dc_motors: e9bc3bc6240d5e0007e00ecc2e04e9385e955bd31be81b2202991cf4f9188e7b
+  schematic/stepper: 2253526b07514c0b7978ba59b3e20e5ec81735da438650987befc5a090cfee78
+  schematic/servos: c4f949e304e8570e10b2c2b263f90563c005edcabb94c8c073d2d4817fcf3755
+  schematic/comms: 450d465b0388599fdbf67b3678d7cb517e1139d56d267d619f4389f7c6483905
+  schematic/rp2040: 22d7dac97df284f5597563477c4d8a24742f698b52de085fd40b6e2952f73a77
+  schematic/can: ec37f32dfc95c8fab89bf4f9822cb728d65954061304c32d507cf1529b44b61e
+  schematic/rs485: b64b49a7a16320dd2d839bf34472a29f49b7b98f2a8209f6904665535ab34f9e
+  schematic/ttl_uart: cbf0d9fc71b39b10915223297f578136ebda39d35c1d6199591ab0f8d10ce574
+  schematic/ext_i2c: b63b519c834e03616d312cd7b790abe020d17a38189b9a1e76ea6d1580021cfe
+  schematic/ext_spi: 01c9a8cd211539a4c66b3e94d4ceb4f7dc56d28eff38d9d2bcaeac65565d72e3
+  schematic/pi_header: 90c116962ccd31a8d78d63fc96a24b21340eb1605a3be35addf2227ed31277ff
+  schematic/ui: 6957cc802f0e91a8bbf2e5c06ff4efec14de4aee76d6b8fe93fd1bd0b20f0efd
+  schematic/oled: 9ee0a0258b82c54857e301f717dee59fc2a171239da7d01d6bdbb27a6fbf8c12
+  schematic/status_leds: 620ebe94b9c41d2c7b1a788e103bf53e1387a1eba67fa1a53d0302b4cd2547bd
+  schematic/sensors: 3a3f8c7afb95e3de0b1a07a02856831945c0de8a670d7486ef82c530cd8dd73e
+  schematic/imu: 3555479287cb38b13d1758bfc08013ac2f4b65249feb4eefe5a2362315735b46
+  schematic/analog: 8717aeb2593006a124942c74b678274f58348bbb572abc537195909d7a6f2cd3
+  rules: d97adb38460ea5e78f3f037d1f628cdb1919c1dc6ed2a2a0fb2ce6e99f49c843
+  rules.placement: null
+  rules.routing: 842b578280e583d65d91019edbe029e150a86f3c10eb2141270fd88ff4c9bce6
+  rules.all: 6535053aa052abc1f9462385b8002afa0f862a1a963d6d6a3a6c39791bcecf63
+  mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+  board.placement: 971e3285d22aeba63ea039670b96f039d41c1ec9e079f7a2c53d0c8e016a8611
+  floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+  board: 5433d16e8b06e409d675bf08516bfdc30c9c0aedcde34dacec1af037fd2e4dd5
+  release: null
+  bringup: 2f236a2d6c486bb8f2e28e923e3053f025af18f524b8be3f58b318f8d3e69391
+stages:
+  requirements:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T15:07:52'
+    inputs: {}
+    outputs:
+      interview: ed8c2f6c47a7b902bab2f8dc804cdbfd6c802c92260ce361c8d715a851feb8fa
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      declaration.profile: 2f58834b3ecf0b9fac8d8257efcad6c8d09a9a5ca89994272d8f81f5e198ce25
+      declaration.mechanical: 0afd6d7757abe59f277183a50c78be246a8b3761531c73e8a024ecd9b58428e4
+    origin: recorded
+  architecture:
+    status: passed
+    by: Claude Code
+    time: '2026-12-26T01:11:26'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      interview: ed8c2f6c47a7b902bab2f8dc804cdbfd6c802c92260ce361c8d715a851feb8fa
+      parts.cards.each/AMS1117-3.3: 30fa083933bebe0b89c616aa43699b4cefdb48b17781997db8f237397a3fbd9f
+      parts.cards.each/AO3401A: 7ca542bba089f25d238062261ef577c9db33ff484e14f119bf9e3e94de0be181
+      parts.cards.each/B5819W: 7bca2820ed8a055e89eb93c95f8341c2b49bbebaf2756d7c29abcd1d528aa233
+      parts.cards.each/LM2596S-5.0: e32b6ddea2947c8423e01fca4e945d3bae761223f558303f0ea8eb3b5a623659
+      parts.cards.each/MAX6793TPSD2+: ef87b9b738dcbb0b062335d8a264a4e7481515fbffe51f26e0018eea097ed347
+      parts.cards.each/PCM12SMTR: f457b6d874db6a92241ca932277c8787cc7b1574bb7a7e807da44323bbac44d3
+      parts.cards.each/RP2040: c88fa3d10654700c3aa6f24ecbe1557a67e93fd8a7c1242f0b02c8e7ef1e54eb
+      parts.cards.each/SPX3819M5-L_TR: 62c996934c6f69898bd17fad5b3765c91fde49963d22db13750308ba41779bfe
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+    outputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      architecture: fd5bf998e27b9f34576c01d97fe3149f2075e5dabb7d39443296285049e73958
+    origin: recorded
+  parts/root:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/root: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+    outputs:
+      parts/root: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/power:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/power: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+    outputs:
+      parts/power: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/power_in:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/power_in: e35258bb26ca052992a2fb159559044f3533123c455ac685292ccdc94169aec8
+    outputs:
+      parts/power_in: 32e981ae782000cd80b347e593ddf9ad0a2f09e40729ddab376c88cc55a6947b
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/buck_5v:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/buck_5v: 9fcee92a4c1429eb9a044170ca585505230623392a21f040617a36bf5aaecc88
+    outputs:
+      parts/buck_5v: 31e4f20064b1e07f42c14ac609cc3d38a62e67c1335517c9540550bc793b9589
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/ldo_3v3:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:55:35'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/ldo_3v3: 8f9eb91e6a4745b464728ce82241cde586731ebfe313051762e03a068e927ec3
+    outputs:
+      parts/ldo_3v3: c24d66ff56919f5f28c98c66183f352a641816cfcb90776f20ba4d654b902755
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/monitor:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/monitor: c9bd3a6343f8e921bc1adc699429f94e3bcdad6cef8aaefe13e25ad335aed009
+    outputs:
+      parts/monitor: 5175e3bd8ad31b2d4b5c7a0a009e8a395e267e5d2bfc7cd568459e15fc7c1785
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/sensor_ldo:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/sensor_ldo: a80491373df6b2c928971b0a6d9555d6c33c3dfb87777cb283e0c24cb398bec8
+    outputs:
+      parts/sensor_ldo: a08c75d0decffb21f1f659e4bfe67956126b7739bec081d8da96141899105aae
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/power_out:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/power_out: 2ab6c0c2c28ff4e2b7d71e280a10c7ab68ab96b244b1b8338a129eae7b58496f
+    outputs:
+      parts/power_out: f20426e9d81f951afcfa18eed0433c17ae54f890bf82b1a608ac4ff6ccef6fe0
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/motion:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/motion: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+    outputs:
+      parts/motion: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/usb:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:55:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/usb: 4baf235d34e96723552f9ab27aab9fcc3050ea770a336baae9d829facc0a05c0
+    outputs:
+      parts/usb: a7dafc986c07531cadbf09fa081158997ea6e05be61ea3ba77d51cd8a3618686
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/esp32:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/esp32: 7ebea4e817cd75c5ca48d9249da620349fd387dfe12b356b2c676117232cf0d4
+    outputs:
+      parts/esp32: 6630809ec5b6dcf99d5f5b94cb6cb7a2087c4f6accb26cf189b65a592dd4b436
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/dc_motors:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/dc_motors: 4a1b5a32a3787e322ba4a393f5cd71cc0d99b70c6da268f6108901466256a848
+    outputs:
+      parts/dc_motors: 1957b0ee1fd3d75cfa8205e21137817c25d15e8ceec2b0684a5b46ab5c610efb
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/stepper:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/stepper: a262fc966c554b492cadebcfe0ad00f9fd8fe2c4039f2f809826345dd126bcd1
+    outputs:
+      parts/stepper: 63fb11c62a72ee07259ddf2eb9302dabfa7ef843e82c3887e4ecb5a53fb7d134
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/servos:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/servos: 78f7cf37bc0944a3591231437113d2e4dd70b23541e6e8e125becf608759c66e
+    outputs:
+      parts/servos: a802b9c04ac07b636f7bbe5386f52e1ab672c3aef59c88afbbb76712332f60d8
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/comms:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/comms: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+    outputs:
+      parts/comms: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/rp2040:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:55:38'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/rp2040: 8231a6b08ee498c42346c2c5afb3d5958ead10644b0f23e092c85fcaae999060
+    outputs:
+      parts/rp2040: 36f17922eb7865370fcff2c25bee5dc0b0d061b3622452577410347b8597aa41
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/can:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/can: eb011504c54e3943993f4b5e2777b628e226de93de7341c518a1a21c97c9f7fc
+    outputs:
+      parts/can: c54d98bd08c0766b58fd907a709c0451e854d5eb2f3b54c123eb2b13f48adff2
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/rs485:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/rs485: dfc60f269264dbf0c29949347f924d163baf3e11b1680c3cca10a5600405ba3d
+    outputs:
+      parts/rs485: d3302f52e78a7f0555d4e723bd3e5819fa5c656ac33a6a5788cbc25b33ca7b3e
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/ttl_uart:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/ttl_uart: dca2b4469f4c7fc6faee7e3508e733ab6b972cdd3a78e7ff459395544ee78461
+    outputs:
+      parts/ttl_uart: 3c01eeee7b0f66b53aac8bfe14ab980c061bbf05db720ad318d8b21852032a3c
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/ext_i2c:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/ext_i2c: 211f2a9497a2f99a8650b4be93d9d2ab59341b8118050e266dd7a2b05cf17de4
+    outputs:
+      parts/ext_i2c: 70965fa16794608faa3f6e621874de364933610783b23bc5d5060fd17a47546b
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/ext_spi:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/ext_spi: a60a9d19d952116aaf9c10bfdc314389787f9d0c4237c61b986b91ada2a8b456
+    outputs:
+      parts/ext_spi: e5cc7ad5adfa49c90838004c5057fc7628fa983bb62dcf2d49cdd808b91e080d
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/pi_header:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/pi_header: ad09a9a344e1b748e15c3d9dd5364a289d4eed4b2dacc138c0fd5053476833e1
+    outputs:
+      parts/pi_header: dad7840b47ebca4f7e6de22208f4381bdd8aa50e741588f428e90e6682e5df70
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/ui:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/ui: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+    outputs:
+      parts/ui: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/oled:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:55:37'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/oled: d7cbb4c84f9a6696b123cec7a4a0a297c31cb1e5fdbdcab1137d57aedf039b18
+    outputs:
+      parts/oled: 55b489a16362a3db721a412030a427916c8f4599890045ea0d039e0cbed3903d
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/status_leds:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:55:37'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/status_leds: 919aa45f27a784013e48014aa0f33587a13b094df25fe915807f695919658c0d
+    outputs:
+      parts/status_leds: ce3692706716bd915b8381b63a36ca2d75d1e4b0799c68fb2748a32a8cdb579f
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/sensors:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/sensors: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+    outputs:
+      parts/sensors: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/imu:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/imu: 818fb2ce798263013fa366a580fd10563b3763840a762017c812fef6b1004c2a
+    outputs:
+      parts/imu: 3eedcec38f7e01f984fca08304a2562414a693d5d8a6592963c04a6bf38fc5ce
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  parts/analog:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:36'
+    inputs:
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+      parts.cards.block/analog: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+    outputs:
+      parts/analog: 67c7309baa494ac9329155ea6f079b711842a5988869e61d796a7ee45c206a91
+      parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+    origin: recorded
+  library:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:55:42'
+    inputs:
+      parts/root: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/power: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/power_in: 32e981ae782000cd80b347e593ddf9ad0a2f09e40729ddab376c88cc55a6947b
+      parts/buck_5v: 31e4f20064b1e07f42c14ac609cc3d38a62e67c1335517c9540550bc793b9589
+      parts/ldo_3v3: c24d66ff56919f5f28c98c66183f352a641816cfcb90776f20ba4d654b902755
+      parts/monitor: 5175e3bd8ad31b2d4b5c7a0a009e8a395e267e5d2bfc7cd568459e15fc7c1785
+      parts/sensor_ldo: a08c75d0decffb21f1f659e4bfe67956126b7739bec081d8da96141899105aae
+      parts/power_out: f20426e9d81f951afcfa18eed0433c17ae54f890bf82b1a608ac4ff6ccef6fe0
+      parts/motion: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/usb: a7dafc986c07531cadbf09fa081158997ea6e05be61ea3ba77d51cd8a3618686
+      parts/esp32: 6630809ec5b6dcf99d5f5b94cb6cb7a2087c4f6accb26cf189b65a592dd4b436
+      parts/dc_motors: 1957b0ee1fd3d75cfa8205e21137817c25d15e8ceec2b0684a5b46ab5c610efb
+      parts/stepper: 63fb11c62a72ee07259ddf2eb9302dabfa7ef843e82c3887e4ecb5a53fb7d134
+      parts/servos: a802b9c04ac07b636f7bbe5386f52e1ab672c3aef59c88afbbb76712332f60d8
+      parts/comms: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/rp2040: 36f17922eb7865370fcff2c25bee5dc0b0d061b3622452577410347b8597aa41
+      parts/can: c54d98bd08c0766b58fd907a709c0451e854d5eb2f3b54c123eb2b13f48adff2
+      parts/rs485: d3302f52e78a7f0555d4e723bd3e5819fa5c656ac33a6a5788cbc25b33ca7b3e
+      parts/ttl_uart: 3c01eeee7b0f66b53aac8bfe14ab980c061bbf05db720ad318d8b21852032a3c
+      parts/ext_i2c: 70965fa16794608faa3f6e621874de364933610783b23bc5d5060fd17a47546b
+      parts/ext_spi: e5cc7ad5adfa49c90838004c5057fc7628fa983bb62dcf2d49cdd808b91e080d
+      parts/pi_header: dad7840b47ebca4f7e6de22208f4381bdd8aa50e741588f428e90e6682e5df70
+      parts/ui: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/oled: 55b489a16362a3db721a412030a427916c8f4599890045ea0d039e0cbed3903d
+      parts/status_leds: ce3692706716bd915b8381b63a36ca2d75d1e4b0799c68fb2748a32a8cdb579f
+      parts/sensors: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/imu: 3eedcec38f7e01f984fca08304a2562414a693d5d8a6592963c04a6bf38fc5ce
+      parts/analog: 67c7309baa494ac9329155ea6f079b711842a5988869e61d796a7ee45c206a91
+      parts.cards.each/0451002.MRL: 82b61f315e6d88db00a11de0a573abf382530cd39b80c39512c3983cda1d1130
+      parts.cards.each/0451007.MRL: 0b49a9d50ed6bff5fe18cef84251d0536789e9afc33e4f1e2126a11fe54ceca0
+      parts.cards.each/1725656: c94797df30dfd7865ae3c1f294d0200da83147ed541ea68c9e8c5b5f5bfb0ca0
+      parts.cards.each/19-213SURCS530-A3TR8: 44eff9cdcbfcbfdb07dd0b30a16d0830f2b912323b9ccf6d285699c0d3015ade
+      parts.cards.each/219-2LPST: 3106b42b366ad3fcebb0ba53c569c0e0794131d80ac93998d532772e6b0c1f15
+      parts.cards.each/ABM8-272-T3: 7245883ab467544d5c55acc6ad3a5d16efa9fd2e6b986e651e0191b5dfd5e249
+      parts.cards.each/ABM8G-16.000MHZ-4Y-T3: 9200f75404e90b28227804b9987635a1851e906413c9ce9f81a3753ce9451510
+      parts.cards.each/AMS1117-3.3: 30fa083933bebe0b89c616aa43699b4cefdb48b17781997db8f237397a3fbd9f
+      parts.cards.each/AO3401A: 7ca542bba089f25d238062261ef577c9db33ff484e14f119bf9e3e94de0be181
+      parts.cards.each/AO4407A: 29782aea370786c6a76a92cd6728ec05d1601fac4b112a4e72c9266a4c07f84a
+      parts.cards.each/B2B-XH-A: 5ca065a3b2d150e17fde71e35c2c9df1d600d9deb20252d5e3a88e2ec4a07d6c
+      parts.cards.each/B4B-XH-A: 80ae184de704a4ee5ecd8d09689e54046749c266fa6db6e4017ff24d9f88113c
+      parts.cards.each/B540C-13-F: 05d5b2e33ea3ba988287295c8b42926382508ef2d7ff71567dd45bf6bca1efd9
+      parts.cards.each/B5819W: 7bca2820ed8a055e89eb93c95f8341c2b49bbebaf2756d7c29abcd1d528aa233
+      parts.cards.each/BNO055: d3a6cf3e80e383428c98ac4b4253cef590dda50886c357ebc47bbe106f9334f6
+      parts.cards.each/BSS138: 6e09d91ef4ce5a1ee052123742ff40e568dbc22ebcac2cd9b841d12d2c268c1f
+      parts.cards.each/ER-OLED0.91-3W: a6b833ae301a244c60a5fd36260a5f384bc78ce543fe5471db1e188f6e798db3
+      parts.cards.each/ESP32-S3-WROOM-1-N16: 5a6791fdf186f265671c5146f10c2f78e98355131798403bec057363018acfcc
+      parts.cards.each/HL-PST-1608H203BC: 3bbd03213435ddeb3a44d7df6ab807c8d666c3c174ceec0fce02bcdfa57e51b5
+      parts.cards.each/HL-PST-1608U51GC: 00ddf09b7b4a52a89fcf1d62e84a8a604abd4fdcabd00d2d48ab9ebd817fc648
+      parts.cards.each/INA3221AIRGVR: db8b6822759f98f47a4944bfd64af513358cac883f80ad93db78cc2d069fec99
+      parts.cards.each/LM2596S-5.0: e32b6ddea2947c8423e01fca4e945d3bae761223f558303f0ea8eb3b5a623659
+      parts.cards.each/MAX6793TPSD2+: ef87b9b738dcbb0b062335d8a264a4e7481515fbffe51f26e0018eea097ed347
+      parts.cards.each/MCP2515-I_ST: 39a8d8a18d3a8b7e6b813fee8ffbf721deda4d75ae2117025ddabc163dc08360
+      parts.cards.each/PCM12SMTR: f457b6d874db6a92241ca932277c8787cc7b1574bb7a7e807da44323bbac44d3
+      parts.cards.each/PTS810SJS250SMTRLFS: c1b9337eaa4ac478adebecd8e6ef2778e50663ab7c9fe4289651f37acb400da0
+      parts.cards.each/RP2040: c88fa3d10654700c3aa6f24ecbe1557a67e93fd8a7c1242f0b02c8e7ef1e54eb
+      parts.cards.each/SM04B-GHS-TB: 7c3794d3e4462e3adf5f76376efd018e5fb8a923cc24d0feda2d2eee3d9d2eee
+      parts.cards.each/SMBJ13A: 843a8ce33980b7fef2442e21d4353fa412deff6d65f8f89ff0b2c37405e2be6e
+      parts.cards.each/SN65HVD230DR: ce3d0441af4913d1cde46de830ebf2b4f034ea7cac19d1f20cfe5d5fe1d0e79b
+      parts.cards.each/SP3485EN-L_TR: 2c7eaacd926817954a6a98aabf566927490c49067c745d8b913384ec5db13975
+      parts.cards.each/SPX3819M5-L_TR: 62c996934c6f69898bd17fad5b3765c91fde49963d22db13750308ba41779bfe
+      parts.cards.each/SS34: e6b616517ad73c12ead7cfff8ce7138a72b8026bf8506bdc23fe1f9f393aee2a
+      parts.cards.each/SSW-104-01-T-S: f72ace49386407d1a5c4d7260436456112009ec0d8c172366eba0f1308a3c158
+      parts.cards.each/TB6612FNG: c4ae29dbeab6a3632a00a8a3445741a21720f258cfec695ef3b41a228be8b053
+      parts.cards.each/TMC2209-LA-T: 89376580e9edc51d7c0d976d9dbe7ac3454821eeb651684607d68bfeaa30c9fc
+      parts.cards.each/TSW-103-07-G-S: 8c24415ff33fffd80d70f2bb01f5fa3982607323fab660d9d457e794d478ab14
+      parts.cards.each/TSW-106-07-G-S: 17126c07068883555f75ec68e30e413f4b0afee6efbed0a6c3bf3206dd83114f
+      parts.cards.each/TXS0102DCUR: 01e9792371f6ca2d28b04a7050df19b444a91eace60e26595635207b7c18d651
+      parts.cards.each/TXS0104EPWR: 937d4851a207fb4a822373ebbfc74770b80e9bc0dfce01d2406ea33641f1f2b9
+      parts.cards.each/UJ20-C-H-G-SMT-1-P16-TR: 6dea8f3e6b97ed226b6182ca8e5f496bca244d685d015d2ec46389052c9de0d5
+      parts.cards.each/USBLC6-2SC6: 5070dacca4d48f1c6af8f2422797e470ad2e2428f39eee5df3578bb119140486
+      parts.cards.each/W25Q16JVSSIQ: cd4176c1cb8ad3a9cfd93b8ad75b6bb7c436ab0696fbf50d29a8e4964fdbf3b1
+      parts.cards.each/WS2812B-2020: 7e5741102e563576c517298607c21664172511d273ed0e29ed68ccb97c81d468
+    outputs:
+      library: null
+    origin: recorded
+  schematic/root:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/root: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      library: null
+    outputs:
+      schematic/root: c8b88fbdf75fecd9098db8622a4e7a551e491b87b227deec76362b2e0f253838
+    origin: recorded
+  schematic/power:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/power: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      library: null
+    outputs:
+      schematic/power: 078b09a7c777e1ef0f4b9fa8a52ce3b0880c8a33c4ad29dcc31f83a1038d50b9
+    origin: recorded
+  schematic/power_in:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/power_in: 32e981ae782000cd80b347e593ddf9ad0a2f09e40729ddab376c88cc55a6947b
+      library: null
+    outputs:
+      schematic/power_in: 5c159138432392a5f9f9b0f0264ec6e9627df24f54a6673500ee055f048768de
+    origin: recorded
+  schematic/buck_5v:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/buck_5v: 31e4f20064b1e07f42c14ac609cc3d38a62e67c1335517c9540550bc793b9589
+      library: null
+    outputs:
+      schematic/buck_5v: 19c1145f5dddf0a6d3659cb6ba5ca4b5198753b42fff36281c6f1f57c7572401
+    origin: recorded
+  schematic/ldo_3v3:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:55:59'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/ldo_3v3: c24d66ff56919f5f28c98c66183f352a641816cfcb90776f20ba4d654b902755
+      library: null
+    outputs:
+      schematic/ldo_3v3: 680faf0b3ef8982d0cb3ad71106182c968cdaab5a8a9f76b939bf04224cc0c8d
+    origin: recorded
+  schematic/monitor:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/monitor: 5175e3bd8ad31b2d4b5c7a0a009e8a395e267e5d2bfc7cd568459e15fc7c1785
+      library: null
+    outputs:
+      schematic/monitor: 1ac16bc770255f46c5edaffd2c40160ef31d5050165a9f22b636acea8a333e9a
+    origin: recorded
+  schematic/sensor_ldo:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/sensor_ldo: a08c75d0decffb21f1f659e4bfe67956126b7739bec081d8da96141899105aae
+      library: null
+    outputs:
+      schematic/sensor_ldo: 06887a10fc47e96e29c66e998785e0019e3ec3a7100c2c730057f37d0c1d9b75
+    origin: recorded
+  schematic/power_out:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/power_out: f20426e9d81f951afcfa18eed0433c17ae54f890bf82b1a608ac4ff6ccef6fe0
+      library: null
+    outputs:
+      schematic/power_out: 76c2165c5f015c43fd034f7a1f5017c34f5a05d011e4cb134e5ebf42c91d8257
+    origin: recorded
+  schematic/motion:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/motion: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      library: null
+    outputs:
+      schematic/motion: 3ee85654235330db4f6d3ef34ba2a6af851119e762246aa5479c7db591fd5cdb
+    origin: recorded
+  schematic/usb:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:56:01'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/usb: a7dafc986c07531cadbf09fa081158997ea6e05be61ea3ba77d51cd8a3618686
+      library: null
+    outputs:
+      schematic/usb: 9a623b8505ea56d87231a6aa709e1e00b663c8fe0a3594e8bc79a541b902e468
+    origin: recorded
+  schematic/esp32:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/esp32: 6630809ec5b6dcf99d5f5b94cb6cb7a2087c4f6accb26cf189b65a592dd4b436
+      library: null
+    outputs:
+      schematic/esp32: b41491e3e41688845c10de2bba7855af27a670059fcfb63f16ca3f9f15c5efe7
+    origin: recorded
+  schematic/dc_motors:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/dc_motors: 1957b0ee1fd3d75cfa8205e21137817c25d15e8ceec2b0684a5b46ab5c610efb
+      library: null
+    outputs:
+      schematic/dc_motors: e9bc3bc6240d5e0007e00ecc2e04e9385e955bd31be81b2202991cf4f9188e7b
+    origin: recorded
+  schematic/stepper:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/stepper: 63fb11c62a72ee07259ddf2eb9302dabfa7ef843e82c3887e4ecb5a53fb7d134
+      library: null
+    outputs:
+      schematic/stepper: 2253526b07514c0b7978ba59b3e20e5ec81735da438650987befc5a090cfee78
+    origin: recorded
+  schematic/servos:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:40'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/servos: a802b9c04ac07b636f7bbe5386f52e1ab672c3aef59c88afbbb76712332f60d8
+      library: null
+    outputs:
+      schematic/servos: c4f949e304e8570e10b2c2b263f90563c005edcabb94c8c073d2d4817fcf3755
+    origin: recorded
+  schematic/comms:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/comms: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      library: null
+    outputs:
+      schematic/comms: 450d465b0388599fdbf67b3678d7cb517e1139d56d267d619f4389f7c6483905
+    origin: recorded
+  schematic/rp2040:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:56:04'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/rp2040: 36f17922eb7865370fcff2c25bee5dc0b0d061b3622452577410347b8597aa41
+      library: null
+    outputs:
+      schematic/rp2040: 22d7dac97df284f5597563477c4d8a24742f698b52de085fd40b6e2952f73a77
+    origin: recorded
+  schematic/can:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/can: c54d98bd08c0766b58fd907a709c0451e854d5eb2f3b54c123eb2b13f48adff2
+      library: null
+    outputs:
+      schematic/can: ec37f32dfc95c8fab89bf4f9822cb728d65954061304c32d507cf1529b44b61e
+    origin: recorded
+  schematic/rs485:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/rs485: d3302f52e78a7f0555d4e723bd3e5819fa5c656ac33a6a5788cbc25b33ca7b3e
+      library: null
+    outputs:
+      schematic/rs485: b64b49a7a16320dd2d839bf34472a29f49b7b98f2a8209f6904665535ab34f9e
+    origin: recorded
+  schematic/ttl_uart:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/ttl_uart: 3c01eeee7b0f66b53aac8bfe14ab980c061bbf05db720ad318d8b21852032a3c
+      library: null
+    outputs:
+      schematic/ttl_uart: cbf0d9fc71b39b10915223297f578136ebda39d35c1d6199591ab0f8d10ce574
+    origin: recorded
+  schematic/ext_i2c:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/ext_i2c: 70965fa16794608faa3f6e621874de364933610783b23bc5d5060fd17a47546b
+      library: null
+    outputs:
+      schematic/ext_i2c: b63b519c834e03616d312cd7b790abe020d17a38189b9a1e76ea6d1580021cfe
+    origin: recorded
+  schematic/ext_spi:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/ext_spi: e5cc7ad5adfa49c90838004c5057fc7628fa983bb62dcf2d49cdd808b91e080d
+      library: null
+    outputs:
+      schematic/ext_spi: 01c9a8cd211539a4c66b3e94d4ceb4f7dc56d28eff38d9d2bcaeac65565d72e3
+    origin: recorded
+  schematic/pi_header:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/pi_header: dad7840b47ebca4f7e6de22208f4381bdd8aa50e741588f428e90e6682e5df70
+      library: null
+    outputs:
+      schematic/pi_header: 90c116962ccd31a8d78d63fc96a24b21340eb1605a3be35addf2227ed31277ff
+    origin: recorded
+  schematic/ui:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/ui: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      library: null
+    outputs:
+      schematic/ui: 6957cc802f0e91a8bbf2e5c06ff4efec14de4aee76d6b8fe93fd1bd0b20f0efd
+    origin: recorded
+  schematic/oled:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:56:07'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/oled: 55b489a16362a3db721a412030a427916c8f4599890045ea0d039e0cbed3903d
+      library: null
+    outputs:
+      schematic/oled: 9ee0a0258b82c54857e301f717dee59fc2a171239da7d01d6bdbb27a6fbf8c12
+    origin: recorded
+  schematic/status_leds:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T22:56:10'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/status_leds: ce3692706716bd915b8381b63a36ca2d75d1e4b0799c68fb2748a32a8cdb579f
+      library: null
+    outputs:
+      schematic/status_leds: 620ebe94b9c41d2c7b1a788e103bf53e1387a1eba67fa1a53d0302b4cd2547bd
+    origin: recorded
+  schematic/sensors:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/sensors: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      library: null
+    outputs:
+      schematic/sensors: 3a3f8c7afb95e3de0b1a07a02856831945c0de8a670d7486ef82c530cd8dd73e
+    origin: recorded
+  schematic/imu:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/imu: 3eedcec38f7e01f984fca08304a2562414a693d5d8a6592963c04a6bf38fc5ce
+      library: null
+    outputs:
+      schematic/imu: 3555479287cb38b13d1758bfc08013ac2f4b65249feb4eefe5a2362315735b46
+    origin: recorded
+  schematic/analog:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T19:31:41'
+    inputs:
+      blocks: 12e13ec52b4e7542cad604d7d08175fb9d5728f6bbfc7b5425bee70367b46379
+      parts/analog: 67c7309baa494ac9329155ea6f079b711842a5988869e61d796a7ee45c206a91
+      library: null
+    outputs:
+      schematic/analog: 8717aeb2593006a124942c74b678274f58348bbb572abc537195909d7a6f2cd3
+    origin: recorded
+  constraints:
+    status: passed
+    by: Claude Code
+    time: '2026-12-26T01:01:48'
+    inputs:
+      declaration.profile: 2f58834b3ecf0b9fac8d8257efcad6c8d09a9a5ca89994272d8f81f5e198ce25
+      declaration.rails: 39d26d09e32115dcc682324e4b1834e04e7c61424c1eec48c26dfb12b04b7153
+      declaration.compiled: 1f6bf7176bec5b98d65cd891681bd32a115904dfe885e40274dece621bd25651
+    outputs:
+      rules.placement: null
+      rules.routing: 842b578280e583d65d91019edbe029e150a86f3c10eb2141270fd88ff4c9bce6
+      rules.all: 6535053aa052abc1f9462385b8002afa0f862a1a963d6d6a3a6c39791bcecf63
+    origin: recorded
+  mechanical:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:43:34'
+    inputs:
+      declaration.mechanical: 0afd6d7757abe59f277183a50c78be246a8b3761531c73e8a024ecd9b58428e4
+      parts/root: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/power: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/power_in: 32e981ae782000cd80b347e593ddf9ad0a2f09e40729ddab376c88cc55a6947b
+      parts/buck_5v: 31e4f20064b1e07f42c14ac609cc3d38a62e67c1335517c9540550bc793b9589
+      parts/ldo_3v3: c24d66ff56919f5f28c98c66183f352a641816cfcb90776f20ba4d654b902755
+      parts/monitor: 5175e3bd8ad31b2d4b5c7a0a009e8a395e267e5d2bfc7cd568459e15fc7c1785
+      parts/sensor_ldo: a08c75d0decffb21f1f659e4bfe67956126b7739bec081d8da96141899105aae
+      parts/power_out: f20426e9d81f951afcfa18eed0433c17ae54f890bf82b1a608ac4ff6ccef6fe0
+      parts/motion: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/usb: a7dafc986c07531cadbf09fa081158997ea6e05be61ea3ba77d51cd8a3618686
+      parts/esp32: 6630809ec5b6dcf99d5f5b94cb6cb7a2087c4f6accb26cf189b65a592dd4b436
+      parts/dc_motors: 1957b0ee1fd3d75cfa8205e21137817c25d15e8ceec2b0684a5b46ab5c610efb
+      parts/stepper: 63fb11c62a72ee07259ddf2eb9302dabfa7ef843e82c3887e4ecb5a53fb7d134
+      parts/servos: a802b9c04ac07b636f7bbe5386f52e1ab672c3aef59c88afbbb76712332f60d8
+      parts/comms: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/rp2040: 36f17922eb7865370fcff2c25bee5dc0b0d061b3622452577410347b8597aa41
+      parts/can: c54d98bd08c0766b58fd907a709c0451e854d5eb2f3b54c123eb2b13f48adff2
+      parts/rs485: d3302f52e78a7f0555d4e723bd3e5819fa5c656ac33a6a5788cbc25b33ca7b3e
+      parts/ttl_uart: 3c01eeee7b0f66b53aac8bfe14ab980c061bbf05db720ad318d8b21852032a3c
+      parts/ext_i2c: 70965fa16794608faa3f6e621874de364933610783b23bc5d5060fd17a47546b
+      parts/ext_spi: e5cc7ad5adfa49c90838004c5057fc7628fa983bb62dcf2d49cdd808b91e080d
+      parts/pi_header: dad7840b47ebca4f7e6de22208f4381bdd8aa50e741588f428e90e6682e5df70
+      parts/ui: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/oled: 55b489a16362a3db721a412030a427916c8f4599890045ea0d039e0cbed3903d
+      parts/status_leds: ce3692706716bd915b8381b63a36ca2d75d1e4b0799c68fb2748a32a8cdb579f
+      parts/sensors: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      parts/imu: 3eedcec38f7e01f984fca08304a2562414a693d5d8a6592963c04a6bf38fc5ce
+      parts/analog: 67c7309baa494ac9329155ea6f079b711842a5988869e61d796a7ee45c206a91
+    outputs:
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+    origin: recorded
+  placement/root:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/root: c8b88fbdf75fecd9098db8622a4e7a551e491b87b227deec76362b2e0f253838
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/power:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/power: 078b09a7c777e1ef0f4b9fa8a52ce3b0880c8a33c4ad29dcc31f83a1038d50b9
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/power_in:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/power_in: 5c159138432392a5f9f9b0f0264ec6e9627df24f54a6673500ee055f048768de
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/buck_5v:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/buck_5v: 19c1145f5dddf0a6d3659cb6ba5ca4b5198753b42fff36281c6f1f57c7572401
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/ldo_3v3:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/ldo_3v3: 680faf0b3ef8982d0cb3ad71106182c968cdaab5a8a9f76b939bf04224cc0c8d
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/monitor:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/monitor: 1ac16bc770255f46c5edaffd2c40160ef31d5050165a9f22b636acea8a333e9a
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/sensor_ldo:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/sensor_ldo: 06887a10fc47e96e29c66e998785e0019e3ec3a7100c2c730057f37d0c1d9b75
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/power_out:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/power_out: 76c2165c5f015c43fd034f7a1f5017c34f5a05d011e4cb134e5ebf42c91d8257
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/motion:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/motion: 3ee85654235330db4f6d3ef34ba2a6af851119e762246aa5479c7db591fd5cdb
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/usb:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/usb: 9a623b8505ea56d87231a6aa709e1e00b663c8fe0a3594e8bc79a541b902e468
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/esp32:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/esp32: b41491e3e41688845c10de2bba7855af27a670059fcfb63f16ca3f9f15c5efe7
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/dc_motors:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/dc_motors: e9bc3bc6240d5e0007e00ecc2e04e9385e955bd31be81b2202991cf4f9188e7b
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/stepper:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/stepper: 2253526b07514c0b7978ba59b3e20e5ec81735da438650987befc5a090cfee78
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/servos:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/servos: c4f949e304e8570e10b2c2b263f90563c005edcabb94c8c073d2d4817fcf3755
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/comms:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/comms: 450d465b0388599fdbf67b3678d7cb517e1139d56d267d619f4389f7c6483905
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/rp2040:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/rp2040: 22d7dac97df284f5597563477c4d8a24742f698b52de085fd40b6e2952f73a77
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/can:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/can: ec37f32dfc95c8fab89bf4f9822cb728d65954061304c32d507cf1529b44b61e
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/rs485:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/rs485: b64b49a7a16320dd2d839bf34472a29f49b7b98f2a8209f6904665535ab34f9e
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/ttl_uart:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/ttl_uart: cbf0d9fc71b39b10915223297f578136ebda39d35c1d6199591ab0f8d10ce574
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/ext_i2c:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/ext_i2c: b63b519c834e03616d312cd7b790abe020d17a38189b9a1e76ea6d1580021cfe
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/ext_spi:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/ext_spi: 01c9a8cd211539a4c66b3e94d4ceb4f7dc56d28eff38d9d2bcaeac65565d72e3
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/pi_header:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/pi_header: 90c116962ccd31a8d78d63fc96a24b21340eb1605a3be35addf2227ed31277ff
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/ui:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/ui: 6957cc802f0e91a8bbf2e5c06ff4efec14de4aee76d6b8fe93fd1bd0b20f0efd
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/oled:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/oled: 9ee0a0258b82c54857e301f717dee59fc2a171239da7d01d6bdbb27a6fbf8c12
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/status_leds:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/status_leds: 620ebe94b9c41d2c7b1a788e103bf53e1387a1eba67fa1a53d0302b4cd2547bd
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/sensors:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/sensors: 3a3f8c7afb95e3de0b1a07a02856831945c0de8a670d7486ef82c530cd8dd73e
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/imu:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/imu: 3555479287cb38b13d1758bfc08013ac2f4b65249feb4eefe5a2362315735b46
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  placement/analog:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:52:34'
+    inputs:
+      schematic/analog: 8717aeb2593006a124942c74b678274f58348bbb572abc537195909d7a6f2cd3
+      rules.placement: null
+      mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+      floorplan: d479c6ac2f67a9dcea9b776c86f03229b1ef43229d511991ef7a2f39ff2863af
+      declaration.placement: 28cbea520f01531fe9b4923fb84932f77db08c04d000b17e0d159b0ec071fe0c
+    outputs:
+      board: 1b1f09bc27e3d30036843e6b07528537bf1e88a751280d641381586c6025bfa2
+    origin: recorded
+  critical:
+    status: passed
+    by: Claude Code
+    time: '2026-12-25T23:58:27'
+    inputs:
+      rules.routing: 842b578280e583d65d91019edbe029e150a86f3c10eb2141270fd88ff4c9bce6
+    outputs:
+      board: 05fcfe930d0f140cd00c8e5be9296df5a1f33baf8eb5d8ce9e8eff04f78391e1
+    origin: recorded
+  routed:
+    status: passed
+    by: Claude Code
+    time: '2026-12-26T00:20:28'
+    inputs:
+      rules.routing: 842b578280e583d65d91019edbe029e150a86f3c10eb2141270fd88ff4c9bce6
+    outputs:
+      board: 2f3f4b1daaee98e14786f084aa0584bcb2eaa392a90cfa25c10305169c6229dd
+    origin: recorded
+  cleanup:
+    status: passed
+    by: Claude Code
+    time: '2026-12-26T00:36:27'
+    inputs:
+      rules.all: 6535053aa052abc1f9462385b8002afa0f862a1a963d6d6a3a6c39791bcecf63
+    outputs:
+      board: ebd01be979ab45a0d94f03cdf932e9f07c35af3120390408256f9101e637e27f
+    origin: recorded
+  pours:
+    status: passed
+    by: Claude Code
+    time: '2026-12-26T00:37:18'
+    inputs:
+      rules.all: 6535053aa052abc1f9462385b8002afa0f862a1a963d6d6a3a6c39791bcecf63
+    outputs:
+      board: ebd01be979ab45a0d94f03cdf932e9f07c35af3120390408256f9101e637e27f
+    origin: recorded
+  verification:
+    status: passed
+    by: Independent reviewer (separate Claude agent)
+    time: '2026-12-26T02:18:21'
+    inputs:
+      board: 5433d16e8b06e409d675bf08516bfdc30c9c0aedcde34dacec1af037fd2e4dd5
+      rules.all: 6535053aa052abc1f9462385b8002afa0f862a1a963d6d6a3a6c39791bcecf63
+      requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+    outputs: {}
+    origin: recorded
+delegated:
+  grants: []
+  accepted: []
+  recorded_by_agents:
+  - kind: deviation
+    id: D-001
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: Yes I accept now go and draw the layout
+    date: '2026-12-25'
+  - kind: deviation
+    id: D-002
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: Yes I accept now go and draw the layout
+    date: '2026-12-25'
+  - kind: deviation
+    id: D-003
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: Yes I accept now go and draw the layout
+    date: '2026-12-25'
+  - kind: deviation
+    id: D-004
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-005
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: Yes go on with your recommendations
+    date: '2026-12-25'
+  - kind: deviation
+    id: D-007
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-008
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-009
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-010
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-011
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-012
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-013
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-014
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-015
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-016
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-017
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-018
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-019
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-020
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: deviation
+    id: D-021
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: I accept everything commit and push everything
+    date: '2026-12-26'
+  - kind: change
+    id: '0004'
+    by: Zafer Doğan Budak
+    recorded_by: Claude Code
+    answer: Go on with your own recommendations finish the board do not stop until
+      you finish
+    date: '2026-12-25'
+  lines:
+  - 'approvals in the owner''s name that an agent recorded: 21 (check that the words
+    are yours)'
+  - '  deviation D-001, Zafer Doğan Budak, 2026-12-25, recorded by Claude Code: "Yes
+    I accept now go and draw the layout"'
+  - '  deviation D-002, Zafer Doğan Budak, 2026-12-25, recorded by Claude Code: "Yes
+    I accept now go and draw the layout"'
+  - '  deviation D-003, Zafer Doğan Budak, 2026-12-25, recorded by Claude Code: "Yes
+    I accept now go and draw the layout"'
+  - '  deviation D-004, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-005, Zafer Doğan Budak, 2026-12-25, recorded by Claude Code: "Yes
+    go on with your recommendations"'
+  - '  deviation D-007, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-008, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-009, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-010, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-011, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-012, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-013, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-014, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-015, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-016, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-017, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-018, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-019, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-020, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  deviation D-021, Zafer Doğan Budak, 2026-12-26, recorded by Claude Code: "I
+    accept everything commit and push everything"'
+  - '  change 0004, Zafer Doğan Budak, 2026-12-25, recorded by Claude Code: "Go on
+    with your own recommendations finish the board do not stop until you finish"'
+files:
+  assembly/little_daisies_hat-assembly-bottom.pdf:
+    sha256: ec0fdddb0158ae70c5a86604e2cfa08ac0070bfd74e612e80bd24631e1b66854
+    content_sha256: e0fe5955be6b3dfb2f457980cf932f0cecc908b32e9e110950436ca16014b291
+    bytes: 297619
+    item: assembly_pdf
+  assembly/little_daisies_hat-assembly-top.pdf:
+    sha256: b4290800289775fe6ff91c4fb1400ee9c28c74406a1cf318c0d8ab122252ac77
+    content_sha256: 5a1d3777b20e0f2889bb22eba1f0628e0c0329729f3d4cffc7c634dd4c4b6070
+    bytes: 328490
+    item: assembly_pdf
+  assembly/little_daisies_hat-bom-jlcpcb.csv:
+    sha256: 93aa1f959453594caa76e7935bbfc83c003a1bfa121324d7b4d93eba52abfcc7
+    content_sha256: 93aa1f959453594caa76e7935bbfc83c003a1bfa121324d7b4d93eba52abfcc7
+    bytes: 14390
+    item: bom
+  assembly/little_daisies_hat-cpl-jlcpcb.csv:
+    sha256: 0d8765b0a58bb71ea6a4fee750f3ff365efb06354ac5f0b9bd3be40445bac4c4
+    content_sha256: 0d8765b0a58bb71ea6a4fee750f3ff365efb06354ac5f0b9bd3be40445bac4c4
+    bytes: 15496
+    item: cpl
+  docs/compliance-matrix.csv:
+    sha256: d8fc1e620ed1b09e54b9271cd1a889396a77601d414e4dc3826bf31bfc2f7b8f
+    content_sha256: 8626bf116142bb9e71bbec74d6ee5845d17cf9cf0df2ec3b72b4e61967922ab4
+    bytes: 642371
+    item: matrix
+  docs/compliance-matrix.md:
+    sha256: 96621f9475f3c51548afe7edefcbe899c87de17e66baaa144767152e26ddc88e
+    content_sha256: ed82abe3e93df3e0dd4100f9c075d5606305e358053c7431cd6f499e7b32bbc3
+    bytes: 645168
+    item: matrix
+  docs/fab-notes.md:
+    sha256: 689f84bd32ab656ea11ec3c65011fd99ac8fb3b588d1ec33f42aead71c742945
+    content_sha256: 689f84bd32ab656ea11ec3c65011fd99ac8fb3b588d1ec33f42aead71c742945
+    bytes: 3014
+    item: fab_notes
+  docs/little_daisies_hat-schematic.pdf:
+    sha256: 9b859a46df8e0d9847ec6d512f611bae4207c61c6812ea131c3aaa2eb15be832
+    content_sha256: c50a2b23b1052b7e36529a5e88b83a13d0fc8dff19c5eb14a9e4509e0ee8e7fb
+    bytes: 1097179
+    item: schematic_pdf
+  gerbers/little_daisies_hat-B_Cu.gbl:
+    sha256: 05f2b600781b541f031bbeb7a83a38857e422b2d25ec38a9d5937767dd2cdea4
+    content_sha256: 7106fb628ab0cc0e5ee3817fd13af532eb6d9022d02f1c38a5def3df668288e2
+    bytes: 1087640
+    item: gerbers
+  gerbers/little_daisies_hat-B_Mask.gbs:
+    sha256: 00196e4b6515fbcdbbf6023bb3a837d252f1422db030f701d039a6c2eefa14ad
+    content_sha256: 18e61f721b3c9ff99412e867d8f66e1d082e856b47c3f4161d8b1e566fde94d4
+    bytes: 21153
+    item: gerbers
+  gerbers/little_daisies_hat-B_Paste.gbp:
+    sha256: 0bda23e2f32014cd72be0baaf35431c6ed1e7995fc5d139c606254f790fa86f3
+    content_sha256: 47bfb4c2f0a43b0e8cabc31d162a9c46688c511eb0fb3f75ac5d6b91b578575f
+    bytes: 17001
+    item: gerbers
+  gerbers/little_daisies_hat-B_Silkscreen.gbo:
+    sha256: 5c0e3157db904317f2ef3db9c35b644cdfeae8b28bb2cb607fff493f1ee0532d
+    content_sha256: ad926eaa26c2e758ae686476b42703d9fe124edd3c016724f53334f0a99d7880
+    bytes: 189863
+    item: gerbers
+  gerbers/little_daisies_hat-Edge_Cuts.gm1:
+    sha256: de43a877c197f114c8e8e062230f34e27fd751bafa82f252c14dc1e749a7ca72
+    content_sha256: 14b8dcc9e56190c47a2ff6468f2f108d474d0d3051636099cc2b3f9136bfd513
+    bytes: 1258
+    item: gerbers
+  gerbers/little_daisies_hat-F_Cu.gtl:
+    sha256: 1a216fd5e45ead554977616ff76670858a428b6f1eab2c137162da98d79a45dc
+    content_sha256: bc74753f3cba72435e390e1bc8fe7ebcbb9f08d8c93719ae355eafc8223fb2fe
+    bytes: 1354564
+    item: gerbers
+  gerbers/little_daisies_hat-F_Mask.gts:
+    sha256: fd036c4a58280b587d3d1252917c12242136a64314e92bc6317f1c073bc04295
+    content_sha256: e6e9cd643118eb9b2d5a5ceb2e6b122dd4cd606874203f5a00262ff43fbebaf6
+    bytes: 24757
+    item: gerbers
+  gerbers/little_daisies_hat-F_Paste.gtp:
+    sha256: b6fc0fb72943442824d6cfad47eff57a227dac25a050aff6ad4466ee0e970de3
+    content_sha256: 5cd317ab76d84e6cb33d677c5e16b1ae4df20283fd0ee656311701481a6d9df3
+    bytes: 20174
+    item: gerbers
+  gerbers/little_daisies_hat-F_Silkscreen.gto:
+    sha256: 3941d339df8f92840f7d15228e60b7c9a906343cc60a8529c34295744e39ce18
+    content_sha256: b44f2e6fa5d77a731ddf12987bd81171ba029b5520cab1b9faa6155c46d8aad7
+    bytes: 258824
+    item: gerbers
+  gerbers/little_daisies_hat-In1_Cu.g1:
+    sha256: 03b8d0797da485285fd6c63b6253d560819991264c5506ed6b86c92166f6409a
+    content_sha256: f889a3f14ba9e39c8f082fc681b1d08cde245a5cad87936417d74aaf89a6039c
+    bytes: 373153
+    item: gerbers
+  gerbers/little_daisies_hat-In2_Cu.g2:
+    sha256: b26b35b8142a4996c200c9e205df570591084cc440e06ae7fb4df60a5245c948
+    content_sha256: 710abeb55d8c56e29b08434268c3149522e3971aca7bbea96aba40f68704be87
+    bytes: 586081
+    item: gerbers
+  gerbers/little_daisies_hat-NPTH.drl:
+    sha256: 05e586b5e0b59def831694dd131ce4d57966c6b5e77920389924ba7818b114ba
+    content_sha256: 70487ecef40c8dd377e303f4519a9131367bf61d54cacc0f6166c33c2177915f
+    bytes: 749
+    item: drill
+  gerbers/little_daisies_hat-PTH.drl:
+    sha256: b394420d1e0c18887b85ea3336bf9794f7cad9c7a2d735a22f2d59c62f4220e2
+    content_sha256: ee6ed30f684df69d230e05871da347bf60ff7ea04bf1c4a75f7eeda093909a28
+    bytes: 8474
+    item: drill
+  gerbers/little_daisies_hat-job.gbrjob:
+    sha256: 3d9269096663f7c9a662904efc79e89f44eaff76b11b7d3d228e22afdae98f21
+    content_sha256: fe2d5f5bb915f778e211ca0070a6626ac32411a8d86dbdf6b1e244a1208f3418
+    bytes: 3790
+    item: gerbers
+  little_daisies_hat-gerbers.zip:
+    sha256: 0f1023ac9ead85ca775313b1367461df5fb649a2d99029ac4d171a630598d4ff
+    content_sha256: 3992c3ea29df43e139a19fcf5d1461f21c9f98c79fe34ad02eaff19eb67920b3
+    bytes: 963528
+    item: gerber_zip
+gerber_layers:
+- F.Cu
+- In1.Cu
+- In2.Cu
+- B.Cu
+- F.Paste
+- F.SilkS
+- F.Mask
+- B.Mask
+- B.SilkS
+- B.Paste
+- Edge.Cuts
+copper_layers: 4
+bom:
+  lines: 219
+  parts: 232
+  dnp: []
+  left_out:
+    kind mechanical:
+    - H1
+    - H2
+    - H3
+    - H4
+    - TP1
+    - TP10
+    - TP11
+    - TP12
+    - TP13
+    - TP14
+    - TP15
+    - TP2
+    - TP3
+    - TP4
+    - TP5
+    - TP6
+    - TP7
+    - TP8
+    - TP9
+  problems: []
+  no_part_number:
+  - 'analog: J6'
+  - 'analog: J7'
+  - 'analog: J8'
+  - 'analog: J9'
+  - 'analog: R81'
+  - 'analog: R82'
+  - 'analog: R83'
+  - 'analog: R84'
+  - 'analog: C77'
+  - 'analog: C78'
+  - 'analog: C79'
+  - 'analog: C80'
+  - 'buck_5v: U4'
+  - 'buck_5v: C19, C62'
+  - 'buck_5v: C61'
+  - 'buck_5v: L1'
+  - 'buck_5v: C20'
+  - 'buck_5v: C25'
+  - 'can: U14'
+  - 'can: R46'
+  - 'can: C43'
+  - 'can: Y3'
+  - 'can: C41'
+  - 'can: C42'
+  - 'can: C44'
+  - 'can: R45'
+  - 'can: R51'
+  - 'can: J23'
+  - 'dc_motors: J15'
+  - 'dc_motors: J10'
+  - 'esp32: Q2'
+  - 'ext_i2c: U18'
+  - 'ext_i2c: C48'
+  - 'ext_i2c: C59'
+  - 'ext_i2c: R59'
+  - 'ext_i2c: R22'
+  - 'ext_i2c: R23'
+  - 'ext_i2c: J14'
+  - 'ext_spi: U19'
+  - 'ext_spi: C50'
+  - 'ext_spi: C51'
+  - 'ext_spi: R53'
+  - 'ext_spi: J11'
+  - 'imu: U9'
+  - 'imu: C21'
+  - 'imu: C22'
+  - 'imu: C23'
+  - 'imu: R27'
+  - 'imu: R28'
+  - 'imu: R20'
+  - 'imu: R21'
+  - 'ldo_3v3: C3'
+  - 'ldo_3v3: C4'
+  - 'ldo_3v3: R97'
+  - 'monitor: R24'
+  - 'monitor: R25'
+  - 'monitor: R26'
+  - 'monitor: FB1'
+  - 'monitor: C6'
+  - 'monitor: U10'
+  - 'monitor: C24'
+  - 'monitor: R29'
+  - 'oled: DISP1'
+  - 'pi_header: J13'
+  - 'pi_header: R71'
+  - 'pi_header: R72'
+  - 'pi_header: R76'
+  - 'pi_header: R77'
+  - 'pi_header: R73'
+  - 'pi_header: R74'
+  - 'pi_header: R75'
+  - 'pi_header: R78'
+  - 'pi_header: R79'
+  - 'pi_header: Q4'
+  - 'pi_header: Q5'
+  - 'pi_header: Q6'
+  - 'pi_header: Q7'
+  - 'pi_header: R93'
+  - 'power_in: J16'
+  - 'power_in: F1'
+  - 'power_in: Q1'
+  - 'power_in: R60'
+  - 'power_in: C60'
+  - 'power_out: J28'
+  - 'power_out: J32'
+  - 'power_out: R49'
+  - 'power_out: D8'
+  - 'power_out: R50'
+  - 'power_out: R52'
+  - 'power_out: F2'
+  - 'rp2040: U11'
+  - 'rp2040: C35, C36, C37, C40 +5'
+  - 'rp2040: C34'
+  - 'rp2040: C38'
+  - 'rp2040: C39, C72'
+  - 'rp2040: R42'
+  - 'rp2040: C32'
+  - 'rp2040: C33'
+  - 'rp2040: R40'
+  - 'rp2040: R41'
+  - 'rp2040: SW3'
+  - 'rp2040: R43'
+  - 'rp2040: Q3'
+  - 'rp2040: R67'
+  - 'rp2040: R68'
+  - 'rp2040: J17'
+  - 'rp2040: R69'
+  - 'rp2040: R70'
+  - 'rs485: U16'
+  - 'rs485: C45'
+  - 'rs485: R47'
+  - 'rs485: R54'
+  - 'rs485: R55'
+  - 'rs485: R95'
+  - 'rs485: R96'
+  - 'rs485: J24'
+  - 'sensor_ldo: C16'
+  - 'sensor_ldo: C17'
+  - 'sensor_ldo: C18'
+  - 'sensor_ldo: R30'
+  - 'sensor_ldo: R31'
+  - 'sensor_ldo: R32'
+  - 'sensor_ldo: R94'
+  - 'sensor_ldo: C84'
+  - 'status_leds: D3'
+  - 'status_leds: D4'
+  - 'status_leds: D5'
+  - 'status_leds: D6'
+  - 'ttl_uart: U17'
+  - 'ttl_uart: C46'
+  - 'ttl_uart: C52'
+  - 'ttl_uart: R56'
+  - 'ttl_uart: J25'
+  - 'usb: R91'
+  - 'usb: R92'
+cpl:
+  parts: 247
+  proven: {}
+  unfit: {}
+  corrected:
+    C4:
+      by: footprint
+      rule: footprint ^CP_EIA-
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    C11:
+      by: footprint
+      rule: footprint ^CP_Elec_8x10.5
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    C19:
+      by: footprint
+      rule: footprint ^CP_Elec_10x10
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    C20:
+      by: footprint
+      rule: footprint ^CP_Elec_10x10
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    C62:
+      by: footprint
+      rule: footprint ^CP_Elec_10x10
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    C64:
+      by: footprint
+      rule: footprint ^CP_Elec_8x10.5
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    C91:
+      by: footprint
+      rule: footprint ^CP_Elec_8x10.5
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    D3:
+      by: footprint
+      rule: footprint ^LED_WS2812B-2020_PLCC4_2.0x2.0mm
+      rotation: 90
+      offset:
+      - 0.0
+      - 0.0
+    D4:
+      by: footprint
+      rule: footprint ^LED_WS2812B-2020_PLCC4_2.0x2.0mm
+      rotation: 90
+      offset:
+      - 0.0
+      - 0.0
+    D5:
+      by: footprint
+      rule: footprint ^LED_WS2812B-2020_PLCC4_2.0x2.0mm
+      rotation: 90
+      offset:
+      - 0.0
+      - 0.0
+    D6:
+      by: footprint
+      rule: footprint ^LED_WS2812B-2020_PLCC4_2.0x2.0mm
+      rotation: 90
+      offset:
+      - 0.0
+      - 0.0
+    J23:
+      by: footprint
+      rule: footprint ^JST_GH_SM
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    J24:
+      by: footprint
+      rule: footprint ^JST_GH_SM
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    J25:
+      by: footprint
+      rule: footprint ^JST_GH_SM
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    Q1:
+      by: footprint
+      rule: footprint ^SOIC-
+      rotation: 270
+      offset:
+      - 0.0
+      - 0.0
+    Q2:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+    Q3:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+    Q4:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+    Q5:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+    Q6:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+    Q7:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+    Q8:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+    U1:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+    U2:
+      by: footprint
+      rule: footprint ^SOT-223
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    U6:
+      by: footprint
+      rule: footprint ^SSOP-
+      rotation: 270
+      offset:
+      - 0.0
+      - 0.0
+    U12:
+      by: footprint
+      rule: footprint ^SOIC-
+      rotation: 270
+      offset:
+      - 0.0
+      - 0.0
+    U13:
+      by: footprint
+      rule: footprint ^(.*?_|V)?QFN-(16|20|24|28|40)(-|_|$)
+      rotation: 270
+      offset:
+      - 0.0
+      - 0.0
+    U14:
+      by: footprint
+      rule: footprint ^TSSOP-
+      rotation: 270
+      offset:
+      - 0.0
+      - 0.0
+    U15:
+      by: footprint
+      rule: footprint ^SOIC-
+      rotation: 270
+      offset:
+      - 0.0
+      - 0.0
+    U16:
+      by: footprint
+      rule: footprint ^SOIC-
+      rotation: 270
+      offset:
+      - 0.0
+      - 0.0
+    U17:
+      by: footprint
+      rule: footprint ^VSSOP-8_
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    U18:
+      by: footprint
+      rule: footprint ^VSSOP-8_
+      rotation: 180
+      offset:
+      - 0.0
+      - 0.0
+    U19:
+      by: footprint
+      rule: footprint ^TSSOP-
+      rotation: 270
+      offset:
+      - 0.0
+      - 0.0
+    U20:
+      by: footprint
+      rule: footprint ^SOT-23
+      rotation: -90
+      offset:
+      - 0.0
+      - 0.0
+  uncorrected:
+    C_0603_1608Metric:
+    - C1
+    - C12
+    - C27
+    - C29
+    - C30
+    - C55
+    - C56
+    - C60
+    - C92
+    C_0805_2012Metric:
+    - C3
+    - C6
+    - C8
+    - C13
+    - C17
+    - C18
+    - C57
+    - C58
+    - C73
+    - C90
+    C_0402_1005Metric:
+    - C5
+    - C7
+    - C10
+    - C21
+    - C22
+    - C23
+    - C24
+    - C25
+    - C28
+    - C31
+    - C32
+    - C33
+    - C34
+    - C35
+    - C36
+    - C37
+    - C38
+    - C39
+    - C40
+    - C41
+    - C42
+    - C43
+    - C44
+    - C45
+    - C46
+    - C47
+    - C48
+    - C50
+    - C51
+    - C52
+    - C53
+    - C54
+    - C59
+    - C67
+    - C68
+    - C69
+    - C70
+    - C71
+    - C72
+    - C74
+    - C75
+    - C76
+    - C77
+    - C78
+    - C79
+    - C80
+    - C81
+    - C82
+    - C83
+    - C84
+    C_1206_3216Metric:
+    - C16
+    - C26
+    - C61
+    - C65
+    - C66
+    D_SMC:
+    - D2
+    LED_0603_1608Metric:
+    - D7
+    - D8
+    - D9
+    D_SMA:
+    - D10
+    D_SMB:
+    - D11
+    D_SOD-123:
+    - D13
+    Hirose_FH19SC-15S-0.5SH_ER-OLED0.91-3W:
+    - DISP1
+    Fuse_Littelfuse-NANO2-451_453:
+    - F1
+    - F2
+    L_0603_1608Metric:
+    - FB1
+    USB_C_Receptacle_GCT_USB4105_16P_Trim0.01:
+    - J1
+    PinHeader_1x03_P2.54mm_Vertical:
+    - J2
+    - J3
+    - J4
+    - J5
+    - J17
+    PinSocket_1x03_P2.54mm_Vertical:
+    - J6
+    - J7
+    - J8
+    - J9
+    TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal:
+    - J10
+    - J15
+    - J16
+    PinHeader_1x06_P2.54mm_Vertical:
+    - J11
+    PinSocket_2x20_P2.54mm_Vertical:
+    - J13
+    PinSocket_1x04_P2.54mm_Vertical:
+    - J14
+    JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical:
+    - J27
+    JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical:
+    - J28
+    - J32
+    L_Bourns_SRR1210A:
+    - L1
+    R_0603_1608Metric:
+    - R1
+    - R2
+    - R4
+    - R5
+    - R6
+    - R10
+    - R11
+    - R20
+    - R21
+    - R22
+    - R23
+    - R27
+    - R28
+    - R29
+    - R30
+    - R31
+    - R32
+    - R33
+    - R37
+    - R38
+    - R40
+    - R43
+    - R45
+    - R46
+    - R47
+    - R48
+    - R51
+    - R52
+    - R53
+    - R54
+    - R55
+    - R56
+    - R57
+    - R58
+    - R59
+    - R60
+    - R61
+    - R63
+    - R64
+    - R65
+    - R66
+    - R68
+    - R73
+    - R74
+    - R75
+    - R78
+    - R79
+    - R80
+    - R85
+    - R93
+    - R94
+    - R95
+    - R96
+    R_0402_1005Metric:
+    - R7
+    - R41
+    - R42
+    - R49
+    - R50
+    - R62
+    - R67
+    - R69
+    - R70
+    - R71
+    - R72
+    - R76
+    - R77
+    - R81
+    - R82
+    - R83
+    - R84
+    - R90
+    - R91
+    - R92
+    - R97
+    R_1206_3216Metric:
+    - R24
+    - R25
+    - R26
+    - R35
+    - R36
+    SW_SPST_PTS810:
+    - SW1
+    - SW2
+    - SW3
+    SW_SPDT_PCM12:
+    - SW4
+    - SW5
+    SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile:
+    - SW6
+    TestPoint_Pad_D1.5mm:
+    - TP1
+    - TP2
+    - TP3
+    - TP4
+    - TP5
+    - TP6
+    - TP9
+    - TP10
+    TestPoint_Pad_D1.0mm:
+    - TP7
+    - TP8
+    - TP11
+    - TP12
+    - TP13
+    - TP14
+    - TP15
+    ESP32-S3-WROOM-1_Via0.3mm:
+    - U3
+    TO-263-5_TabPin3:
+    - U4
+    TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm:
+    - U8
+    LGA-28_5.2x3.8mm_P0.5mm:
+    - U9
+    Texas_RGV0016A_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm:
+    - U10
+    QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm:
+    - U11
+    Crystal_SMD_3225-4Pin_3.2x2.5mm:
+    - Y2
+    - Y3
+  left_out:
+    excluded from position files:
+    - FID1
+    - FID2
+    - FID3
+    - FID4
+    - FID5
+    - FID6
+    excluded from the BOM:
+    - H1
+    - H2
+    - H3
+    - H4
+  table:
+    name: jlcpcb-rotations
+    rows: 59
+    sha256: fce26b890863fa56c6fc8d91a44241d9f3b420c78da28a10bc13204903542698
+    upstream: matthewlai/JLCKicadTools
+    commit: 500a9fff5998edb23f9bc36920a6f8f598f4ff67
+    licence: GPL-3.0
+    missing: false
+  kicad_check: []
+matrix:
+  pass: 102
+  fail: 0
+  deviation: 15
+  waived: 1
+  not checked: 1518
+  review answered: 52
+fab_notes_missing: []
+tools:
+  pcbrules:
+    commit: 1392afa7c33ec1761f27d09c2ad4119e74213ae6
+    uncommitted_changes: false
+  kicad: 10.0.9
+  kicad_cli: 10.0.9
+  interactive_html_bom: not installed
+log: /home/zado/.cache/pcb-rules/logs/release-little_daisies_hat-A-20261226-022853.log
+notes:
+- 'InteractiveHtmlBom is not installed: no interactive BOM (install it in KiCad''s
+  plugin manager)'
+- '21 approval(s) in the owner''s name were recorded by an agent: `pcbrules release
+  show A` lists them with the owner''s words'
