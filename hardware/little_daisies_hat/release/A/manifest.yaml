@@ -2439,3 +2439,7 @@ notes:
   plugin manager)'
 - '21 approval(s) in the owner''s name were recorded by an agent: `pcbrules release
   show A` lists them with the owner''s words'
+frozen_by: zado
+frozen_at: '2026-12-26T02:40:55'
+approval_recorded_by: Claude Code
+answer: freeze revision A and push it
