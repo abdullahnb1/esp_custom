@@ -1,0 +1,138 @@
+# Part card for RP2040 (cards-comms, stage parts). Circuit numbers not in this PDF (15 pF, 1 k, 10 k, 1 k BOOTSEL) are in "Hardware design with RP2040" (pack vendor-raspberrypi, rp2040-hw, PDF pages 10-11).
+card: 1
+mpn: RP2040
+manufacturer: Raspberry Pi
+family: mcu
+package:
+  name: QFN-56
+  pins: 57
+  pitch: {value: 0.40, unit: mm, page: 585, drawing: true, quote: "0.40", unit_quote: "Dimensions in mm"}
+  # body 7 x 7 mm (page 585, "The RP2040 7×7 mm QFN-56 package")
+  land: {source: datasheet, page: 585, quote: "Recommended PCB Footprint for the RP2040 QFN-56 package"}
+
+datasheet:
+  url: "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+  sha256: "32288d6569556cc8347a978b71af030f9e6d317f87f89f29b0c841cf016462c0"
+  pages: 615
+  title: "RP2040 Datasheet"
+status: checked
+checked_by: Claude Code
+checked: {by: "Claude Code", sha256: "a5a90cbb550aa0764ff9b8eb97b65b2e289d1c38d812439b4a5a567cc52db6d6", date: 2026-12-25}
+facts:
+  vdd_abs_max: {value: 3.63, unit: V, page: 591, quotes: ["IOVDD −0.5 3.63 V"], column: "Maximum", unit_quote: "V"}
+  vdd_max: {value: 3.63, unit: V, page: 599, quote: "IOVDD Digital IO 1.62 1.8 / 3.3 3.63 V", column: "Max", unit_quote: "V"}
+  vdd_min: {value: 1.62, unit: V, page: 599, quote: "IOVDD Digital IO 1.62 1.8 / 3.3 3.63 V", column: "Min", unit_quote: "V"}
+  usb_vdd_min: {value: 3.135, unit: V, page: 599, quote: "USB_VDD USB PHY 3.135 3.3 3.63 V", column: "Min", unit_quote: "V"}
+  dvdd_min: {value: 1.05, unit: V, page: 599, quote: "Digital core 1.05 1.1 1.16 V", column: "Min", unit_quote: "V"}
+  dvdd_max: {value: 1.16, unit: V, page: 599, quote: "Digital core 1.05 1.1 1.16 V", column: "Max", unit_quote: "V"}
+  tj_max: {value: 125, unit: degC, page: 592, quote: "−40 125 °C", column: "Maximum", unit_quote: "°C"}
+  vio: {value: 0.5, unit: V, above: domain, page: 592, quote: "Voltage at IO VPIN −0.5 IOVDD + 0.5 V", column: "Maximum", unit_quote: "V"}
+  ft_unpowered_max: {value: 3.63, unit: V, page: 589, quote: "3.63 V and IOVDD is 0 V", at: "fault tolerant pins GPIO0-25, SWD, RUN with IOVDD off"}
+  io_pull_max: {value: 80, unit: kohm, page: 593, quote: "RPD 50 80 kΩ", column: "Maximum", unit_quote: "kΩ"}
+  spi_slave_max: {value: "can achieve a peak bit rate of 133 / 12 = ~11.083Mbps", unit: text, page: 482, quote: "can achieve a peak bit rate of 133 / 12 = ~11.083Mbps", at: "~11.083 Mbit/s at 133 MHz"}
+  spi_miso_not_released: {value: "note this is not connected to the pad in RP2040", unit: text, page: 485, quote: "note this is not connected to the pad in RP2040", at: "SPI slave TX pad is not switched off by CSn"}
+  spi_mode0_cs: {value: "the master device must raise the SSPFSSIN pin of the slave device between each", unit: text, page: 485, quote: "the master device must raise the SSPFSSIN pin of the slave device between each", at: "SPH=0: CSn must rise between words; use mode 1 or 3 on the Pi"}
+  crystal_frequency: {value: 12, unit: MHz, page: 13, quote: "The USB bootloader requires a 12 MHz crystal"}
+  crystal_part: {value: "it is recommended to use the Abracon", unit: text, page: 212, quote: "it is recommended to use the Abracon", at: "Abracon ABM8-272-T3"}
+  crystal_load: {value: 10, unit: pF, page: 212, quote: "Load Capacitance (CL) 10 10 10 pF", column: "Typical", unit_quote: "pF"}
+pins:
+  # GPIO0: function UART0 TX (Table 2, PDF pages 14-15)
+  # GPIO1: function UART0 RX (Table 2, PDF pages 14-15)
+  # GPIO2, GPIO3, GPIO5: PIO (a UART for RS485 with its driver enable)
+  # GPIO4: function I2C0 SDA (Table 2, PDF pages 14-15)
+  # GPIO9: function PWM4 B (Table 2, PDF pages 14-15)
+  # GPIO10: function SPI1 SCK (Table 2, PDF pages 14-15)
+  # GPIO12: function PWM6 A (Table 2, PDF pages 14-15)
+  # GPIO15: function SPI1 TX (Table 2, PDF pages 14-15)
+  # GPIO16: function SPI0 RX (Table 2, PDF pages 14-15)
+  # GPIO17: function SPI0 CSn (Table 2, PDF pages 14-15)
+  # GPIO19: function SPI0 TX (Table 2, PDF pages 14-15)
+  # GPIO20: function UART1 TX (Table 2, PDF pages 14-15)
+  # GPIO21: function UART1 RX (Table 2, PDF pages 14-15)
+  # GPIO22: function SPI0 SCK (Table 2, PDF pages 14-15)
+  # GPIO24: function SPI1 RX (Table 2, PDF pages 14-15)
+  # GPIO25: function I2C0 SCL (Table 2, PDF pages 14-15)
+  # GPIO28: chip select of the CAN controller, a plain output
+  - {number: "1", name: "IOVDD", type: power-in}
+  - {number: "2", name: "GPIO0", type: bidir, domain: IOVDD, tolerant: vio, function: uart-tx, page: 589, quote: "GPIO0 2 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "3", name: "GPIO1", type: bidir, domain: IOVDD, tolerant: vio, function: uart-rx, page: 589, quote: "GPIO1 3 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "4", name: "GPIO2", type: bidir, domain: IOVDD, tolerant: vio, function: uart-tx, page: 589, quote: "GPIO2 4 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "5", name: "GPIO3", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO3 5 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "6", name: "GPIO4", type: bidir, domain: IOVDD, tolerant: vio, function: i2c-sda, page: 589, quote: "GPIO4 6 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "7", name: "GPIO5", type: bidir, domain: IOVDD, tolerant: vio, function: uart-rx, page: 589, quote: "GPIO5 7 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "8", name: "GPIO6", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO6 8 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "9", name: "GPIO7", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO7 9 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "10", name: "IOVDD", type: power-in}
+  - {number: "11", name: "GPIO8", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO8 11 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "12", name: "GPIO9", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO9 12 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "13", name: "GPIO10", type: bidir, domain: IOVDD, tolerant: vio, function: spi-sck, page: 589, quote: "GPIO10 13 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "14", name: "GPIO11", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO11 14 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "15", name: "GPIO12", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO12 15 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "16", name: "GPIO13", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO13 16 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "17", name: "GPIO14", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO14 17 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "18", name: "GPIO15", type: bidir, domain: IOVDD, tolerant: vio, function: spi-mosi, page: 589, quote: "GPIO15 18 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "19", name: "TESTEN", type: input, domain: IOVDD, page: 14, quote: "Factory test mode pin. Tie to GND."}
+  - {number: "20", name: "XIN", type: analog}
+  - {number: "21", name: "XOUT", type: analog}
+  - {number: "22", name: "IOVDD", type: power-in}
+  - {number: "23", name: "DVDD", type: power-in, abs_max: dvdd_max, max: dvdd_max, min: dvdd_min}
+  - {number: "24", name: "SWCLK", type: input, domain: IOVDD, tolerant: vio, internal: pull-up, page: 590, quote: "SWCLK 24 Digital In (FT) IOVDD Pull-Up Debug clock"}
+  - {number: "25", name: "SWDIO", type: bidir, domain: IOVDD, tolerant: vio, internal: pull-up, page: 590, quote: "SWD 25 Digital IO (FT) IOVDD Pull-Up Debug data"}
+  - {number: "26", name: "RUN", type: input, domain: IOVDD, tolerant: vio, function: reset-n, internal: pull-up, page: 591, quote: "RUN 26 Digital In (FT) IOVDD Pull-Up"}
+  - {number: "27", name: "GPIO16", type: bidir, domain: IOVDD, tolerant: vio, function: spi-mosi, page: 589, quote: "GPIO16 27 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "28", name: "GPIO17", type: bidir, domain: IOVDD, tolerant: vio, function: spi-cs, page: 589, quote: "GPIO17 28 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "29", name: "GPIO18", type: bidir, domain: IOVDD, tolerant: vio, page: 589, quote: "GPIO18 29 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "30", name: "GPIO19", type: bidir, domain: IOVDD, tolerant: vio, function: spi-miso, page: 590, quote: "GPIO19 30 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "31", name: "GPIO20", type: bidir, domain: IOVDD, tolerant: vio, function: uart-tx, page: 590, quote: "GPIO20 31 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "32", name: "GPIO21", type: bidir, domain: IOVDD, tolerant: vio, function: uart-rx, page: 590, quote: "GPIO21 32 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "33", name: "IOVDD", type: power-in}
+  - {number: "34", name: "GPIO22", type: bidir, domain: IOVDD, tolerant: vio, function: spi-sck, page: 590, quote: "GPIO22 34 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "35", name: "GPIO23", type: bidir, domain: IOVDD, tolerant: vio, page: 590, quote: "GPIO23 35 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "36", name: "GPIO24", type: bidir, domain: IOVDD, tolerant: vio, function: spi-miso, page: 590, quote: "GPIO24 36 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "37", name: "GPIO25", type: bidir, domain: IOVDD, tolerant: vio, function: i2c-scl, page: 590, quote: "GPIO25 37 Digital IO (FT) IOVDD Pull-Down User IO"}
+  - {number: "38", name: "GPIO26/ADC0", type: bidir, domain: IOVDD, tolerant: vio}
+  - {number: "39", name: "GPIO27/ADC1", type: bidir, domain: IOVDD, tolerant: vio}
+  - {number: "40", name: "GPIO28/ADC2", type: bidir, domain: IOVDD, tolerant: vio, function: spi-cs}
+  - {number: "41", name: "GPIO29/ADC3", type: bidir, domain: IOVDD, tolerant: vio}
+  - {number: "42", name: "IOVDD", type: power-in}
+  - {number: "43", name: "ADC_AVDD", type: power-in}
+  - {number: "44", name: "VREG_VIN", type: power-in}
+  - {number: "45", name: "VREG_VOUT", type: power-out, internal: regulator, page: 14, quote: "Power output for the internal core voltage regulator, nominal voltage 1.1 V, 100 mA max current"}
+  - {number: "46", name: "USB_DM", type: bidir, domain: USB_VDD, function: usb-dm}
+  - {number: "47", name: "USB_DP", type: bidir, domain: USB_VDD, function: usb-dp}
+  - {number: "48", name: "USB_VDD", type: power-in, min: usb_vdd_min}
+  - {number: "49", name: "IOVDD", type: power-in}
+  - {number: "50", name: "DVDD", type: power-in, abs_max: dvdd_max, max: dvdd_max, min: dvdd_min}
+  - {number: "51", name: "QSPI_SD3", type: bidir, domain: IOVDD, tolerant: vio}
+  - {number: "52", name: "QSPI_SCLK", type: bidir, domain: IOVDD, tolerant: vio}
+  - {number: "53", name: "QSPI_SD0", type: bidir, domain: IOVDD, tolerant: vio}
+  - {number: "54", name: "QSPI_SD2", type: bidir, domain: IOVDD, tolerant: vio}
+  - {number: "55", name: "QSPI_SD1", type: bidir, domain: IOVDD, tolerant: vio}
+  - {number: "56", name: "QSPI_SS", type: bidir, domain: IOVDD, tolerant: vio, internal: pull-up, page: 590, quote: "QSPI_CSn 56 Digital IO IOVDD Pull-Up QSPI chip select"}
+  - {number: "57", name: "GND", type: ground, page: 591, quote: "Common ground connection via central pad"}
+# vdd_* are the IOVDD numbers; the core supply DVDD (pins 23, 50) has its own dvdd_* limits in the pin table.
+rating_pins: {vdd_abs_max: [IOVDD, ADC_AVDD, VREG_VIN, USB_VDD, "1", "10", "22", "33", "42", "43", "44", "48", "49"], vdd_max: [IOVDD, ADC_AVDD, VREG_VIN, USB_VDD, "1", "10", "22", "33", "42", "43", "44", "48", "49"], vdd_min: [IOVDD, ADC_AVDD, VREG_VIN, USB_VDD, "1", "10", "22", "33", "42", "43", "44", "48", "49"]}
+decoupling:
+  - {pins: [IOVDD], min: 100nF, kind: ceramic, page: 151, quote: "a 100 nF capacitor close to each of the chip’s IOVDD pins"}
+  - {pins: [DVDD], min: 100nF, kind: ceramic, page: 151, quote: "DVDD should be decoupled with a 100 nF capacitor close to each of the chip’s DVDD pins."}
+  - {pins: [USB_VDD], min: 100nF, kind: ceramic, page: 151, quote: "USB_VDD should be decoupled with a 100 nF capacitor close to the chip’s USB_VDD pin."}
+  - {pins: [ADC_AVDD], min: 100nF, kind: ceramic, page: 151, quote: "ADC_AVDD should be decoupled with a 100 nF capacitor close to the chip’s ADC_AVDD pin."}
+  - {pins: [VREG_VIN], min: 1uF, kind: ceramic, page: 151, quote: "A 1 μF capacitor should be connected between VREG_VIN and ground close to the chip’s VREG_VIN pin."}
+  - {pins: [VREG_VOUT], min: 1uF, kind: ceramic, page: 155, quote: "The regulator must have 1 μF capacitors placed close to its input (VREG_VIN) and output (VREG_VOUT) pins."}
+pullups: []
+pulldowns: []
+unused_pins:
+  - {pin: TESTEN, handling: ground, page: 14, quote: "Factory test mode pin. Tie to GND."}
+crystal: {pins: [XIN, XOUT], load: crystal_load, stray: 3pF}   # 3 pF: Hardware design with RP2040, PDF page 11
+layout_notes: []
+reference:
+  source: {document: "RP2040 datasheet, with Hardware design with RP2040", page: 151, board: "RP2040 minimal KiCad design", note: "no distances printed; limits are the board's"}
+  roles:
+    - {role: decoupling, pins: [IOVDD], value: 100nF, page: 151, quote: "a 100 nF capacitor close to each of the chip’s IOVDD pins"}
+    - {role: decoupling, pins: [DVDD], value: 100nF, page: 151, quote: "DVDD should be decoupled with a 100 nF capacitor close to each of the chip’s DVDD pins."}
+    - {role: decoupling, pins: [USB_VDD], value: 100nF, page: 151, quote: "USB_VDD should be decoupled with a 100 nF capacitor close to the chip’s USB_VDD pin."}
+    - {role: decoupling, pins: [ADC_AVDD], value: 100nF, page: 151, quote: "ADC_AVDD should be decoupled with a 100 nF capacitor close to the chip’s ADC_AVDD pin."}
+    - {role: decoupling, pins: [VREG_VIN], value: 1uF, page: 151, quote: "A 1 μF capacitor should be connected between VREG_VIN and ground close to the chip’s VREG_VIN pin."}
+    - {role: output-cap, pins: [VREG_VOUT], value: 1uF, page: 155, quote: "The regulator must have 1 μF capacitors placed close to its input (VREG_VIN) and output (VREG_VOUT) pins."}
+    - {role: crystal, pins: [XIN], page: 13, quote: "Connect a crystal to RP2040′s crystal oscillator."}
+    - {role: near, pins: [USB_DP, USB_DM], value: 27, page: 13, quote: "A 27 Ω series termination resistor is required on each pin"}

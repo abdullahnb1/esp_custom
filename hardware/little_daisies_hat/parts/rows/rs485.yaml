@@ -1,0 +1,94 @@
+rs485:
+  - refs: [U16]
+    function: RS-485 transceiver
+    mpn: SP3485EN-L/TR
+    manufacturer: MaxLinear
+    package: SOIC-8
+    footprint: Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+    card: "SP3485EN-L_TR"
+    pins: {"1": RS485_RX, "2": RS485_DE, "3": RS485_DE, "4": RS485_TX, "5": GND, "6": RS485_A, "7": RS485_B, "8": +3V3}
+    origin: chosen
+  - refs: [C45]
+    function: transceiver decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+  - refs: [R47]
+    function: RS-485 termination
+    family: resistor
+    value: "120"
+    mpn: ERJ-PA3F1200V
+    manufacturer: Panasonic
+    rating: {power: 0.25}
+    source: "distributor listing: 120 ohm 1 % 0.25 W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": RS485_A, "2": RS485_B}
+    origin: chosen
+    dissipation: 91mW
+    note: "driver output at most VCC: 3.3 V squared over 120 ohm"
+  - refs: [R54]
+    function: idle bias of A
+    family: resistor
+    value: "390"
+    rating: {power: 0.1}
+    source: "required rating; 1/10 W 0603 1 % is the standard size"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +3V3, "2": RS485_A}
+    origin: chosen
+    across: 3.3
+    note: "CHANGED from 680: with a second 120 ohm at the far end 680/680 gives 139 mV, 390/390 gives 236 mV (220 mV at 3.135 V and 1 percent parts)"
+  - refs: [R55]
+    function: idle bias of B
+    family: resistor
+    value: "390"
+    rating: {power: 0.1}
+    source: "required rating; 1/10 W 0603 1 % is the standard size"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": RS485_B, "2": GND}
+    origin: chosen
+    across: 3.3
+    note: "see R54"
+  - refs: [R95]
+    function: NEW part, pull-up of RO while the receiver is off
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +3V3, "2": RS485_RX}
+    origin: chosen
+    note: "reference proposed; not in the connection plan"
+  - refs: [R96]
+    function: NEW part, pull-down that keeps the driver off during reset
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": RS485_DE, "2": GND}
+    origin: chosen
+    note: "reference proposed; not in the connection plan"
+  - refs: [J24]
+    function: RS-485 connector
+    mpn: SM04B-GHS-TB
+    manufacturer: JST
+    package: JST_GH_SM04B-GHS-TB
+    footprint: Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal
+    card: "SM04B-GHS-TB"
+    pins: {"1": +5V, "2": RS485_A, "3": RS485_B, "4": GND, "MP": GND}
+    origin: chosen
+    note: "1.0 A per contact; +5V has no current limit of its own at this connector"

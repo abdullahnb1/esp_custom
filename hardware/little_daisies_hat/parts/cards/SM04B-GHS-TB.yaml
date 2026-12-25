@@ -1,0 +1,31 @@
+# Part card for SM04B-GHS-TB (cards-comms, stage parts). Side entry, 4 circuits; two reinforcement pads (MP).
+card: 1
+mpn: SM04B-GHS-TB
+manufacturer: JST
+family: connector
+package:
+  name: JST_GH_SM04B-GHS-TB
+  pins: 4
+  pitch: {value: 1.25, unit: mm, page: 1, quote: "1.25 mm pitch/Wire-to-Board connectors"}
+  land: {source: datasheet, page: 2, quote: "PC board layout and Assembly layout"}
+datasheet:
+  url: "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+  sha256: "b1dcb317b6b9a4fbbedd2dbf42c64c95306a252d23de8933b85fcf161240b722"
+  pages: 6
+  title: "GH connector 1.25 mm pitch"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "fd99cacd13bced3bd9e9f3397f1661c5181f2e70d392de76faf276bf97ac377f", date: 2026-12-25}
+facts:
+  current_max: {value: 1.0, unit: A, page: 1, quote: "Current rating: 1.0 A AC/DC（AWG #26）", at: "per contact, AWG 26"}
+  voltage_max: {value: 50, unit: V, page: 1, quote: "Voltage rating: 50 V AC/DC"}
+  order_code: {value: "SM04B-GHS-TB", unit: text, page: 3, quote: "SM04B-GHS-TB", at: "SM04B-GHS-TB, 4 circuits, side entry"}
+  mating_housing: {value: "GHR-04V-S", unit: text, page: 3, quote: "GHR-04V-S"}
+pins:
+  - {number: "1", name: "1", type: passive}
+  - {number: "2", name: "2", type: passive}
+  - {number: "3", name: "3", type: passive}
+  - {number: "4", name: "4", type: passive}
+  - {number: "MP", name: MP, type: mechanical}
+layout_notes: []
+reference: {source: none published, reason: "connector datasheet with a land pattern only"}

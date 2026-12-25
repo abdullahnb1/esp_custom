@@ -1,0 +1,21 @@
+# Part card for 1N4148W (cards-ui, stage parts). NOT used on the board after the check of block status_leds: see B5819W.
+card: 1
+mpn: 1N4148W
+manufacturer: Diodes Incorporated
+family: diode
+package: {name: SOD-123, pins: 2, land: {source: datasheet, page: 4, quote: "Suggested Pad Layout"}}
+datasheet: {url: 'https://www.diodes.com/assets/Datasheets/ds30086.pdf', sha256: "f3bdb7a3d28c04d0148c300ddb0307000291dfce3a1deef62b3906383371a3f1", pages: 5, title: 'BAV16W/1N4148W Surface-mount fast switching diode (DS30086 Rev. 32-2)'}
+status: checked
+checked_by: cards-ui
+checked: {by: "cards-ui", sha256: "9f5f4af194c61f3f2c045817a73eca581ee841b1ba2de840086c39ca864002c3", date: 2026-12-25}
+facts:
+  vr_max: {value: 100, unit: V, page: 2, quote: "VR 100 V"}
+  if_max: {value: 300, unit: mA, page: 2, quote: "Forward Continuous Current IFM 300 mA"}
+  vf: {value: 1.25, unit: V, page: 2, quote: "1.25 V", at: "maximum at IF = 150 mA, 25 degC (0.715 V at 1 mA, 0.855 V at 10 mA, 1.0 V at 50 mA); no minimum given"}
+  pd_max: {value: 400, unit: mW, page: 2, quote: "PD 400 mW", at: "note 5: 2 in x 2 in pads, 3 oz copper"}
+pins:
+  - {number: "1", name: K, type: passive}
+  - {number: "2", name: A, type: passive}
+decoupling: []
+unused_pins: []
+layout_notes: []

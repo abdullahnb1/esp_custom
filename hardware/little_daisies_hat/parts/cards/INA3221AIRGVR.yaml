@@ -1,0 +1,60 @@
+# Part card for INA3221AIRGVR (format: kb/SCHEMA.md, "Part card"). Bus inputs take 0 to 26 V with VS off; I2C pins take 6 V whatever VS is (rev C).
+card: 1
+mpn: "INA3221AIRGVR"
+manufacturer: Texas Instruments
+family: sensor
+package: 
+  name: VQFN-16
+  pins: 17
+  pitch: {value: 0.65, unit: mm, page: 47, quote: "12X 0.65", drawing: true, unit_quote: millimeters}
+  body: {length: [3.85, 4.15], width: [3.85, 4.15], height: 1, unit: mm, page: 47, quotes: ["4.15", "3.85", "VQFN - 1 mm max height"], drawing: true, unit_quote: millimeters}
+datasheet: {url: 'https://www.ti.com/lit/ds/symlink/ina3221.pdf', sha256: "d622c93ffe599b246fd3c6285996f219786235b635a30cca512229919a5f4ebc",
+  pages: 50, title: 'INA3221 26V, Triple Channel, 13-Bit, I2C Output Current and Voltage Monitor With Alerts (SBOS576C)'}
+status: checked
+checked_by: cards-sense
+checked: {by: "cards-sense", sha256: "d3547bbb2517a74e69e438ac9ad0746188fa37d555735cdf75f447c3e4523fc4", date: 2026-12-25}
+facts:
+  vdd_abs_max: {value: 6, unit: V, page: 4, quote: "Supply, VS 6 V"}
+  vdd_max: {value: 5.5, unit: V, page: 4, quote: "Operating supply voltage 2.7 5.5 V", column: MAX}
+  vdd_min: {value: 2.7, unit: V, page: 4, quote: "Operating supply voltage 2.7 5.5 V", column: MIN, unit_quote: V}
+  idd_max: {value: 450, unit: uA, page: 6, quote: "350 450", column: MAX, unit_quote: "μA"}
+  i2c_address: {value: "1000000", unit: text, page: 20, quote: "GND 1000000", note: "binary, A0 to GND: 0x40"}
+  bus_in_abs_max: {value: 26, unit: V, page: 11, quote: "the actual voltage applied to the INA3221 input pins must not exceed 26V"}
+  i2c_abs_max: {value: 6, unit: V, page: 4, quote: "Data line, SDA (GND – 0.3) 6", column: MAX, unit_quote: V, note: "absolute, not relative to VS; SCL has the same row"}
+  alert_abs_max: {value: 6, unit: V, page: 4, quote: "Critical, warning, power valid 6", column: MAX, unit_quote: V}
+  shunt_offset_max: {value: 80, unit: uV, page: 1, quote: "Offset voltage: ±80µV (maximum)"}
+pins:
+  - {number: "1", name: IN-3, type: analog}
+  - {number: "2", name: IN+3, type: analog}
+  - {number: "3", name: GND, type: ground}
+  - {number: "4", name: VS, type: power-in, abs_max: vdd_abs_max, max: vdd_max, min: vdd_min}
+  - {number: "5", name: A0, type: input, domain: VS}
+  - {number: "6", name: SCL, type: input, domain: VS, tolerant: i2c_abs_max, function: i2c-scl}
+  - {number: "7", name: SDA, type: open-drain, domain: VS, tolerant: i2c_abs_max, function: i2c-sda}
+  - {number: "8", name: WARNING, type: open-drain, domain: VS, tolerant: alert_abs_max}
+  - {number: "9", name: CRITICAL, type: open-drain, domain: VS, tolerant: alert_abs_max}
+  - {number: "10", name: PV, type: open-drain, domain: VS, tolerant: alert_abs_max}
+  - {number: "11", name: IN-1, type: analog}
+  - {number: "12", name: IN+1, type: analog}
+  - {number: "13", name: TC, type: open-drain, domain: VS}
+  - {number: "14", name: IN-2, type: analog}
+  - {number: "15", name: IN+2, type: analog}
+  - {number: "16", name: VPU, type: analog}       # bias of the PV output only, takes up to 26 V
+  - {number: "17", name: EP, type: ground}
+rating_pins: {vdd_abs_max: [VS], vdd_max: [VS], vdd_min: [VS]}
+decoupling:
+  - {pins: [VS], min: 100nF, kind: ceramic, page: 39, quote: "A typical value for this supply bypass capacitor is 0.1μF."}
+pullups:
+  - {pin: SDA, to: VS, max: 10k, page: 37, quote: "10kΩ"}
+  - {pin: SCL, to: VS, max: 10k, page: 37, quote: "10kΩ"}
+  - {pin: WARNING, to: VS, max: 10k, page: 37, quote: "10kΩ"}
+  - {pin: CRITICAL, to: VS, max: 10k, page: 37, quote: "10kΩ"}
+unused_pins: []        # the datasheet says nothing on unused alerts; PV and TC are open-drain outputs and are left open
+layout_notes:
+  - {text: "Kelvin connection from each shunt to IN+ and IN-", page: 39, quote: "Connect the input pins (IN+ and IN–) of all the used channels to the sensing resistor using a Kelvin connection or a 4-wire connection.", by_eye: "where a sense track leaves the shunt pad is not measured"}
+  - {text: "Bypass capacitor at VS and GND", page: 39, quote: "Place the power-supply bypass capacitor as close as possible to the supply and ground pins.", role: decoupling}
+  - {text: "Optional input filter: 10 ohm or less in series with each input and 0.1 to 1 uF across the pair", page: 19, quote: "Filter using the lowest-possible series resistance (typically 10Ω or less) and a ceramic capacitor.", by_eye: "an option of the maker, not required"}
+reference:
+  source: {document: INA3221 datasheet SBOS576C, figure: Figure 9-4, page: 39}
+  roles:
+    - {role: decoupling, pins: [VS], value: 100nF, count: 1, page: 39, quote: "A typical value for this supply bypass capacitor is 0.1μF."}

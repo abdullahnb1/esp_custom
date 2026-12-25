@@ -1,0 +1,73 @@
+power_in:
+  - refs: [J16]
+    function: 12 V input terminal
+    mpn: "1725656"
+    manufacturer: Phoenix Contact
+    package: MPT-0,5-2-2.54
+    footprint: TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal
+    card: "1725656"
+    pins: {"1": VIN, "2": GND}
+    current: 4.5
+    alternates: [KF128-2.54-2P]
+    origin: chosen
+    note: >-
+      4.5 A is the sustained input current of the power budget; at the 5 A of E-01 the house derating (6 A x 0.8) is
+      exceeded, the maker's curve is not (6 A up to about 83 degC). The KF128-2.54-2P (LCSC C474920, 150 V 6 A UL group B)
+      has a drawing without text, so its facts cannot be verified by the tool; it asks for 1.3 mm holes, this footprint has 1.1 mm.
+  - refs: [F1]
+    function: input fuse, 7 A very fast-acting
+    mpn: 0451007.MRL
+    manufacturer: Littelfuse
+    package: NANO2 2410
+    footprint: Fuse:Fuse_Littelfuse-NANO2-451_453
+    card: 0451007.MRL
+    pins: {"1": VIN, "2": VIN_FUSED}
+    current: 4.5
+    origin: chosen
+    note: "continuous limit at 45 degC: 7 A x 0.75 x 0.97 = 5.1 A (datasheet page 3)"
+  - refs: [Q1]
+    function: reverse-polarity P-MOSFET
+    mpn: AO4407A
+    manufacturer: Alpha & Omega Semiconductor
+    package: SOIC-8
+    footprint: Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+    card: AO4407A
+    pins: {D: VIN_FUSED, S: +12V_IN, G: RPP_GATE}
+    current: 4.5
+    origin: chosen
+    note: "gate at GND through R60: VGS = 12.6 V in use, 21.5 V at the full clamp of D11, limit 25 V"
+  - refs: [R60]
+    function: gate pull-down of Q1
+    family: resistor
+    value: 100k
+    mpn: PS03W4F1003T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.25}
+    source: 'ROMER stock list (purchase_list.xlsx): "Resistor 100k Ohm 1/4W 0603"'
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": RPP_GATE, "2": GND}
+    across: 12.6
+    note: the gate stands at 0 V; 12.6 V is the worst case while the gate capacitance charges
+  - refs: [D11]
+    function: surge TVS on +12V_IN, behind Q1
+    mpn: SMBJ13A
+    manufacturer: Littelfuse
+    lcsc: C151252
+    package: SMB
+    footprint: Diode_SMD:D_SMB
+    card: SMBJ13A
+    pins: {K: +12V_IN, A: GND}
+    origin: chosen
+    note: "does not protect the TB6612FNG (15 V absolute maximum): breakdown 14.4 to 15.9 V, clamp 21.5 V at 28 A"
+  - refs: [C60]
+    function: high-frequency bypass at the TVS
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL10B104KB8NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 50, dielectric: X7R}
+    source: 'Samsung MLCC catalog, PDF page 26: "CL10B104KB8NNN 100nF 50 10%"'
+    package: "0603"
+    footprint: Capacitor_SMD:C_0603_1608Metric
+    pins: {"1": +12V_IN, "2": GND}

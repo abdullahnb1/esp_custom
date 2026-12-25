@@ -1,0 +1,35 @@
+# Part card for SPX3819M5-L/TR (cards-ui, stage parts). Adjustable LDO that makes 3.8 V for the VBAT pin of the OLED.
+card: 1
+mpn: SPX3819M5-L/TR
+manufacturer: MaxLinear
+family: regulator-linear
+package: {name: SOT-23-5, pins: 5}
+datasheet: {url: 'https://www.maxlinear.com/ds/spx3819.pdf', sha256: "43b63129331150a20339623920ea9f7be758d93e700a3459beb190d483ad35a2", pages: 13, title: 'SPX3819 500mA Low-Noise LDO Voltage Regulator (Rev. 2.0.5)'}
+status: checked
+checked_by: cards-ui
+checked: {by: "cards-ui", sha256: "c9d0dd13a3358adcaac22edb7efb619e245e166854b9e37cf41f81570377b1ca", date: 2026-12-25}
+facts:
+  vin_abs_max: {value: 20, unit: V, page: 2, quote: "VIN, EN ..................................................... -20V to +20V"}
+  vin_max: {value: 16, unit: V, page: 2, quote: "Input Voltage Range VIN ................................ 2.5V to 16V"}
+  iout_max: {value: 500, unit: mA, page: 1, quote: "500mA Low-Noise LDO Voltage Regulator"}
+  dropout: {value: 250, unit: mV, page: 2, quote: "250", unit_quote: "mV", at: "maximum over temperature at IL = 50 mA"}
+  tj_max: {value: 125, unit: degC, page: 2, quote: "Junction Temperature Range ................. -40°C to +125°C"}
+  theta_ja: {value: 191, unit: degC/W, page: 2, quote: "191°C/W"}
+  vref: {value: 1.235, unit: V, page: 8, quote: "VOUT = 1.235V x [1 + R1/R2]"}
+  en_vih: {value: 2, unit: V, page: 8, quote: "high (>2.0V) to enable the regulator."}
+  en_vil: {value: 0.4, unit: V, page: 8, quote: "the regulator, EN < 0.4V."}
+  en_abs_max: {value: 20, unit: V, page: 2, quote: "VIN, EN ..................................................... -20V to +20V"}
+pins:
+  - {number: "1", name: VIN, type: power-in, abs_max: vin_abs_max, max: vin_max}
+  - {number: "2", name: GND, type: ground}
+  - {number: "3", name: EN, type: input, tolerant: en_abs_max, function: enable, page: 3, quote: "logic low or open = shutdown"}
+  - {number: "4", name: ADJ, type: analog, page: 3, quote: "Adjustable part only. Feedback input."}
+  - {number: "5", name: VOUT, type: power-out, current_max: iout_max}
+decoupling:
+  - {pins: [VOUT], min: 1uF, kind: any, page: 7, quote: "1μF tantalum electrolytic."}
+required_parts:
+  - {between: [ADJ, GND], family: resistor, min: 22k, max: 47k, page: 8, quote: "should be between 22kΩ and 47kΩ."}
+feedback: {pin: ADJ, vref: vref, tolerance: 0.03, out: VOUT, page: 8, quote: "VOUT = 1.235V x [1 + R1/R2]"}
+unused_pins: []
+layout_notes: []
+reference: {source: none published, reason: "typical circuits only (page 8, figures 18 and 19), no layout section"}

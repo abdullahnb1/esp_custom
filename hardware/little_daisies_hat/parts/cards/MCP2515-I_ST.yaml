@@ -1,0 +1,58 @@
+# Part card for MCP2515-I/ST (cards-comms, stage parts). The package pages are drawings without text; body 4.4 mm from page 91.
+card: 1
+mpn: MCP2515-I/ST
+manufacturer: Microchip Technology
+family: interface
+package:
+  name: TSSOP-20
+  pins: 20
+  land: {source: ipc-7351}
+datasheet:
+  url: "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Stand-Alone-CAN-Controller-with-SPI-20001801J.pdf"
+  sha256: "f2cf92a2d1ed42b285bf1e2395b859c91114f6a6774d90cf3e4ccda36b840aca"
+  pages: 94
+  title: "MCP2515 Stand-Alone CAN Controller with SPI Interface, DS20001801J"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "57d6db72463bdc71e9608948c9967df2398d55f7a65a5fabcc081f4aa5745f5e", date: 2026-12-25}
+facts:
+  vcc_abs_max: {value: 7.0, unit: V, page: 73, quote: "7.0V"}
+  vcc_max: {value: 5.5, unit: V, page: 1, quote: "Operates from 2.7V-5.5V"}
+  vcc_min: {value: 2.7, unit: V, page: 1, quote: "Operates from 2.7V-5.5V"}
+  vio: {value: 1.0, unit: V, above: domain, page: 73, quote: "-0.6V to VDD + 1.0V"}
+  fosc_max: {value: 25, unit: MHz, page: 75, quote: "1 25 MHz VDD = 2.7V to 5.5V", column: "Max", unit_quote: "MHz"}
+  spi_max: {value: 10, unit: MHz, page: 77, quote: "Clock Frequency — 10 MHz", unit_quote: "MHz"}
+  reset_low_min: {value: 2, unit: us, page: 75, quote: "RESET Pin Low Time 2 — μs", column: "Min", unit_quote: "μs"}
+  reset_after_power_up: {value: "important to provide one of these two Resets after", unit: text, page: 57, quote: "important to provide one of these two Resets after", at: "a hardware or SPI reset is needed after power-up"}
+  cin_max: {value: 7, unit: pF, page: 74, quote: "Internal Capacitance — 7 pF", unit_quote: "pF"}
+  clkout_at_reset: {value: "The CLKOUT pin will be active upon system Reset and", unit: text, page: 55, quote: "The CLKOUT pin will be active upon system Reset and", at: "active at FOSC/8 after reset; switch off with CLKEN = 0"}
+  package_code: {value: "Plastic TSSOP (4.4 mm Body), 20-Lead", unit: text, page: 91, quote: "Plastic TSSOP (4.4 mm Body), 20-Lead", at: "ST = TSSOP 4.4 mm body, 20-lead"}
+pins:
+  - {number: "1", name: "TXCAN", type: output, domain: VDD, function: can-tx}
+  - {number: "2", name: "RXCAN", type: input, domain: VDD, tolerant: vio, function: can-rx}
+  - {number: "3", name: "CLKOUT", type: output}
+  - {number: "4", name: "TX0RTS", type: input, domain: VDD, tolerant: vio, internal: pull-up, page: 4, quote: "Transmit buffer TXB0 Request-to-Send;"}
+  - {number: "5", name: "TX1RTS", type: input, domain: VDD, tolerant: vio, internal: pull-up, page: 4, quote: "Transmit buffer TXB1 Request-to-Send;"}
+  - {number: "6", name: "NC", type: nc}
+  - {number: "7", name: "TX2RTS", type: input, domain: VDD, tolerant: vio, internal: pull-up, page: 4, quote: "Transmit buffer TXB2 Request-to-Send;"}
+  - {number: "8", name: "OSC2", type: analog}
+  - {number: "9", name: "OSC1", type: analog}
+  - {number: "10", name: "VSS", type: ground}
+  - {number: "11", name: "RX1BF", type: output}
+  - {number: "12", name: "RX0BF", type: output}
+  - {number: "13", name: "INT", type: output, domain: VDD}
+  - {number: "14", name: "SCK", type: input, domain: VDD, tolerant: vio, function: spi-sck}
+  - {number: "15", name: "NC", type: nc}
+  - {number: "16", name: "SI", type: input, domain: VDD, tolerant: vio, function: spi-mosi}
+  - {number: "17", name: "SO", type: output, domain: VDD, function: spi-miso}
+  - {number: "18", name: "CS", type: input, domain: VDD, tolerant: vio, function: spi-cs}
+  - {number: "19", name: "RESET", type: input, domain: VDD, tolerant: vio, function: reset-n}
+  - {number: "20", name: "VDD", type: power-in}
+decoupling: []       # the datasheet states none; 100 nF is good practice
+pullups:
+  - {pin: RESET, to: VDD, min: 1k, max: 10k, page: 57, quote: "R1 = 1 k to 10 k will limit any current flowing into RESET", note: "R and R1 of Figure 9-1"}
+pulldowns: []
+unused_pins: []      # TXnRTS have internal pull-ups; CLKOUT and RXnBF are outputs
+crystal: {pins: [OSC1, OSC2], load: load_capacitance, stray: 4pF}   # 7 pF max per pin in series = 3.5 pF, plus tracks
+layout_notes: []
+reference: {source: none published, reason: "no layout section and no layout figure in DS20001801J"}

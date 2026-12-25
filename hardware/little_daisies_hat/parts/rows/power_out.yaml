@@ -1,0 +1,101 @@
+power_out:
+  - refs: [J28]
+    function: 12 V output
+    mpn: B2B-XH-A
+    manufacturer: JST
+    package: XH-2
+    footprint: Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
+    card: B2B-XH-A
+    pins: {"1": +12V, "2": GND}
+    current: 0.5
+    origin: chosen
+    note: "0.5 A from the power tree. 3 A per contact is the limit (2.4 A derated) and only the 7 A input fuse stands before it. Order code B2B-XH-A(LF)(SN)"
+  - refs: [J32]
+    function: 5 V output
+    mpn: B2B-XH-A
+    manufacturer: JST
+    package: XH-2
+    footprint: Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
+    card: B2B-XH-A
+    pins: {"1": +5V, "2": GND}
+    current: 0.1
+    origin: chosen
+    note: "0.1 A from the power tree; 3 A per contact is the limit (2.4 A derated). Order code B2B-XH-A(LF)(SN)"
+  - refs: [D7]
+    function: 3.3 V rail LED, green
+    mpn: HL-PST-1608U51GC
+    manufacturer: Honglitronic
+    lcsc: C497927
+    package: "0603"
+    footprint: LED_SMD:LED_0603_1608Metric
+    card: HL-PST-1608U51GC
+    pins: {A: LED_3V3_A, K: GND}
+    current: 0.8mA
+    origin: chosen
+    note: "(3.3 - 2.5) V / 1k at the lowest forward voltage; about 0.2 mA at the highest (3.1 V, given at 10 mA)"
+  - refs: [R49]
+    function: series resistor of D7
+    family: resistor
+    value: 1k
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: 'ROMER stock list (purchase_list.xlsx): "Resistor 1k Ohm 1/16W 0402"'
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": +3V3, "2": LED_3V3_A}
+    across: 0.8
+    note: 3.3 V less the lowest forward voltage, 2.5 V
+  - refs: [D8]
+    function: 5 V rail LED, red
+    mpn: 19-213SURCS530-A3TR8
+    manufacturer: Everlight
+    package: "0603"
+    footprint: LED_SMD:LED_0603_1608Metric
+    card: 19-213SURCS530-A3TR8
+    pins: {A: LED_5V_A, K: GND}
+    current: 3.5mA
+    origin: chosen
+    note: "(5.25 - 1.8) V / 1k. Everlight numbers the anode 1: place the cathode mark on pad 1"
+  - refs: [R50]
+    function: series resistor of D8
+    family: resistor
+    value: 1k
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: 'ROMER stock list (purchase_list.xlsx): "Resistor 1k Ohm 1/16W 0402"'
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": +5V, "2": LED_5V_A}
+    across: 3.5
+    note: 5.25 V less a forward voltage of about 1.8 V at 3 mA (assumed; the datasheet gives 2.0 V typical at 20 mA)
+  - refs: [D9]
+    function: 12 V rail LED, blue
+    mpn: HL-PST-1608H203BC
+    manufacturer: Honglitronic
+    lcsc: C497940
+    package: "0603"
+    footprint: LED_SMD:LED_0603_1608Metric
+    card: HL-PST-1608H203BC
+    pins: {A: LED_12V_A, K: GND}
+    current: 1mA
+    origin: chosen
+    note: "(12.6 - 2.7) V / 10k"
+  - refs: [R52]
+    function: series resistor of D9
+    family: resistor
+    value: 10k
+    mpn: PS03W4F1002T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.25}
+    source: 'ROMER stock list (purchase_list.xlsx): "Resistor 10k Ohm 1/4W 0603"'
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +12V, "2": LED_12V_A}
+    across: 9.9
+    note: "12.6 V less the lowest forward voltage, 2.7 V. The plan's 2k (0603SAJ0202T5E, 1/10 W) would take 49 mW, the whole derated rating of 50 mW"
+  - refs: [TP1, TP2, TP3, TP4, TP5, TP6]
+    function: test pads +12V, +5V, +3V3, +3V3_SENS, +5V_AUX, GND
+    kind: mechanical
+    footprint: TestPoint:TestPoint_Pad_D1.5mm

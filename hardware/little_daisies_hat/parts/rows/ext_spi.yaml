@@ -1,0 +1,68 @@
+ext_spi:
+  - refs: [SW5]
+    function: external SPI voltage selector
+    mpn: PCM12SMTR
+    manufacturer: "C&K"
+    package: PCM12
+    footprint: Button_Switch_SMD:SW_SPDT_PCM12
+    card: "PCM12SMTR"
+    pins: {"1": +3V3, "2": V_SPI, "3": +5V}
+    origin: chosen
+    lcsc: C221841
+    across: 5
+    note: "position 1 joins 1-2 (3.3 V), position 2 joins 2-3 (5 V). At most 0.3 A. Set only with the board and the module unpowered"
+  - refs: [U19]
+    function: SPI level shifter
+    mpn: TXS0104EPWR
+    manufacturer: Texas Instruments
+    package: TSSOP-14
+    footprint: Package_SO:TSSOP-14_4.4x5mm_P0.65mm
+    card: "TXS0104EPWR"
+    pins: {"1": +3V3, "2": EXT_CS, "3": EXT_SCK, "4": EXT_MISO, "5": EXT_MOSI, "7": GND, "8": SPI_OE, "10": EXT_MOSI_HV, "11": EXT_MISO_HV, "12": EXT_SCK_HV, "13": EXT_CS_HV, "14": V_SPI}
+    origin: chosen
+    note: "pins 6 and 9 are NC"
+  - refs: [C50]
+    function: VCCA decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+  - refs: [C51]
+    function: VCCB decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": V_SPI, "2": GND}
+    origin: chosen
+  - refs: [R53]
+    function: OE pull-up to VCCA
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +3V3, "2": SPI_OE}
+    origin: chosen
+  - refs: [J11]
+    function: external SPI header
+    mpn: TSW-106-07-G-S
+    manufacturer: Samtec
+    package: PinHeader_1x06
+    footprint: Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
+    card: "TSW-106-07-G-S"
+    pins: {"1": V_SPI, "2": GND, "3": EXT_SCK_HV, "4": EXT_MOSI_HV, "5": EXT_MISO_HV, "6": EXT_CS_HV}
+    origin: chosen
+    note: "any 1x06 2.54 mm header strip fits"

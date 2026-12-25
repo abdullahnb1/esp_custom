@@ -1,0 +1,86 @@
+sensor_ldo:
+  - refs: [U8]
+    function: dual LDO +3V3_SENS and +5V_AUX, IMU reset, low-battery comparator
+    mpn: MAX6793TPSD2+
+    manufacturer: Analog Devices (Maxim)
+    lcsc: C1354502
+    package: TQFN-20
+    footprint: Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm
+    card: MAX6793TPSD2+
+    pins: {"1": +3V3_SENS, "2": +3V3_SENS, "3": GND, "4": PWR_FAIL_N, "5": +3V3_SENS, "6": +3V3_SENS, "7": GND, "8": BNO_NRST, "9": GND, "11": GND, "12": +3V3_SENS, "13": +5V_AUX, "14": +5V_AUX, "15": +12V, "16": PFI_DIV, "17": +12V, "18": +12V, "20": +12V, "21": GND}
+    origin: chosen
+    note: "order code with T for tape and reel; pins 10 (N.C.) and 19 (GATEP) not connected"
+  - refs: [C16]
+    function: "input capacitor"
+    family: capacitor-ceramic
+    value: 10uF
+    mpn: CL31A106KAHNNNE
+    manufacturer: Samsung
+    rating: {voltage: 25}
+    source: "DigiKey CL31A106KAHNNNE: 10 uF +-10% 25V X5R 1206"
+    package: "1206"
+    footprint: Capacitor_SMD:C_1206_3216Metric
+    pins: {"1": "+12V", "2": "GND"}
+    origin: chosen
+  - refs: [C17]
+    function: "output capacitor OUT1, ESR below 0.5 ohm"
+    family: capacitor-ceramic
+    value: 10uF
+    mpn: CL21B106KPQNNNE
+    manufacturer: Samsung
+    rating: {voltage: 10}
+    source: "DigiKey CL21B106KPQNNNE: 10 uF +-10% 10V X7R 0805 (the ROMER list says 16 V: wrong)"
+    package: "0805"
+    footprint: Capacitor_SMD:C_0805_2012Metric
+    pins: {"1": "+3V3_SENS", "2": "GND"}
+    origin: chosen
+  - refs: [C18]
+    function: "output capacitor OUT2, ESR below 0.5 ohm"
+    family: capacitor-ceramic
+    value: 10uF
+    mpn: CL21B106KPQNNNE
+    manufacturer: Samsung
+    rating: {voltage: 10}
+    source: "DigiKey CL21B106KPQNNNE: 10 uF +-10% 10V X7R 0805 (the ROMER list says 16 V: wrong)"
+    package: "0805"
+    footprint: Capacitor_SMD:C_0805_2012Metric
+    pins: {"1": "+5V_AUX", "2": "GND"}
+    origin: chosen
+  - refs: [R30]
+    function: "low-battery divider, top"
+    family: resistor
+    value: "100k"
+    mpn: PS03W4F1003T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.25}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 100k Ohm 1/4W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "+12V", "2": "PFI_DIV"}
+    origin: chosen
+  - refs: [R31]
+    function: "low-battery divider, bottom"
+    family: resistor
+    value: "15k"
+    mpn: RC0603FR-0715KL
+    manufacturer: Yageo
+    rating: {power: 0.1}
+    source: "purchase list: 15 kOhm 1% 1/10W Resistor 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "PFI_DIV", "2": "GND"}
+    origin: chosen
+    across: 1.65
+    note: "1.231 V x (1 + 100/15) = 9.44 V trip; 1.65 V across it at 12.6 V"
+  - refs: [R32]
+    function: "pull-up of PFO (open drain)"
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.25}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 10k Ohm 1/4W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "+3V3_SENS", "2": "PWR_FAIL_N"}
+    origin: chosen

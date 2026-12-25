@@ -1,0 +1,25 @@
+# Part card for SS34 (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: SS34
+manufacturer: MDD (Microdiode Electronics)
+family: diode
+datasheet:
+  url: 'https://datasheet.lcsc.com/datasheet/pdf/dfa1ff67dea875d0135103ba9ada713a.pdf?productCode=C8678'
+  sha256: "fb4970875779696914d235bcf954240569302fb325399838f2861d474cbf9760"
+  pages: 3
+  title: 'SS32 THRU SS3200 surface mount Schottky barrier rectifier'
+status: checked
+checked_by: cards-power
+checked: {by: "cards-power", sha256: "f74a569a2a65f230042fe6a1538fb05af6ef7e9242e38b45028f3e37db769bcc", date: 2026-12-25}
+package:
+  name: SMA
+  pins: 2
+  land: {source: datasheet, page: 3, quote: "Suggested Pad Layout"}
+facts:
+  vr_max: {value: 40, unit: V, page: 1, quote: "Maximum DC blocking voltage VDC 20 30 40 50 60 80 100 150 200 V", column: "SS34", unit_quote: "V"}
+  if_max: {value: 3, unit: A, page: 1, quote: "at TL(see fig.1) 3.0 A", at: "lead temperature up to 100 degC (page 2, figure 1)"}
+  vf: {value: 0.55, unit: V, page: 1, quote: "Maximum instantaneous forward voltage at 3.0A VF 0.55 0.70 0.85 0.95 V", column: "SS33", unit_quote: "V", at: "3 A, 25 degC, maximum; figure 3: about 0.45 V typical at 0.65 A"}
+  ifsm: {value: 80, unit: A, page: 1, quote: "superimposed onrated load (JEDEC Method)", quotes: ["8.3ms single half sine-wave IFSM 80 A"]}
+pins:
+  - {number: "1", name: K, type: passive, page: 1, quote: "Color band denotes cathode end"}
+  - {number: "2", name: A, type: passive}

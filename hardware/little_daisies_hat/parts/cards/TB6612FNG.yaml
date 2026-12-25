@@ -1,0 +1,66 @@
+# Part card for TB6612FNG (Toshiba), from the datasheet of 2007-06-30. Dual H-bridge, SSOP24-P-300-0.65A.
+# The pin table (p2) prints "2.5V to 13.5V" for VM, the operating range (p3) 4.5 to 13.5 V: the operating range is used.
+# Package (p8, a picture without text): body 7.8 x 5.6 mm, 7.6 mm over the leads, lead 0.22 x 0.45 mm, 0.65 mm pitch.
+card: 1
+mpn: TB6612FNG
+manufacturer: Toshiba
+family: motor-driver
+package: {name: SSOP-24, pins: 24, pitch: {value: 0.65, unit: mm, page: 1, quote: "SSOP24：0.65mm Lead pitch"}}
+datasheet: {url: 'https://www.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf', sha256: "928865fade9c7c18bd11ae5c4d3ac68a56ead028239669d5e5e9d6b087f716de",
+  pages: 11, title: 'TB6612FNG Driver IC for Dual DC motor (2007-06-30)'}
+status: checked
+checked_by: cards-motion
+checked: {by: "cards-motion", sha256: "18b1989b0d99dc796ce2dc55dfc989cb95c2bce6a3b051d79654c1411f3c7f75", date: 2026-12-25}
+facts:
+  vm_abs_max: {value: 15, unit: V, page: 1, quote: "VM=15V（Max.）"}
+  vm_max: {value: 13.5, unit: V, page: 3, quote: "VM 4.5 5 13.5 V", column: "Max", unit_quote: "V"}
+  vm_min: {value: 4.5, unit: V, page: 3, quote: "VM 4.5 5 13.5 V", column: "Min", unit_quote: "V"}
+  iout_max: {value: 1.0, unit: A, page: 3, quote: "1.0", column: "Max", unit_quote: "A", at: "recommended, VM >= 5 V, per channel; package heating limits both channels together to less"}
+  iout_abs_max: {value: 1.2, unit: A, page: 1, quote: "Iout=1.2A(ave) / 3.2A (peak)", at: "average per channel, absolute maximum; 3.2 A for one 10 ms pulse"}
+  vcc_abs_max: {value: 6, unit: V, page: 3, quote: "Vcc 6", column: "Rating", unit_quote: "V"}
+  vcc_max: {value: 5.5, unit: V, page: 3, quote: "Vcc 2.7 3 5.5 V", column: "Max", unit_quote: "V"}
+  vcc_min: {value: 2.7, unit: V, page: 3, quote: "Vcc 2.7 3 5.5 V", column: "Min", unit_quote: "V"}
+  pd_50x50: {value: 0.89, unit: W, page: 3, quote: "0.89", column: "Rating", unit_quote: "W", at: "25 degC, 50 x 50 mm board, copper 40 %"}
+  pd_76x114: {value: 1.36, unit: W, page: 3, quote: "1.36", column: "Rating", unit_quote: "W", at: "25 degC, 76.2 x 114.3 mm board, copper 30 %"}
+  tj_max: {not_stated: true, note: "no junction maximum; storage to 150 degC (p3), thermal shutdown at 175 degC design value (p5)"}
+pins:
+  - {number: "1", name: AO1, type: output, current_max: iout_max}
+  - {number: "2", name: AO1, type: output, current_max: iout_max}
+  - {number: "3", name: PGND1, type: ground}
+  - {number: "4", name: PGND1, type: ground}
+  - {number: "5", name: AO2, type: output, current_max: iout_max}
+  - {number: "6", name: AO2, type: output, current_max: iout_max}
+  - {number: "7", name: BO2, type: output, current_max: iout_max}
+  - {number: "8", name: BO2, type: output, current_max: iout_max}
+  - {number: "9", name: PGND2, type: ground}
+  - {number: "10", name: PGND2, type: ground}
+  - {number: "11", name: BO1, type: output, current_max: iout_max}
+  - {number: "12", name: BO1, type: output, current_max: iout_max}
+  - {number: "13", name: VM2, type: power-in, abs_max: vm_abs_max, max: vm_max, min: vm_min}
+  - {number: "14", name: VM3, type: power-in, abs_max: vm_abs_max, max: vm_max, min: vm_min}
+  - {number: "15", name: PWMB, type: input, domain: VCC, internal: pull-down, page: 2, quote: "chB PWM input / 200kΩ pull-down at internal"}
+  - {number: "16", name: BIN2, type: input, domain: VCC, internal: pull-down, page: 2, quote: "chB input2 / 200kΩ pull-down at internal"}
+  - {number: "17", name: BIN1, type: input, domain: VCC, internal: pull-down, page: 2, quote: "chB input1 / 200kΩ pull-down at internal"}
+  - {number: "18", name: GND, type: ground}
+  - {number: "19", name: STBY, type: input, domain: VCC, internal: pull-down, page: 2, quote: "“L”=standby / 200kΩ pull-down at internal", function: enable}
+  - {number: "20", name: VCC, type: power-in, abs_max: vcc_abs_max, max: vcc_max, min: vcc_min}
+  - {number: "21", name: AIN1, type: input, domain: VCC, internal: pull-down, page: 2, quote: "chA input1 / 200kΩ pull-down at internal"}
+  - {number: "22", name: AIN2, type: input, domain: VCC, internal: pull-down, page: 2, quote: "chA input2 / 200kΩ pull-down at internal"}
+  - {number: "23", name: PWMA, type: input, domain: VCC, internal: pull-down, page: 2, quote: "chA PWM input / 200kΩ pull-down at internal"}
+  - {number: "24", name: VM1, type: power-in, abs_max: vm_abs_max, max: vm_max, min: vm_min}
+decoupling:
+  - {pins: [VM1, VM2, VM3], min: 10uF, kind: any, shared: true, page: 7, quote: "10uF"}
+  - {pins: [VM1, VM2, VM3], min: 100nF, kind: ceramic, shared: true, page: 7, quote: "0.1uF"}
+  - {pins: [VCC], min: 10uF, kind: any, page: 7, quote: "10uF"}
+  - {pins: [VCC], min: 100nF, kind: ceramic, page: 7, quote: "0.1uF"}
+pullups: []
+pulldowns: []
+required_parts: []
+unused_pins: []
+layout_notes:
+  - {text: "All four supply capacitors as near as possible to the IC", page: 7, quote: "Condensers for noise absorption (C1, C2, C3, and C4) should be connected as close as possible to the IC.", role: [decoupling, input-bulk]}
+reference:
+  source: {document: TB6612FNG datasheet, figure: Typical Application Diagram, page: 7}
+  roles:
+    - {role: decoupling, pins: [VM1, VCC], value: 100nF, count: 1, page: 7, quote: "0.1uF"}
+    - {role: input-bulk, pins: [VM1, VCC], value: 10uF, count: 1, page: 7, quote: "10uF"}

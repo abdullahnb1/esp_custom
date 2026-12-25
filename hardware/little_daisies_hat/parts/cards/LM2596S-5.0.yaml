@@ -1,0 +1,59 @@
+# Part card for LM2596S-5.0 (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: LM2596S-5.0
+manufacturer: Texas Instruments
+family: regulator-switching
+datasheet:
+  url: 'https://www.ti.com/lit/ds/symlink/lm2596.pdf'
+  sha256: "2eec90879908cf711b84d4f0c5d534c3cd12c576d25254b7019247435af4ab0f"
+  pages: 47
+  title: 'LM2596 SIMPLE SWITCHER 4.5-V to 40-V 3-A step-down regulator (SNVS124G)'
+status: checked
+checked_by: cards-power
+checked: {by: "cards-power", sha256: "0092708a32c941c4e1aa7ed98333527462001d78a05e37c3eb9b1a79045ed211", date: 2026-12-25}
+package: {name: TO-263-5, pins: 6, land: {source: ipc-7351}}    # KTT: five leads and the tab (tab = ground, pad 3)
+facts:
+  vin_abs_max: {value: 45, unit: V, page: 5, quote: "Maximum supply voltage (VIN) 45 V"}
+  vin_max: {value: 40, unit: V, page: 5, quote: "Supply voltage 4.5 40 V", column: "MAX"}
+  vin_min: {value: 7, unit: V, page: 6, quote: "7 V ≤ VIN ≤ 40 V", at: "5-V version, output held within its limits, 0.2 A to 3 A"}
+  iout_max: {value: 3, unit: A, page: 6, quote: "0.2 A ≤ ILOAD ≤ 3 A"}
+  isw_max: {value: 3.4, unit: A, page: 7, quote: "–40°C ≤ TJ ≤ 125°C 3.4 7.5", column: "MIN(1)", unit_quote: "A", at: "lowest peak current limit over temperature; 4.5 A typical, 7.5 A highest"}
+  vout: {value: 5, unit: V, page: 6, quote: "TJ = 25°C 4.8 5 5.2", column: "TYP(2)", unit_quote: "V"}
+  vout_min: {value: 4.75, unit: V, page: 6, quote: "4.75 5.25", column: "MIN(1)", unit_quote: "V"}
+  vout_max: {value: 5.25, unit: V, page: 6, quote: "4.75 5.25", column: "MAX(1)", unit_quote: "V"}
+  fsw: {value: 150, unit: kHz, page: 7, quote: "TJ = 25°C 127 150 173", column: "TYP(2)", unit_quote: "kHz"}
+  vsat_max: {value: 1.5, unit: V, page: 7, quote: "–40°C ≤ TJ ≤ 125°C 1.5", column: "MAX(1)", unit_quote: "V", at: "switch saturation voltage, 3 A"}
+  on_off_max: {value: 25, unit: V, page: 4, quote: "to a maximum of 25 V) shuts the regulator down"}
+  fb_abs_max: {value: 25, unit: V, page: 5, quote: "Feedback pin voltage –0.3 25 V", column: "MAX"}
+  tj_max: {value: 125, unit: degC, page: 5, quote: "Temperature –40 125 °C", column: "MAX", at: "operating; absolute maximum 150 degC"}
+  theta_ja: {value: 30, unit: degC/W, page: 5, quote: "See(6) 30 —", column: "KTW (TO-263)", unit_quote: "°C/W", at: "tab on 2.5 in2 of 1-oz copper, single sided (note 6); 50 with 0.5 in2, 20 with 3 in2 on top and about 16 in2 on the other side"}
+pins:
+  - {number: "1", name: VIN, type: power-in, abs_max: vin_abs_max, max: vin_max, min: vin_min}
+  - {number: "2", name: OUT, type: passive}          # "Output": the emitter of the internal switch, BUCK_SW
+  - {number: "3", name: GND, type: ground}
+  - {number: "4", name: FB, type: analog, tolerant: fb_abs_max}
+  - {number: "5", name: ON/OFF, type: input, tolerant: on_off_max, function: enable-n}
+decoupling:
+  - {pins: [FB], min: 82uF, kind: electrolytic, page: 24, quote: "low ESR (Equivalent Series Resistance) electrolytic capacitors between 82 μF and 820 μF"}
+pullups: []
+pulldowns: []
+unused_pins:
+  - {pin: ON/OFF, handling: ground, page: 4, quote: "the ON/OFF pin can be wired to the ground pin or it can be left open"}
+required_parts:
+  - {between: [OUT, FB], family: inductor, min: 33uH, max: 33uH, page: 24, quote: "The inductance value required is 33 μH."}
+  - {between: [OUT, GND], family: diode, page: 26, quote: "The catch diode current rating must be at least 1.3 times greater than the maximum load current."}
+layout_notes:
+  - {text: "Input capacitor close to VIN and GND", page: 26, quote: "This capacitor must be placed close to the IC using short leads.", role: input-bulk}
+  - {text: "Output capacitor close to the IC", page: 24, quote: "This capacitor must be placed close to the IC using short capacitor leads and short copper traces.", role: output-cap}
+  - {text: "Catch diode close to the IC, short and wide", page: 26, quote: "This diode must be fast (short reverse recovery time) and must be placed close to the LM2596 using short leads and short-printed circuit traces.", by_eye: "no diode role in kb/parts/reference.yaml"}
+  - {text: "Heavy-line loops wide and short", page: 31, quote: "the wires indicated by heavy lines must be wide printed-circuit traces and must be kept as short as possible", by_eye: "the loop is judged on the board"}
+  - {text: "SW copper small", page: 4, quote: "the PCB copper area connected to this pin must be kept to a minimum", by_eye: "copper area of a node is not measured"}
+  - {text: "Tab copper at least 0.4 in2, better 2 in2 or more", page: 33, quote: "least 0.4 in2, and ideally must have two or more square inches of 2-oz. (0.0028 in.) copper", by_eye: "copper area of the tab"}
+  - {text: "FB track away from the inductor", page: 31, quote: "Allowing the inductor flux to intersect sensitive feedback, lC groundpath and COUT wiring can cause problems.", by_eye: "distance to the inductor's field"}
+# No distance is printed ("as close as possible"), so the limits are ours, from kb/parts/reference.yaml.
+reference:
+  source: {document: "LM2596 datasheet SNVS124G", figure: "Figure 9-10, fixed output version", page: 23}
+  roles:
+    - {role: input-bulk, pins: [VIN], family: capacitor-electrolytic, page: 26, quote: "the RMS current rating of the input capacitor must be selected to be at least ½ the DC load current"}
+    - {role: output-cap, pins: [FB], family: capacitor-electrolytic, value: 82uF, max_distance: 10, basis: house, page: 24, quote: "low ESR (Equivalent Series Resistance) electrolytic capacitors between 82 μF and 820 μF"}
+    - {role: inductor, pins: [OUT], to: FB, value: 33uH, page: 24, quote: "The inductance value required is 33 μH."}

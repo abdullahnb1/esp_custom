@@ -1,0 +1,25 @@
+# Part card for 19-213SURCS530-A3TR8 (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: 19-213SURCS530-A3TR8
+manufacturer: Everlight
+family: led
+datasheet:
+  url: 'https://static.maritex.eu/file/display/GcRxhARG4ODi1Y8OUGKg8DGdfAJ7r3Zm/pdf'
+  sha256: "978795b0333896c35875d037f3cea1e38322dc98de5fcc5df0cde047fa27b0c9"
+  pages: 10
+  title: '19-213SURC/S530-A3/TR8 red 0603 LED (DSE-0016882 Rev.1)'
+status: checked
+checked_by: cards-power
+checked: {by: "cards-power", sha256: "6d26edeb90b44e9d0bb9c81a81fbd5defcdbdf351a402929c9a6d2f3a14cad61", date: 2026-12-25}
+package:
+  name: "0603"
+  pins: 2
+  land: {source: ipc-7351}
+  pin1: "Everlight numbers the ANODE 1 and the cathode 2 (page 5). KiCad's LED footprint has the cathode on pad 1: this card uses the pad numbers. Place the cathode mark on pad 1."
+facts:
+  if_max: {value: 25, unit: mA, page: 2, quote: "Forward Current IF 25 mA"}
+  vf: {value: 2.4, unit: V, page: 3, quote: "VF ----- 2.00 2.40 V", column: "Max.", at: "20 mA, maximum"}
+  vr_max: {value: 5, unit: V, page: 2, quote: "Reverse Voltage VR 5 V"}
+pins:
+  - {number: "1", name: K, type: passive, page: 5, quote: "Cathode Mark"}
+  - {number: "2", name: A, type: passive}

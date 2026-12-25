@@ -1,0 +1,50 @@
+ldo_3v3:
+  - refs: [D10]
+    function: USB VBUS to +5V diode
+    mpn: SS34
+    manufacturer: MDD (Microdiode Electronics)
+    lcsc: C8678
+    package: SMA
+    footprint: Diode_SMD:D_SMA
+    card: SS34
+    pins: {K: +5V, A: VBUS}
+    current: 0.5
+    reverse: 5.25
+    alternates: [B340A-13-F]
+    origin: chosen
+    note: "SS34 is sold in SMA and in SMC: order the SMA (DO-214AC) one"
+  - refs: [U2]
+    function: 5 V to 3.3 V linear regulator
+    mpn: AMS1117-3.3
+    manufacturer: Advanced Monolithic Systems
+    lcsc: C6186
+    package: SOT-223
+    footprint: Package_TO_SOT_SMD:SOT-223-3_TabPin2
+    card: AMS1117-3.3
+    pins: {VI: +5V, VO: +3V3_REG, GND: GND}
+    alternates: [AMS111733TR-HT]
+    origin: chosen
+    note: "1.1 W at 0.65 A: the tab copper must bring theta JA to 72 degC/W or less (datasheet table 1, page 5). ROMER stocks the Hottech AMS111733TR-HT; its datasheet could not be had, so this card does not cover it"
+  - refs: [C3]
+    function: regulator input capacitor
+    family: capacitor-ceramic
+    value: 10uF
+    mpn: CL21B106KPQNNNE
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 10, dielectric: X7R}
+    source: 'Samsung MLCC catalog, PDF page 4, voltage code: "P = 10V"; ROMER stock (its list says 16V)'
+    package: "0805"
+    footprint: Capacitor_SMD:C_0805_2012Metric
+    pins: {"1": +5V, "2": GND}
+  - refs: [C4]
+    function: regulator output capacitor, solid tantalum
+    family: capacitor-tantalum
+    value: 22uF
+    mpn: TAJB226K010RNJ
+    manufacturer: Kyocera AVX
+    rating: {voltage: 10, esr: 2.4}
+    source: 'AVX TAJ series, PDF page 6: "TAJB226*010#NJ B 22 10 85 7 125 2.2 6 2.4 188 169 75 1"'
+    package: EIA-3528-21
+    footprint: Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B
+    pins: {"1": +3V3_REG, "2": GND}
+    note: AMS1117 page 4 asks 22 uF solid tantalum; pad 1 is the plus side

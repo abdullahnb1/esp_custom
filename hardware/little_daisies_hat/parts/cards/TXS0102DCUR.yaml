@@ -1,0 +1,51 @@
+# Part card for TXS0102DCUR (cards-comms, stage parts). VCCA <= VCCB at all times during operation.
+card: 1
+mpn: TXS0102DCUR
+manufacturer: Texas Instruments
+family: interface
+package:
+  name: VSSOP-8
+  pins: 8
+  pitch: {value: 0.5, unit: mm, page: 40, quote: "6X 0.5", unit_quote: "All linear dimensions are in millimeters"}
+  land: {source: datasheet, page: 41, quote: "EXAMPLE BOARD LAYOUT"}
+datasheet:
+  url: "https://www.ti.com/lit/ds/symlink/txs0102.pdf"
+  sha256: "75397ef71b07af6e47b81441a502a224c59b6ac359083d71516465f0c885eaf7"
+  pages: 45
+  title: "TXS0102 2-Bit Bidirectional Voltage-Level Translator, SCES640L"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "d6912416ad3e063225ae8b002ccf3e23957a29f1d8b37a2f1732134f85c2aa0a", date: 2026-12-25}
+rating_pins: {vcc_abs_max: [VCCA], vcc_max: [VCCA], vcc_min: [VCCA]}
+facts:
+  vcc_abs_max: {value: 4.6, unit: V, page: 4, quote: "VCCA Supply voltage A –0.5 4.6 V", column: "MAX", unit_quote: "V", at: VCCA}
+  vcc_max: {value: 3.6, unit: V, page: 5, quote: "VCCA Supply voltage A 1.65 3.6 V", column: "MAX", unit_quote: "V", at: VCCA}
+  vcc_min: {value: 1.65, unit: V, page: 5, quote: "VCCA Supply voltage A 1.65 3.6 V", column: "MIN", unit_quote: "V", at: VCCA}
+  vccb_abs_max: {value: 6.5, unit: V, page: 4, quote: "VCCB Supply voltage B –0.5 6.5 V", column: "MAX", unit_quote: "V"}
+  vccb_max: {value: 5.5, unit: V, page: 5, quote: "VCCB Supply voltage B 2.3 5.5 V", column: "MAX", unit_quote: "V"}
+  vccb_min: {value: 2.3, unit: V, page: 5, quote: "VCCB Supply voltage B 2.3 5.5 V", column: "MIN", unit_quote: "V"}
+  vil_max: {value: 0.15, unit: V, page: 5, quote: "A-port I/O's 0 0.15", column: "MAX", unit_quote: "V", at: "A and B ports"}
+  rail_order: {value: "ensure that VCCA ≤ VCCB at all times", unit: text, page: 19, quote: "ensure that VCCA ≤ VCCB at all times", at: "VCCA <= VCCB during operation"}
+  sequencing: {value: "either power supply can be ramped up first", unit: text, page: 19, quote: "either power supply can be ramped up first", at: "either supply first, no damage"}
+  oe_at_power_up: {value: "must not be enabled until", unit: text, page: 19, quote: "must not be enabled until", at: "OE low through a pull-down until both supplies are stable, for Hi-Z during ramps"}
+  internal_pullup: {value: 10, unit: kohm, page: 17, quote: "Each A-port I/O has an internal 10kΩ pullup resistor to VCCA"}
+pins:
+  - {number: "1", name: "B2", type: bidir, domain: VCCB}
+  - {number: "2", name: "GND", type: ground}
+  - {number: "3", name: "VCCA", type: power-in}
+  - {number: "4", name: "A2", type: bidir, domain: VCCA}
+  - {number: "5", name: "A1", type: bidir, domain: VCCA}
+  - {number: "6", name: "OE", type: input, domain: VCCA, tolerant: vccb_max, function: enable}
+  - {number: "7", name: "VCCB", type: power-in, abs_max: vccb_abs_max, max: vccb_max, min: vccb_min}
+  - {number: "8", name: "B1", type: bidir, domain: VCCB}
+decoupling:
+  - {pins: [VCCA, VCCB], min: 0.1uF, kind: ceramic, page: 20, quotes: ["To System 0.1 …F To System", "Capacitor 0.1 µF"]}
+pullups: []
+pulldowns: []        # OE pull-down only asked for when Hi-Z is wanted during supply ramps (rail_order, oe_at_power_up)
+unused_pins: []
+layout_notes:
+  - {text: "Short traces: round trip below the 30 ns one-shot", page: 20, quote: "Short trace lengths should be used to avoid excessive loading", by_eye: "track length against the one-shot time is not measured"}
+reference:
+  source: {document: "TXS0102D datasheet", figure: "Figure 8-3", page: 20}
+  roles:
+    - {role: decoupling, pins: [VCCA, VCCB], value: 0.1uF, page: 20, quote: "Bypass capacitors should be used on power supplies"}

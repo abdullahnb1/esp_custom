@@ -1,0 +1,31 @@
+# Part card for WS2812B-2020 (cards-ui, stage parts). Constant-current RGB LED with controller; no Vf, the supply range is what matters.
+card: 1
+mpn: WS2812B-2020
+manufacturer: Worldsemi
+family: led
+package: 
+  name: WS2812B-2020
+  pins: 4
+  land: {source: datasheet, page: 2, quote: "PCB Solder Pad"}
+datasheet: {url: 'https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf', sha256: "4af8693e601ffee4a361e4a6f5f6815efba0b580541a1321bbf83ed7fb090e3f", pages: 9, title: 'WS2812B-2020 intelligent control LED (V1.3)'}
+status: checked
+checked_by: cards-ui
+checked: {by: "cards-ui", sha256: "3c974639bb7994e8605edc0b160b1cf9f373741ef5b6805c07e47a63be410a22", date: 2026-12-25}
+facts:
+  if_max: {not_stated: true, page: 1, quote: "12mA operating current per channel.", note: "only the internal regulated current is given: 12 mA per channel, 36 mA per LED at full white; no external LED current"}
+  vf: {not_stated: true, note: "driver and LED chips are in one package; the supply range vdd_min to vdd_max applies"}
+  i_channel: {value: 12, unit: mA, page: 1, quote: "12mA operating current per channel."}
+  i_quiescent: {value: 0.6, unit: mA, page: 3, quote: "Quiescent Current:< 0.6mA"}
+  vdd_min: {value: 3.7, unit: V, page: 3, quote: "Power supply voltage VDD +3.7~+5.3 V", at: "printed under Absolute Maximum Ratings; there is no separate operating range"}
+  vdd_max: {value: 5.3, unit: V, page: 3, quote: "Power supply voltage VDD +3.7~+5.3 V", at: "printed under Absolute Maximum Ratings; no margin above it"}
+  vih_min: {value: 2.7, unit: V, page: 3, quote: "High Voltage Input VIH 2.7V", at: "VDD = 5 V, 25 degC; other supplies not stated"}
+  vil_max: {value: 0.7, unit: V, page: 3, quote: "Low Voltage Input VIL -0.3V —— 0.7V V", at: "VDD = 5 V, 25 degC"}
+pins:
+  - {number: "1", name: DOUT, type: output, domain: VDD, page: 2, quote: "Control data signal output"}
+  - {number: "2", name: VSS, type: ground, page: 2, quote: "Ground, data & power grounding"}
+  - {number: "3", name: DIN, type: input, domain: VDD, page: 2, quote: "Control data signal input"}
+  - {number: "4", name: VDD, type: power-in, abs_max: vdd_max, max: vdd_max, min: vdd_min}
+decoupling: []      # page 5: "The peripheral circuit don't need to add filter capacitor"; 100 nF per LED is our choice
+unused_pins: []
+layout_notes: []
+reference: {source: none published, reason: "page 5 shows the chain only and says no filter capacitor is needed"}

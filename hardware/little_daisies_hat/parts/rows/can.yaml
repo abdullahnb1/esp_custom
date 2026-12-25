@@ -1,0 +1,140 @@
+can:
+  - refs: [U14]
+    function: CAN controller on SPI1
+    mpn: MCP2515-I/ST
+    manufacturer: Microchip Technology
+    package: TSSOP-20
+    footprint: Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm
+    card: "MCP2515-I_ST"
+    pins: {"1": CAN_TXD, "2": CAN_RXD, "8": CAN_OSC2, "9": CAN_OSC1, "10": GND, "13": CAN_INT, "14": SPI1_SCK, "16": SPI1_MOSI, "17": SPI1_MISO, "18": CAN_CS, "19": CAN_RST_N, "20": +3V3}
+    origin: chosen
+    note: "pins 3, 4, 5, 6, 7, 11, 12, 15 stay open; firmware sends the SPI RESET after power-up and clears CLKEN"
+  - refs: [R46]
+    function: RESET pull-up
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +3V3, "2": CAN_RST_N}
+    origin: chosen
+  - refs: [C43]
+    function: MCP2515 decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+  - refs: [Y3]
+    function: 16 MHz crystal of the MCP2515
+    mpn: ABM8G-16.000MHZ-4Y-T3
+    manufacturer: Abracon
+    package: "3225"
+    footprint: Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm
+    card: "ABM8G-16.000MHZ-4Y-T3"
+    pins: {"1": CAN_OSC1, "2": GND, "3": CAN_OSC2, "4": GND}
+    origin: chosen
+    note: "CL 10 pF is the series standard; -10 to +60 C. DigiKey listing seen, no Mouser listing found"
+  - refs: [C41]
+    function: crystal load capacitor
+    family: capacitor-ceramic
+    value: 12pF
+    rating: {voltage: 50, dielectric: C0G}
+    source: "required value; C0G 0402 50 V is a standard rating"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": CAN_OSC1, "2": GND}
+    origin: chosen
+    note: "12/2 + 4 pF stray = 10 pF for CL 10 pF; stray = two 7 pF pins in series (3.5 pF) plus tracks"
+  - refs: [C42]
+    function: crystal load capacitor
+    family: capacitor-ceramic
+    value: 12pF
+    rating: {voltage: 50, dielectric: C0G}
+    source: "required value; C0G 0402 50 V is a standard rating"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": CAN_OSC2, "2": GND}
+    origin: chosen
+    note: "see C41"
+  - refs: [U15]
+    function: CAN transceiver
+    mpn: SN65HVD230DR
+    manufacturer: Texas Instruments
+    package: SOIC-8
+    footprint: Package_SO:SOIC-8_3.9x4.9mm_P1.27mm
+    card: "SN65HVD230DR"
+    pins: {"1": CAN_TXD, "2": GND, "3": +3V3, "4": CAN_RXD, "6": CANL, "7": CANH, "8": GND}
+    origin: chosen
+    lcsc: C12084
+    note: "pin 5 VREF stays open"
+  - refs: [C44]
+    function: transceiver decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+  - refs: [SW6]
+    function: CAN termination switch
+    mpn: 219-2LPST
+    manufacturer: CTS
+    package: SW_DIP
+    footprint: Button_Switch_SMD:SW_DIP_SPSTx02_Slide_6.7x6.64mm_W8.61mm_P2.54mm_LowProfile
+    card: "219-2LPST"
+    pins: {"1": CANH, "2": CANH, "3": CAN_T2, "4": CAN_T1}
+    origin: chosen
+    lcsc: C2842684
+    alternates: [219-2LPSTR]
+    across: 3
+    note: "switch 1 = pads 1-4, switch 2 = pads 2-3. Shipped with both switches ON (60 ohm). 25 mA per contact"
+  - refs: [R45]
+    function: CAN termination 1
+    family: resistor
+    value: "120"
+    mpn: ERJ-PA3F1200V
+    manufacturer: Panasonic
+    rating: {power: 0.25}
+    source: "distributor listing: 120 ohm 1 % 0.25 W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": CAN_T1, "2": CANL}
+    origin: chosen
+    dissipation: 75mW
+    note: "3 V dominant maximum (SN65HVD230 page 7) squared over 120 ohm"
+  - refs: [R51]
+    function: CAN termination 2
+    family: resistor
+    value: "120"
+    mpn: ERJ-PA3F1200V
+    manufacturer: Panasonic
+    rating: {power: 0.25}
+    source: "distributor listing: 120 ohm 1 % 0.25 W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": CAN_T2, "2": CANL}
+    origin: chosen
+    dissipation: 75mW
+    note: "see R45"
+  - refs: [J23]
+    function: CAN connector
+    mpn: SM04B-GHS-TB
+    manufacturer: JST
+    package: JST_GH_SM04B-GHS-TB
+    footprint: Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal
+    card: "SM04B-GHS-TB"
+    pins: {"1": +5V, "2": CANH, "3": CANL, "4": GND, "MP": GND}
+    origin: chosen
+    note: "1.0 A per contact; +5V has no current limit of its own at this connector"

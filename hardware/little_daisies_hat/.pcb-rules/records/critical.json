@@ -1,0 +1,1174 @@
+{
+ "stage": "critical",
+ "title": "Critical routing by hand, then protected: power areas, high-current loops, pairs, analog",
+ "by": "Claude Code",
+ "date": "2026-12-25",
+ "time": "2026-12-25T23:58:27",
+ "board_sha256": "05fcfe930d0f140cd00c8e5be9296df5a1f33baf8eb5d8ce9e8eff04f78391e1",
+ "brief_sha256": "b772c8161877d67c",
+ "done": "Critical copper drawn by hand on a copy first (stepper, DC motor, USB 90 ohm pairs, CAN, RS-485, buck switch node, all supply copper and the inner planes), reviewed there, then put on the board in batches through Copperpour: 321 tracks, 116 vias, 26 zones, compared by script with the copy: no difference. inspect 0 errors.",
+ "note": "",
+ "forced": false,
+ "evidence": {
+  "ok": true,
+  "why": "14 critical net(s) not locked (/comms/can/CANH, /comms/can/CANL, /comms/rs485/RS485_A, /comms/rs485/RS485_B, /motion/USB_DN_MCU, /motion/USB_DP_MCU): passing this stage records their copper, which protects it (left out of router jobs; inspect reports changes); 2 pad(s) have no free escape (U10.17, U11.34): free them before the router and the pours (inspect, section escape)",
+  "note": "14 critical net(s) not locked (/comms/can/CANH, /comms/can/CANL, /comms/rs485/RS485_A, /comms/rs485/RS485_B, /motion/USB_DN_MCU, /motion/USB_DP_MCU): passing this stage records their copper, which protects it (left out of router jobs; inspect reports changes); 2 pad(s) have no free escape (U10.17, U11.34): free them before the router and the pours (inspect, section escape)"
+ },
+ "metrics": {
+  "check": {
+   "verdict": "fail",
+   "counts": {
+    "error": 444,
+    "warning": 622,
+    "waived": 0
+   },
+   "time": "2026-12-25T23:58:16",
+   "current": true
+  },
+  "inspect": {
+   "verdict": "pass",
+   "counts": {
+    "error": 0,
+    "advisory": 0,
+    "warning": 193,
+    "info": 92,
+    "waived": 2,
+    "waived_warnings": 0
+   },
+   "time": "2026-12-25T23:58:26",
+   "current": true,
+   "by_section": {
+    "pairs": 7,
+    "routing": 14,
+    "planes": 10,
+    "craft": 15,
+    "layers": 2,
+    "blocks": 95,
+    "reference": 3,
+    "guide": 29,
+    "escape": 2,
+    "returns": 1,
+    "assembly": 2,
+    "mask": 2,
+    "guides": 11,
+    "ground": 2
+   }
+  },
+  "routing": {
+   "connections": 443,
+   "unrouted": 268,
+   "worst_detour": [
+    [
+     "/comms/can/CANH",
+     2.41
+    ],
+    [
+     "/comms/rs485/RS485_B",
+     1.7
+    ],
+    [
+     "/comms/rs485/RS485_A",
+     1.52
+    ],
+    [
+     "/comms/rs485/RS485_A",
+     1.45
+    ],
+    [
+     "/motion/stepper/STEP_OB2",
+     1.29
+    ]
+   ],
+   "hints": 103
+  }
+ },
+ "settings_files": [],
+ "router_runs": [],
+ "deviations": [],
+ "checkpoint": null,
+ "blocks": [],
+ "evidence_items": {
+  "routing.critical_clean": {
+   "ok": true,
+   "why": "14 critical net(s) not locked (/comms/can/CANH, /comms/can/CANL, /comms/rs485/RS485_A, /comms/rs485/RS485_B, /motion/USB_DN_MCU, /motion/USB_DP_MCU): passing this stage records their copper, which protects it (left out of router jobs; inspect reports changes); 2 pad(s) have no free escape (U10.17, U11.34): free them before the router and the pours (inspect, section escape)",
+   "note": "14 critical net(s) not locked (/comms/can/CANH, /comms/can/CANL, /comms/rs485/RS485_A, /comms/rs485/RS485_B, /motion/USB_DN_MCU, /motion/USB_DP_MCU): passing this stage records their copper, which protects it (left out of router jobs; inspect reports changes); 2 pad(s) have no free escape (U10.17, U11.34): free them before the router and the pours (inspect, section escape)"
+  }
+ },
+ "not_applicable": false,
+ "reason": "",
+ "schematic_sha256": "8e3726f11ef8356b61eeab9800d7580be618c1615f97e3073f2a41230585e1fc",
+ "first_time": "2026-12-25T23:58:27",
+ "fingerprint": {
+  "time": "2026-12-25T23:58:27",
+  "board_sha256": "05fcfe930d0f140cd00c8e5be9296df5a1f33baf8eb5d8ce9e8eff04f78391e1",
+  "unit": "um",
+  "nets": {
+   "/motion/stepper/STEP_OA1": {
+    "sha256": "5f63d74bacc40ec6",
+    "items": [
+     [
+      "seg",
+      "B.Cu",
+      171670,
+      88450,
+      171670,
+      97000,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      171670,
+      97000,
+      172650,
+      97980,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      172650,
+      104200,
+      173200,
+      104750,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      172650,
+      97980,
+      172650,
+      104200,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      173200,
+      104750,
+      175550,
+      104750,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      175550,
+      104750,
+      176400,
+      103900,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      176400,
+      102900,
+      176400,
+      103900,
+      400
+     ]
+    ]
+   },
+   "/motion/usb/USB_DN": {
+    "sha256": "dcf1203c39df9920",
+    "items": [
+     [
+      "seg",
+      "F.Cu",
+      116600,
+      78560,
+      116600,
+      79305,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      116600,
+      79305,
+      116970,
+      79675,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      116970,
+      79675,
+      120675,
+      79675,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      120675,
+      79675,
+      121875,
+      80875,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      121875,
+      80875,
+      121875,
+      87000,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      121875,
+      87000,
+      124875,
+      90000,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124250,
+      91175,
+      124250,
+      91812,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124250,
+      91175,
+      124875,
+      90550,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124875,
+      90000,
+      124875,
+      90550,
+      340
+     ]
+    ]
+   },
+   "/motion/USB_DN_MCU": {
+    "sha256": "ab07aa925d0bb167",
+    "items": [
+     [
+      "seg",
+      "F.Cu",
+      116430,
+      75800,
+      116430,
+      77200,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      116430,
+      77200,
+      116600,
+      77370,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      116600,
+      77370,
+      116600,
+      77540,
+      150
+     ]
+    ]
+   },
+   "/motion/stepper/STEP_OB1": {
+    "sha256": "a996f4e5a200e167",
+    "items": [
+     [
+      "seg",
+      "B.Cu",
+      170730,
+      88450,
+      170730,
+      99500,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      170730,
+      99500,
+      171400,
+      100170,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      171400,
+      100170,
+      171400,
+      102900,
+      400
+     ]
+    ]
+   },
+   "/motion/usb/USB_DP": {
+    "sha256": "b622674538372ca7",
+    "items": [
+     [
+      "seg",
+      "F.Cu",
+      117600,
+      78510,
+      117600,
+      78655,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      117600,
+      78655,
+      117970,
+      79025,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      117970,
+      79025,
+      120944,
+      79025,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      120944,
+      79025,
+      122525,
+      80606,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      122525,
+      80606,
+      122525,
+      86731,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      122525,
+      86731,
+      125525,
+      89731,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      125525,
+      89731,
+      125525,
+      90550,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      125525,
+      90550,
+      126150,
+      91175,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      126150,
+      91175,
+      126150,
+      91812,
+      340
+     ]
+    ]
+   },
+   "/comms/can/CANH": {
+    "sha256": "8c964f07b9d269d8",
+    "items": [
+     [
+      "seg",
+      "F.Cu",
+      109695,
+      94530,
+      109695,
+      97070,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      109695,
+      97070,
+      109695,
+      97520,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      109695,
+      97520,
+      112375,
+      100200,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      112375,
+      99585,
+      112375,
+      100850,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      112375,
+      99585,
+      112860,
+      99100,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      112860,
+      93340,
+      112860,
+      99100,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      112860,
+      93340,
+      114200,
+      92000,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      114200,
+      89065,
+      114200,
+      92000,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      114200,
+      89065,
+      114500,
+      88765,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      114500,
+      88765,
+      115875,
+      88765,
+      150
+     ]
+    ]
+   },
+   "/motion/USB_DP_MCU": {
+    "sha256": "b33077d39c0b68ed",
+    "items": [
+     [
+      "seg",
+      "F.Cu",
+      117600,
+      77300,
+      117600,
+      77540,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      117600,
+      77300,
+      117700,
+      77200,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      117700,
+      75800,
+      117700,
+      77200,
+      150
+     ]
+    ]
+   },
+   "/motion/stepper/STEP_OB2": {
+    "sha256": "9f3570b04b87c14f",
+    "items": [
+     [
+      "seg",
+      "B.Cu",
+      165100,
+      88600,
+      165100,
+      97300,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      165100,
+      88600,
+      166150,
+      87550,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      165100,
+      97300,
+      168900,
+      101100,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      166150,
+      87550,
+      168750,
+      87550,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      168900,
+      101100,
+      168900,
+      102900,
+      400
+     ]
+    ]
+   },
+   "/motion/usb/USB_DP_CON": {
+    "sha256": "ac915a8202f74cc7",
+    "items": [
+     [
+      "seg",
+      "B.Cu",
+      124820,
+      97450,
+      126110,
+      97450,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124820,
+      95860,
+      124820,
+      97500,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124820,
+      95860,
+      126150,
+      94530,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124820,
+      97500,
+      124950,
+      97630,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124950,
+      97630,
+      124950,
+      98620,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      125950,
+      97610,
+      125950,
+      98620,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      125950,
+      97610,
+      126110,
+      97450,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      126150,
+      94088,
+      126150,
+      94530,
+      340
+     ],
+     [
+      "via",
+      124820,
+      97450,
+      650,
+      300,
+      "F.Cu",
+      "B.Cu"
+     ],
+     [
+      "via",
+      126110,
+      97450,
+      650,
+      300,
+      "F.Cu",
+      "B.Cu"
+     ]
+    ]
+   },
+   "/comms/rs485/RS485_B": {
+    "sha256": "eaaf684ac1b10b1f",
+    "items": [
+     [
+      "seg",
+      "B.Cu",
+      152600,
+      99300,
+      153040,
+      98860,
+      150
+     ],
+     [
+      "seg",
+      "B.Cu",
+      153040,
+      92500,
+      153040,
+      98860,
+      150
+     ],
+     [
+      "seg",
+      "B.Cu",
+      153040,
+      92500,
+      153300,
+      92240,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      150025,
+      88800,
+      150025,
+      90400,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      150200,
+      88440,
+      153375,
+      88440,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      152600,
+      99300,
+      152825,
+      99525,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      152825,
+      99525,
+      152825,
+      100850,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      153300,
+      92240,
+      154135,
+      91405,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      153375,
+      88440,
+      154135,
+      89200,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      154135,
+      89200,
+      154135,
+      90375,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      154135,
+      90375,
+      154135,
+      91405,
+      150
+     ],
+     [
+      "via",
+      152600,
+      99300,
+      650,
+      300,
+      "F.Cu",
+      "B.Cu"
+     ],
+     [
+      "via",
+      153300,
+      92240,
+      650,
+      300,
+      "F.Cu",
+      "B.Cu"
+     ]
+    ]
+   },
+   "/motion/stepper/STEP_OA2": {
+    "sha256": "d7b842d6185bec5a",
+    "items": [
+     [
+      "seg",
+      "B.Cu",
+      173650,
+      87550,
+      176050,
+      87550,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      173900,
+      101600,
+      173900,
+      102900,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      173900,
+      101600,
+      177100,
+      98400,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      176050,
+      87550,
+      177100,
+      88600,
+      400
+     ],
+     [
+      "seg",
+      "B.Cu",
+      177100,
+      88600,
+      177100,
+      98400,
+      400
+     ]
+    ]
+   },
+   "/comms/can/CANL": {
+    "sha256": "d82b1a053d9b1803",
+    "items": [
+     [
+      "seg",
+      "F.Cu",
+      113140,
+      93456,
+      113140,
+      99100,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      113140,
+      93456,
+      114480,
+      92116,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      113140,
+      99100,
+      113625,
+      99585,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      113625,
+      99585,
+      113625,
+      100850,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      114480,
+      90335,
+      114480,
+      92116,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      114480,
+      90335,
+      114780,
+      90035,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      114780,
+      90035,
+      115875,
+      90035,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      115875,
+      90035,
+      118200,
+      90035,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      118200,
+      90035,
+      118660,
+      89575,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      118660,
+      89575,
+      119050,
+      89575,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      119050,
+      89575,
+      120600,
+      89575,
+      150
+     ]
+    ]
+   },
+   "/motion/usb/USB_DN_CON": {
+    "sha256": "5c4b8109a192bd54",
+    "items": [
+     [
+      "seg",
+      "B.Cu",
+      124170,
+      96820,
+      125450,
+      96820,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124170,
+      94088,
+      124170,
+      97688,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124170,
+      97688,
+      124450,
+      97968,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      124450,
+      97968,
+      124450,
+      98620,
+      340
+     ],
+     [
+      "seg",
+      "F.Cu",
+      125450,
+      96820,
+      125450,
+      98620,
+      340
+     ],
+     [
+      "via",
+      124170,
+      96820,
+      650,
+      300,
+      "F.Cu",
+      "B.Cu"
+     ],
+     [
+      "via",
+      125450,
+      96820,
+      650,
+      300,
+      "F.Cu",
+      "B.Cu"
+     ]
+    ]
+   },
+   "/comms/rs485/RS485_A": {
+    "sha256": "24f6f696976772e7",
+    "items": [
+     [
+      "seg",
+      "B.Cu",
+      151800,
+      99300,
+      152760,
+      98340,
+      150
+     ],
+     [
+      "seg",
+      "B.Cu",
+      152500,
+      92240,
+      152760,
+      92500,
+      150
+     ],
+     [
+      "seg",
+      "B.Cu",
+      152760,
+      92500,
+      152760,
+      98340,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      148375,
+      90400,
+      148375,
+      92000,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      148400,
+      91600,
+      148800,
+      91200,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      148800,
+      91200,
+      150860,
+      91200,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      150860,
+      91200,
+      151230,
+      91570,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      151230,
+      91570,
+      152545,
+      91570,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      151575,
+      99525,
+      151575,
+      100850,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      151575,
+      99525,
+      151800,
+      99300,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      152500,
+      92240,
+      152865,
+      91875,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      152545,
+      91570,
+      152865,
+      91250,
+      150
+     ],
+     [
+      "seg",
+      "F.Cu",
+      152865,
+      90375,
+      152865,
+      91875,
+      150
+     ],
+     [
+      "via",
+      151800,
+      99300,
+      650,
+      300,
+      "F.Cu",
+      "B.Cu"
+     ],
+     [
+      "via",
+      152500,
+      92240,
+      650,
+      300,
+      "F.Cu",
+      "B.Cu"
+     ]
+    ]
+   }
+  },
+  "sha256": "3a38030ce646e1b5"
+ },
+ "documents": {
+  "requirements": "2609fe443a0d4400",
+  "interview": "ed8c2f6c47a7b902",
+  "blocks": "12e13ec52b4e7542"
+ }
+}

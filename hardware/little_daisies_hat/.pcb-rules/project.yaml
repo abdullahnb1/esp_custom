@@ -1,0 +1,277 @@
+# Design declaration for pcb-rules, written by `pcbrules new` on 2026-12-25.
+# Fill it from the answers in docs/interview.md; every value here is an owner decision.
+# Formats: kb/SCHEMA.md ("Project file"). The flow: kb/playbooks/project-start.md, then layout-flow.md.
+class: ipc-class-2            # prototype | ipc-class-1 | ipc-class-2 | ipc-class-3 (Q-PUR-2)
+fab: jlcpcb                    #                                                  (Q-MFG-1)
+ipc_class: 2                   # 1 | 2 | 3: the IPC class for every IPC document     (Q-PUR-2)
+# The documents this board follows (Q-PRC-3). Shown to the owner at the requirements checkpoint
+# (`pcbrules sources show`); change with `pcbrules sources add|remove PACK` (`pcbrules sources list`).
+sources: [ipc-2221b, ipc-2152, ipc-2221a, layout-craft, jlcpcb, house, vendor-espressif, vendor-raspberrypi]
+strictness: enforce            # advise | warn | enforce                          (Q-PRC-2)
+# block_on: [TRK-003]          # rules that only warn and shall block on this board   (Q-PRC-2)
+house: owner-2026-11-14        # the owner's house rules (kb/profiles/house/)   (Q-PRC-2)
+interaction: none              # none | milestones | key-milestones | every-stage (Q-PRC-1)
+flow: {start: new}             # the stages `requirements` and `architecture` come first
+
+stackup:
+  use: jlcpcb/JLC04161H-7628   # 4 layers, 1.6 mm, 1 oz outer, 0.5 oz inner; JLCPCB's no-extra-cost stackup (T-01)
+  planes: [In1.Cu]             # In1 is the unbroken ground; In2 carries the supply areas and is cut into rails
+  formula_range: ipc-2251      # assumed: the 90 ohm pair on this stackup has W/H 1.16; IPC-2251 allows up to 3.0 (USB here is full speed, 12 Mbit/s)
+
+settings:
+  producibility_level: B       # IPC-2221B design producibility: A general, B moderate, C high
+
+environment:
+  solder_mask: true            # conductors are covered by solder mask (lands are not)
+  conformal_coating: false     #                                                  (Q-ENV-2)
+  elevation_m: 3000            # highest operating elevation                      (Q-ENV-2)
+  vias_tented: false           # false: vias count as exposed metal for spacing
+  ambient_max_c: 45
+  signal_voltage: 3.3          # peak voltage of any net that is not a rail below
+  # low_voltage_spacing: 0.2   # mm, up to 15 V, in place of the spacing table      (Q-MFG-4)
+
+# Mechanical constraints, captured in the `requirements` stage, before anything is drawn (Q-MEC-*).
+# Hole and part positions are in mm from the top-left corner of the outline, y downwards.
+mechanical:
+  outline: {width: 85, height: 56, corner_radius: 3}   # {width: 40, height: 25, corner_radius: 2}  or  {free: true, max_width: .., max_height: ..}
+  thickness: 1.6
+  mounting_holes:
+    - {ref: H1, x: 3.5, y: 3.5, drill: 3.2}
+    - {ref: H2, x: 61.5, y: 3.5, drill: 3.2}
+    - {ref: H3, x: 3.5, y: 52.5, drill: 3.2}
+    - {ref: H4, x: 61.5, y: 52.5, drill: 3.2}
+  fixed:
+    - {ref: J1, what: USB-C receptacle, edge: bottom, x: 25.2, side: top, why: "M-06, change 0001"}
+    - {ref: U3, what: ESP32-S3 module, edge: left, side: top, why: "antenna at the edge, Q-MEC-6"}
+    - {ref: J13, what: "Pi 2x20 socket, position of pin 1", x: 8.37, y: 4.77, rotation: 270, side: bottom, why: "Pi 4B drawing, M-03"}
+    # - {ref: J1, what: example, edge: left, y: 12.5, side: top, why: "..."}
+  # max_height: {top: 8, bottom: 2}
+  enclosure: none
+
+# Supply nets: peak voltage and the highest current (A). Net names as they will be in the schematic. (Q-PWR-1, -2)
+# The power tree (stage `architecture`, `pcbrules power`): inputs with `source: input` and what the source gives
+# (`capacity`, A); every other rail made `from` a rail `by` a block's part (kind linear | switching | switch | none),
+# with its `capacity` (A), `efficiency` (switching) and `loads` (block -> worst-case A). kb/SCHEMA.md "Power tree".
+rails:
+  "+12V":
+    voltage: 12.6
+    nets: ["+12V", "+12V_IN", "VIN", "VIN_FUSED"]
+    source: input
+    capacity: 6.0
+    current: 5.0
+    loads: {dc_motors: 1.4, stepper: 0.8, power_out: 0.5}
+  VBUS: {voltage: 5.0, max: 5.25, source: input, capacity: 0.5, current: 0.5, loads: {usb: 0.01}}
+  "+5V":
+    voltage: 5.0
+    nets: ["+5V", "+5V_BUCK"]
+    from: "+12V"
+    by: {block: buck_5v, ref: U4, kind: switching}
+    efficiency: 0.8
+    capacity: 3.0
+    current: 3.0
+    loads: {servos: 1.2, power_out: 0.1, can: 0.05, rs485: 0.05, ttl_uart: 0.05}
+  "+5V_SYS":
+    voltage: 5.0
+    from: "+5V"
+    by: {block: ldo_3v3, ref: Q8, kind: switch}
+    also_by: [{ref: D10, from: VBUS, limit: 0.5, reason: "feeds the logic supply only while +5V is off or lower", source: "USB default current 0.5 A"}]
+    capacity: 2.0
+    current: 1.0
+    loads: {}
+  "+3V3":
+    voltage: 3.3
+    nets: ["+3V3", "+3V3_REG", "+3V3_RAW"]
+    from: "+5V_SYS"
+    by: {block: ldo_3v3, ref: U2, kind: linear}
+    capacity: 0.9
+    current: 0.8
+    loads: {esp32: 0.25, rp2040: 0.01, can: 0.07, rs485: 0.06, ttl_uart: 0.005, ext_spi: 0.03, oled: 0.001, analog: 0.02, dc_motors: 0.005, stepper: 0.01, power_out: 0.002, monitor: 0.001}
+  LED_VDD:
+    voltage: 4.7
+    nets: ["/ui/status_leds/LED_VDD"]
+    from: "+5V"
+    by: {block: status_leds, ref: D13, kind: diode, drop: 0.3}
+    capacity: 1.0
+    current: 0.2
+    loads: {status_leds: 0.15}
+  OLED_VBAT:
+    voltage: 3.78
+    nets: ["/ui/oled/OLED_VBAT"]
+    from: "+5V_SYS"
+    by: {block: oled, ref: U20, kind: linear}
+    capacity: 0.5
+    current: 0.05
+    loads: {oled: 0.03}
+  RP_1V1:
+    voltage: 1.1
+    nets: ["/comms/rp2040/RP_1V1"]
+    from: "+3V3"
+    by: {block: rp2040, ref: U11, kind: linear}
+    capacity: 0.1
+    current: 0.1
+    loads: {rp2040: 0.05}
+  V_I2C:                       # slide switch SW4: +3V3_SENS or +5V; declared at the higher
+    voltage: 5.0
+    nets: ["/comms/ext_i2c/V_I2C"]
+    from: "+5V"
+    by: {block: ext_i2c, ref: SW4, kind: switch}
+    capacity: 0.3
+    current: 0.1
+    loads: {ext_i2c: 0.03}
+  V_SPI:                       # slide switch SW5: +3V3 or +5V; declared at the higher
+    voltage: 5.0
+    nets: ["/comms/ext_spi/V_SPI"]
+    from: "+5V"
+    by: {block: ext_spi, ref: SW5, kind: switch}
+    capacity: 0.3
+    current: 0.1
+    loads: {ext_spi: 0.03}
+  "+3V3_SENS":
+    voltage: 3.3
+    from: "+12V"
+    by: {block: sensor_ldo, ref: U8, kind: linear}
+    capacity: 0.15
+    current: 0.1
+    loads: {imu: 0.02, monitor: 0.005, ext_i2c: 0.03, power_out: 0.001}
+  "+5V_AUX":
+    voltage: 5.0
+    from: "+12V"
+    by: {block: sensor_ldo, ref: U8, kind: linear}
+    capacity: 0.15
+    current: 0.05
+    loads: {power_out: 0.01}
+#  "+5V":  {voltage: 5, current: 0.5, source: input, capacity: 0.5}
+#  "+3V3": {voltage: 3.3, current: 0.3, from: "+5V", by: {block: ldo_3v3, ref: U1, kind: linear}, capacity: 0.6,
+#           loads: {sensor_header: 0.05}}
+# Nets that are not rails (Q-PWR-4)
+currents:
+  GND: 5.0
+  "/power/buck_5v/BUCK_SW": 3.0
+  "/power/power_out/+12V_OUT": 2.0
+  "/motion/dc_motors/DC_A_P": 0.7
+  "/motion/dc_motors/DC_A_N": 0.7
+  "/motion/dc_motors/DC_B_P": 0.7
+  "/motion/dc_motors/DC_B_N": 0.7
+  "/motion/stepper/STEP_OA1": 1.2
+  "/motion/stepper/STEP_OA2": 1.2
+  "/motion/stepper/STEP_OB1": 1.2
+  "/motion/stepper/STEP_OB2": 1.2
+  "/motion/stepper/STEP_BRA": 1.2
+  "/motion/stepper/STEP_BRB": 1.2
+thermal: {temp_rise_c: 20}     # assumed: 45 C ambient + 20 C = 65 C copper, far below the 130 C of the laminate (no answer to Q-ENV asks for less)
+
+# ---- Layout declarations (stage `constraints`, 2026-12-25) ----
+carried_by_zone: ["+12V", "+12V_IN", "/power/power_in/VIN", "/power/power_in/VIN_FUSED", "+5V", "+5V_BUCK", "+5V_SYS", "+3V3", "+3V3_REG",
+  "/power/monitor/+3V3_RAW", GND, "/power/buck_5v/BUCK_SW", "/power/power_out/+12V_OUT"]
+high_current:
+  nets: ["/motion/stepper/STEP_OA1", "/motion/stepper/STEP_OA2", "/motion/stepper/STEP_OB1", "/motion/stepper/STEP_OB2"]
+  current: 1.2
+facts:
+  fastest_signal_hz: 66500000     # RP2040 QSPI flash clock (133 MHz / 2)
+  switchers: [{ic: U4, input_cap: [C61, C19], output_cap: C20, inductor: L1, sw: "/power/buck_5v/BUCK_SW", vin: "+12V", gnd: GND}]
+  analog: {nets: ["/ADC_1", "/ADC_2", "/sensors/analog/ADC_1_IN", "/sensors/analog/ADC_2_IN"], blocks: [analog]}
+  noisy_nets: ["/power/buck_5v/BUCK_SW", "/motion/stepper/STEP_O*", "/motion/dc_motors/DC_*"]
+  fast_nets: ["/comms/rp2040/QSPI_*"]
+  crystal: true
+interfaces:
+  USB: {nets: ["/motion/usb/USB_DP_CON", "/motion/usb/USB_DN_CON", "/motion/usb/USB_DP", "/motion/usb/USB_DN"], impedance_diff: 90, tolerance_pct: 10, gap: 0.31}   # 0.34 mm lines, 0.31 mm gap on F.Cu over In1: 90 ohm (field solver, with mask); this gap lets a 0.65 mm via sit on one line (receptacle bridge)
+pairs:
+  - {nets: ["/motion/usb/USB_DP_CON", "/motion/usb/USB_DN_CON"], differential: true}
+  - {nets: ["/motion/usb/USB_DP", "/motion/usb/USB_DN"], differential: true}
+  - {nets: ["/motion/USB_DP_MCU", "/motion/USB_DN_MCU"], differential: true, coupled_min: 0, length_diff_max: 1.27}   # 1.8 mm between module pins at 1.27 mm pitch and the series resistors: no room to run side by side
+  - {nets: ["/comms/can/CANH", "/comms/can/CANL"]}
+  - {nets: ["/comms/rs485/RS485_A", "/comms/rs485/RS485_B"]}
+tiers:
+  critical: {nets: ["@high_current", "@pairs", "/power/buck_5v/BUCK_SW"], routing: hand}
+  normal: {nets: ["@rest"], routing: router}
+antenna:
+  - {ref: U3}                     # antenna section stands beyond the left edge, as Espressif prefers (M-08)
+sides: {bottom: [C3, C4, C6, C8, C10, C11, C12, C13, C16, C17, C18, C19, C20, C24, C25, C26, C27, C28, C29, C30, C31, C37, C40, C57, C58, C60, C61, C62, C65, C66, C70, C72, C77, C78, C79, C80, C84, C90, C91, C92, D2, D10, D11, F1, FB1, J13, L1, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, R4, R5, R6, R7, R10, R11, R24, R25, R26, R29, R30, R31, R32, R33, R35, R36, R37, R38, R60, R61, R62, R67, R68, R69, R70, R71, R72, R73, R74, R75, R76, R77, R78, R79, R81, R82, R83, R84, R90, R93, R94, R97, TP7, TP8, TP9, TP10, TP14, TP15, U2, U4, U6, U8, U10, U13, U20], top: rest}   # heat, tall and Pi-side parts below, everything a hand or an eye needs above (M-09)
+mounting_holes: {hardware: head_pan, holes: {H1: {screw: M3}, H2: {screw: M3}, H3: {screw: M3}, H4: {screw: M3}}}   # assumed: M3 pan-head screws; standoffs of 5.5 mm hex below
+via_in_pad:
+  pads: ["U11.57", "U13.29", "U8.21", "U10.17", "U4.3"]
+  process: "open or tented thermal vias in the exposed pads; no filling ordered"
+  reason: "ground and heat path of the exposed pads and of the LM2596 tab"
+fabrication:
+  material: "FR-4, Tg 150 or higher (JLCPCB: TG155)"   # chosen: the hottest copper reaches about 100 C
+  finish: ENIG                 # T-01
+  solder_mask_color: green     # chosen: the mask webs of 0.10 mm at U11, U13 and J1 are too narrow for black or white mask at JLCPCB
+  silkscreen_color: white
+  inner_copper_oz: 0.5
+  notes: ["Put the order number at the text JLCJLCJLCJLC on the bottom side"]
+thermal_reliefs:
+  solid:
+    - {refs: [J16], reason: "12 V input pad: 5 A through two spokes would heat them 35 K (limit 20); the pad joins only the small VIN area on the bottom layer, so it can still be soldered by hand"}
+placement: {edge_connectors: [J1, J2, J3, J4, J5, J6, J7, J8, J9, J10, J11, J14, J15, J16, J17, J23, J24, J25, J27, J28, J32, J13, SW1, SW2, U3]}
+blocks:
+  power_in:
+    sheet: /power/power_in/
+    interface: [+12V_IN, GND]
+  buck_5v:
+    sheet: /power/buck_5v/
+    interface: [+12V, +5V_BUCK, GND]
+  ldo_3v3:
+    sheet: /power/ldo_3v3/
+    interface: [+5V, VBUS, +5V_SYS, +3V3_REG, GND]
+  monitor:
+    sheet: /power/monitor/
+    interface: [+12V_IN, +12V, +5V_BUCK, +5V, +3V3_REG, +3V3, +3V3_SENS, /SDA, /SCL, /MON_ALERT_N, GND]
+  sensor_ldo:
+    sheet: /power/sensor_ldo/
+    interface: [+12V, +3V3_SENS, +5V_AUX, /PWR_FAIL_N, /BNO_NRST, GND]
+  power_out:
+    sheet: /power/power_out/
+    interface: [+12V, +5V, +3V3, +3V3_SENS, +5V_AUX, GND]
+  usb:
+    sheet: /motion/usb/
+    interface: [VBUS, /motion/USB_DP_MCU, /motion/USB_DN_MCU, GND]
+  esp32:
+    sheet: /motion/esp32/
+    interface: [+3V3, /motion/USB_DP_MCU, /motion/USB_DN_MCU, /motion/PWMA, /motion/AIN1, /motion/AIN2, /motion/BIN1, /motion/BIN2, /motion/PWMB, /motion/MOTOR_STBY, /motion/STEP, /motion/DIR, /motion/STEP_EN_N, /motion/STEP_UART,
+      /motion/STEP_DIAG, /motion/SERVO_1, /motion/SERVO_2, /motion/SERVO_3, /motion/SERVO_4, /ESP_LINK_TX, /ESP_LINK_RX, /ESP_RST_REQ, /PWR_FAIL_N, /MON_ALERT_N, /TTL_TX, /TTL_RX,
+      /EXT_SCK, /EXT_MOSI, /EXT_MISO, /EXT_CS, GND]
+  dc_motors:
+    sheet: /motion/dc_motors/
+    interface: [+12V, +3V3, /motion/PWMA, /motion/AIN1, /motion/AIN2, /motion/BIN1, /motion/BIN2, /motion/PWMB, /motion/MOTOR_STBY, GND]
+  stepper:
+    sheet: /motion/stepper/
+    interface: [+12V, +3V3, /motion/STEP, /motion/DIR, /motion/STEP_EN_N, /motion/STEP_UART, /motion/STEP_DIAG, GND]
+  servos:
+    sheet: /motion/servos/
+    interface: [+5V, /motion/SERVO_1, /motion/SERVO_2, /motion/SERVO_3, /motion/SERVO_4, GND]
+  rp2040:
+    sheet: /comms/rp2040/
+    interface: [+3V3, /ESP_LINK_TX, /ESP_LINK_RX, /SDA, /SCL, /MON_ALERT_N, /BNO_NRST, /IMU_INT, /PI_TX, /PI_RX, /PI_MOSI,
+      /PI_MISO, /PI_SCLK, /PI_CE0, /PI_IRQ, /RP_RST_REQ, /SWCLK, /SWDIO, /SPI1_SCK, /SPI1_MOSI, /comms/SPI1_MISO, /comms/CAN_CS, /comms/CAN_INT,
+      /OLED_CS, /OLED_DC, /OLED_RST, /comms/RS485_TX, /comms/RS485_RX, /comms/RS485_DE, /LED_DATA, /ADC_1, /ADC_2, /DAC_1, /DAC_2, GND]
+  can:
+    sheet: /comms/can/
+    interface: [+3V3, +5V, /SPI1_SCK, /SPI1_MOSI, /comms/SPI1_MISO, /comms/CAN_CS, /comms/CAN_INT, GND]
+  rs485:
+    sheet: /comms/rs485/
+    interface: [+3V3, +5V, /comms/RS485_TX, /comms/RS485_RX, /comms/RS485_DE, GND]
+  ttl_uart:
+    sheet: /comms/ttl_uart/
+    interface: [+3V3, +5V, /TTL_TX, /TTL_RX, GND]
+  ext_i2c:
+    sheet: /comms/ext_i2c/
+    interface: [+3V3_SENS, +5V, /SDA, /SCL, GND]
+  ext_spi:
+    sheet: /comms/ext_spi/
+    interface: [+3V3, +5V, /EXT_SCK, /EXT_MOSI, /EXT_MISO, /EXT_CS, GND]
+  pi_header:
+    sheet: /pi_header/
+    interface: [/PI_TX, /PI_RX, /PI_MOSI, /PI_MISO, /PI_SCLK, /PI_CE0, /PI_IRQ, /ESP_RST_REQ, /RP_RST_REQ, /SWCLK, /SWDIO,
+      /SDA, /SCL, +3V3_SENS, GND]
+  oled:
+    sheet: /ui/oled/
+    interface: [+3V3, +5V_SYS, /SPI1_SCK, /SPI1_MOSI, /OLED_CS, /OLED_DC, /OLED_RST, GND]
+  status_leds:
+    sheet: /ui/status_leds/
+    interface: [+5V, /LED_DATA, GND]
+  imu:
+    sheet: /sensors/imu/
+    interface: [+3V3_SENS, /SDA, /SCL, /IMU_INT, /BNO_NRST, GND]
+  analog:
+    sheet: /sensors/analog/
+    interface: [+3V3, /ADC_1, /ADC_2, /DAC_1, /DAC_2, GND]

@@ -1,0 +1,217 @@
+# Block oled (cards-ui). Corrected against the connection plan: D12 (Zener) and the 39 ohm use of R80 are gone, an LDO makes VBAT.
+# New references U20, R85, C81, C82, C83 are proposals: the caller renumbers on a clash. R80 is reused as the upper feedback resistor.
+oled:
+  - refs: [DISP1]
+    function: 0.91 inch 128x32 OLED panel, 4-wire SPI, on its FPC connector
+    mpn: ER-OLED0.91-3W
+    manufacturer: EastRising (BuyDisplay)
+    package: ER-OLED0.91-3W
+    footprint: little_daisies:Hirose_FH19SC-15S-0.5SH_ER-OLED0.91-3W
+    card: ER-OLED0.91-3W
+    pins: {"1": OLED_C2P, "2": OLED_C2N, "3": OLED_C1P, "4": OLED_C1N, "5": OLED_VBAT, "6": GND, "7": +3V3, "8": OLED_CS, "9": OLED_RST, "10": OLED_DC, "11": SPI1_SCK, "12": SPI1_MOSI, "13": OLED_IREF, "14": OLED_VCOMH, "15": OLED_VCC}
+    origin: chosen
+    note: "the lands are those of the connector FH19SC-15S-0.5SH(09) (card FH19SC-15S-0.5SH_09_), pad n = panel pin n; pads MP to GND; buy panel and connector"
+  - refs: []
+    function: FPC connector of DISP1, bottom contact, 0.3 mm FPC, soldered on the lands of DISP1
+    mpn: FH19SC-15S-0.5SH(09)
+    manufacturer: Hirose
+    package: Hirose_FH19SC-15S-0.5SH
+    footprint: little_daisies:Hirose_FH19SC-15S-0.5SH_ER-OLED0.91-3W
+    card: FH19SC-15S-0.5SH_09_
+    current: 29mA
+    origin: chosen
+    note: "no reference of its own: DISP1 carries the lands. DigiKey and Farnell list it; Octopart marks it NRND"
+  - refs: [U20]
+    function: 3.8 V supply for VBAT, enabled by OLED_RST
+    mpn: SPX3819M5-L/TR
+    manufacturer: MaxLinear
+    lcsc: C9056
+    package: SOT-23-5
+    footprint: Package_TO_SOT_SMD:SOT-23-5
+    card: SPX3819M5-L_TR
+    pins: {VIN: +5V, GND: GND, EN: OLED_RST, ADJ: OLED_VBAT_FB, VOUT: OLED_VBAT}
+    datasheet: https://www.maxlinear.com/ds/spx3819.pdf
+    alternates: [MIC5205YM5-TR]
+    origin: chosen
+    note: "replaces 39 ohm + BZT52C3V6; 1.235 V x (1 + 68k/33k) = 3.78 V, 3.63 to 3.93 V with 2 % reference and 1 % resistors. The alternate has the same pinout but Vref 1.242 V"
+  - refs: [R80]
+    function: VBAT feedback, upper
+    family: resistor
+    value: "68k"
+    mpn: 0603WAF6802T5E
+    manufacturer: Uniroyal
+    lcsc: C23231
+    rating: {power: 0.1}
+    source: 'LCSC C23231 catalogue: "0603WAF6802T5E 100mW 1 %"'
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": OLED_VBAT, "2": OLED_VBAT_FB}
+    across: 2.6
+    origin: chosen
+    note: "was 39 ohm in series with +5V"
+  - refs: [R85]
+    function: VBAT feedback, lower
+    family: resistor
+    value: "33k"
+    mpn: 0603WAF3302T5E
+    manufacturer: Uniroyal
+    lcsc: C4216
+    rating: {power: 0.1}
+    source: 'LCSC C4216 catalogue: "0603WAF3302T5E 100mW 1 %"'
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": OLED_VBAT_FB, "2": GND}
+    across: 1.24
+    origin: chosen
+  - refs: [R58]
+    function: IREF, sets the segment current
+    family: resistor
+    value: "560k"
+    mpn: 0603WAF5603T5E
+    manufacturer: Uniroyal
+    lcsc: C23203
+    rating: {power: 0.1}
+    source: 'LCSC C23203 catalogue: "0603WAF5603T5E 100mW 1 %"'
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": OLED_IREF, "2": GND}
+    across: 6
+    origin: chosen
+    note: "was 390k: up to 15.4 uA at VCC 9 V against 12.5 uA maximum; 560k is the datasheet value (page 10)"
+  - refs: [R57]
+    function: RES# and VBAT enable low at power-up
+    family: resistor
+    value: "10k"
+    mpn: 0603WAF1002T5E
+    manufacturer: Uniroyal
+    lcsc: C25804
+    rating: {power: 0.1}
+    source: 'LCSC C25804 catalogue: "0603WAF1002T5E 100mW 1 %"'
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": OLED_RST, "2": GND}
+    across: 3.3
+    origin: chosen
+    note: "was a pull-up to +3V3: the datasheet powers VDD with RES# low and VBAT after RES# (page 17)"
+  - refs: [C53]
+    function: charge-pump capacitor C2P-C2N
+    family: capacitor-ceramic
+    value: 1uF
+    mpn: CL05A105KO5NNNC
+    manufacturer: Samsung
+    lcsc: C29266
+    rating: {voltage: 16, dielectric: X5R}
+    source: 'LCSC C29266 catalogue: "CL05A105KO5NNNC 16V 1uF X5R"'
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": OLED_C2P, "2": OLED_C2N}
+    origin: chosen
+  - refs: [C54]
+    function: charge-pump capacitor C1P-C1N
+    family: capacitor-ceramic
+    value: 1uF
+    mpn: CL05A105KO5NNNC
+    manufacturer: Samsung
+    lcsc: C29266
+    rating: {voltage: 16, dielectric: X5R}
+    source: 'LCSC C29266 catalogue: "CL05A105KO5NNNC 16V 1uF X5R"'
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": OLED_C1P, "2": OLED_C1N}
+    origin: chosen
+  - refs: [C55]
+    function: VDD bulk
+    family: capacitor-ceramic
+    value: 4.7uF
+    mpn: CL10A475KO8NNNC
+    manufacturer: Samsung
+    lcsc: C19666
+    rating: {voltage: 16, dielectric: X5R}
+    source: 'LCSC C19666 catalogue: "CL10A475KO8NNNC 16V 4.7uF X5R"'
+    package: "0603"
+    footprint: Capacitor_SMD:C_0603_1608Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+    note: "was 1uF; the datasheet asks for 4.7uF and 0.1uF (page 10, C2 and C1)"
+  - refs: [C83]
+    function: VDD decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    lcsc: C1525
+    rating: {voltage: 16, dielectric: X7R}
+    source: 'LCSC C1525 catalogue: "CL05B104KO5NNNC 16V 100nF X7R"'
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+  - refs: [C56]
+    function: VBAT, LDO output
+    family: capacitor-ceramic
+    value: 4.7uF
+    mpn: CL10A475KO8NNNC
+    manufacturer: Samsung
+    lcsc: C19666
+    rating: {voltage: 16, dielectric: X5R}
+    source: 'LCSC C19666 catalogue: "CL10A475KO8NNNC 16V 4.7uF X5R"'
+    package: "0603"
+    footprint: Capacitor_SMD:C_0603_1608Metric
+    pins: {"1": OLED_VBAT, "2": GND}
+    origin: chosen
+    note: "was 1uF 0402"
+  - refs: [C81]
+    function: LDO input
+    family: capacitor-ceramic
+    value: 1uF
+    mpn: CL05A105KO5NNNC
+    manufacturer: Samsung
+    lcsc: C29266
+    rating: {voltage: 16, dielectric: X5R}
+    source: 'LCSC C29266 catalogue: "CL05A105KO5NNNC 16V 1uF X5R"'
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +5V, "2": GND}
+    origin: chosen
+  - refs: [C57]
+    function: VCOMH
+    family: capacitor-ceramic
+    value: 4.7uF
+    mpn: CL21A475KAQNNNE
+    manufacturer: Samsung
+    lcsc: C1779
+    rating: {voltage: 25, dielectric: X5R}
+    source: 'LCSC C1779 catalogue: "CL21A475KAQNNNE 25V 4.7uF X5R"'
+    package: "0805"
+    footprint: Capacitor_SMD:C_0805_2012Metric
+    pins: {"1": OLED_VCOMH, "2": GND}
+    origin: chosen
+    note: "datasheet 2.2uF 16V minimum; 0805 25V because a 0603 loses much of its value at 7 to 9 V"
+  - refs: [C58]
+    function: panel VCC reservoir
+    family: capacitor-ceramic
+    value: 4.7uF
+    mpn: CL21A475KAQNNNE
+    manufacturer: Samsung
+    lcsc: C1779
+    rating: {voltage: 25, dielectric: X5R}
+    source: 'LCSC C1779 catalogue: "CL21A475KAQNNNE 25V 4.7uF X5R"'
+    package: "0805"
+    footprint: Capacitor_SMD:C_0805_2012Metric
+    pins: {"1": OLED_VCC, "2": GND}
+    origin: chosen
+    note: "up to 9 V here"
+  - refs: [C82]
+    function: panel VCC decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    lcsc: C1525
+    rating: {voltage: 16, dielectric: X7R}
+    source: 'LCSC C1525 catalogue: "CL05B104KO5NNNC 16V 100nF X7R"'
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": OLED_VCC, "2": GND}
+    origin: chosen
+    note: "missing in the plan (page 10, C5)"

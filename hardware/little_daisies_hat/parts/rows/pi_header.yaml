@@ -1,0 +1,167 @@
+pi_header:
+  - refs: [J13]
+    function: Raspberry Pi 40-pin header socket, bottom side
+    family: connector
+    mpn: SSW-120-01-T-D
+    manufacturer: Samtec
+    rating: {current_max: 4.7, voltage_max: 465}
+    source: 'Samtec SSW/SSQ catalogue page 1: "(SSW/TSM) = 4.7 A per pin", "465 VAC/655 VDC"'
+    package: PinSocket_2x20
+    footprint: Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical
+    pins: {"1": PI_3V3, "3": PI_SDA, "5": PI_SCL, "6": GND, "7": ESP_RST_REQ, "8": PI_TXD_H, "9": GND, "10": PI_RXD_H, "11": PI_IRQ_H, "13": RP_RST_REQ, "14": GND, "17": PI_3V3, "18": PI_SWDIO_H, "19": PI_MOSI_H, "20": GND, "21": PI_MISO_H, "22": PI_SWCLK_H, "23": PI_SCLK_H, "24": PI_CE0_H, "25": GND, "30": GND, "34": GND, "39": GND}
+    origin: chosen
+    note: "body 8.51 mm; pins 2 and 4 (Pi 5 V) and all others stay open"
+  - refs: [R71]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 1k Ohm 1/16W 0402"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": "PI_TXD_H", "2": "PI_TX"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R72]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 1k Ohm 1/16W 0402"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": "PI_RXD_H", "2": "PI_RX"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R76]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 1k Ohm 1/16W 0402"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": "PI_CE0_H", "2": "PI_CE0"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R77]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 1k Ohm 1/16W 0402"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": "PI_IRQ_H", "2": "PI_IRQ"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R73]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "330R"
+    mpn: 0603SAF3300T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.1}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 330 Ohm 1/10W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "PI_SCLK_H", "2": "PI_SCLK"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R74]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "330R"
+    mpn: 0603SAF3300T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.1}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 330 Ohm 1/10W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "PI_MOSI_H", "2": "PI_MOSI"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R75]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "330R"
+    mpn: 0603SAF3300T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.1}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 330 Ohm 1/10W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "PI_MISO_H", "2": "PI_MISO"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R78]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "330R"
+    mpn: 0603SAF3300T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.1}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 330 Ohm 1/10W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "PI_SWDIO_H", "2": "SWDIO"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R79]
+    function: "series resistor to the Pi"
+    family: resistor
+    value: "330R"
+    mpn: 0603SAF3300T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.1}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 330 Ohm 1/10W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "PI_SWCLK_H", "2": "SWCLK"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [Q4]
+    function: I2C isolation SDA, open when the Pi is off
+    mpn: BSS138
+    manufacturer: JSCJ
+    package: SOT-23
+    footprint: Package_TO_SOT_SMD:SOT-23
+    card: BSS138
+    pins: {G: PI_3V3, S: PI_SDA, D: SDA}
+    current: 6mA
+    alternates: [BSS138LT1G]
+    origin: chosen
+    note: "isolates only while the Pi is off; with the Pi on and the board off its body diode conducts (see the report). Current: bus pull-ups"
+  - refs: [Q5]
+    function: I2C isolation SCL, open when the Pi is off
+    mpn: BSS138
+    manufacturer: JSCJ
+    package: SOT-23
+    footprint: Package_TO_SOT_SMD:SOT-23
+    card: BSS138
+    pins: {G: PI_3V3, S: PI_SCL, D: SCL}
+    current: 6mA
+    alternates: [BSS138LT1G]
+    origin: chosen
+    note: "isolates only while the Pi is off; with the Pi on and the board off its body diode conducts (see the report). Current: bus pull-ups"
+  - refs: [H1, H2, H3, H4]
+    function: mounting holes 3.2 mm, not plated
+    kind: mechanical
+    footprint: MountingHole:MountingHole_3.2mm_M3

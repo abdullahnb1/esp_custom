@@ -1,0 +1,1864 @@
+# Bring-up plan of little_daisies_hat, made by `pcbrules bringup plan` (docs/features/bringup.md). Do not edit by
+# hand: run the command again. Measurements: `pcbrules bringup record STEP --value V --by NAME`.
+bringup: 1
+board: little_daisies_hat.kicad_pcb
+board_sha256: 5433d16e8b06e409d675bf08516bfdc30c9c0aedcde34dacec1af037fd2e4dd5
+made: '2026-12-26T01:12:33'
+netlist: true
+blocks: [root, power, power_in, buck_5v, ldo_3v3, monitor, sensor_ldo, power_out, motion, usb, esp32, dc_motors, stepper,
+  servos, comms, rp2040, can, rs485, ttl_uart, ext_i2c, ext_spi, pi_header, ui, oled, status_leds, sensors, imu, analog]
+ground:
+  nets: [GND]
+  probe:
+    kind: test-point
+    ref: TP6
+    pad: '1'
+    net: GND
+    side: top
+    size: 1.5
+    at: [140.7, 92.2]
+rail_order: [VBUS, +12V, +3V3_SENS, +5V, LED_VDD, +5V_SYS, +3V3, RP_1V1, OLED_VBAT, V_I2C, V_SPI, +5V_AUX]
+settings:
+  short_min: {value: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  current_limit_factor: {value: 1.2, unit: '', source: 'house-default, not approved, kb/parts/bringup.yaml current_limit_factor'}
+  rail_tolerance: {value: 0.05, unit: '', source: 'house-default, not approved, kb/parts/bringup.yaml rail_tolerance'}
+  probe_size: {value: 0.6, unit: mm, source: 'house-default, not approved, kb/parts/bringup.yaml probe_size'}
+notes: []
+steps:
+- id: short:VBUS
+  n: 1
+  section: before-power
+  block: usb
+  title: resistance from VBUS to GND (power off)
+  measure: resistance
+  nets: [VBUS]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP12
+    pad: '1'
+    net: VBUS
+    side: top
+    size: 1.0
+    at: [140.5, 98.5]
+- id: short:+12V
+  n: 2
+  section: before-power
+  block: dc_motors
+  title: resistance from +12V to GND (power off)
+  measure: resistance
+  nets: [+12V, +12V_IN, VIN, VIN_FUSED]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP1
+    pad: '1'
+    net: +12V
+    side: top
+    size: 1.5
+    at: [139.45, 86.6]
+- id: short:+3V3_SENS
+  n: 3
+  section: before-power
+  block: sensor_ldo
+  title: resistance from +3V3_SENS to GND (power off)
+  measure: resistance
+  nets: [+3V3_SENS]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP4
+    pad: '1'
+    net: +3V3_SENS
+    side: top
+    size: 1.5
+    at: [139.45, 89.4]
+- id: short:+5V
+  n: 4
+  section: before-power
+  block: buck_5v
+  title: resistance from +5V to GND (power off)
+  measure: resistance
+  nets: [+5V, +5V_BUCK]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP2
+    pad: '1'
+    net: +5V
+    side: top
+    size: 1.5
+    at: [141.95, 86.6]
+- id: short:LED_VDD
+  n: 5
+  section: before-power
+  block: status_leds
+  title: resistance from LED_VDD to GND (power off)
+  measure: resistance
+  nets: [LED_VDD, /ui/status_leds/LED_VDD]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP13
+    pad: '1'
+    net: /ui/status_leds/LED_VDD
+    side: top
+    size: 1.0
+    at: [145.14, 77.75]
+- id: short:+5V_SYS
+  n: 6
+  section: before-power
+  block: ldo_3v3
+  title: resistance from +5V_SYS to GND (power off)
+  measure: resistance
+  nets: [+5V_SYS]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP11
+    pad: '1'
+    net: +5V_SYS
+    side: top
+    size: 1.0
+    at: [139.6, 95.8]
+- id: short:+3V3
+  n: 7
+  section: before-power
+  block: ldo_3v3
+  title: resistance from +3V3 to GND (power off)
+  measure: resistance
+  nets: [+3V3, +3V3_REG, +3V3_RAW]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP3
+    pad: '1'
+    net: +3V3
+    side: top
+    size: 1.5
+    at: [141.95, 89.4]
+- id: short:RP_1V1
+  n: 8
+  section: before-power
+  block: rp2040
+  title: resistance from RP_1V1 to GND (power off)
+  measure: resistance
+  nets: [RP_1V1, /comms/rp2040/RP_1V1]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP15
+    pad: '1'
+    net: /comms/rp2040/RP_1V1
+    side: bottom
+    size: 1.0
+    at: [122.9, 68.5]
+- id: short:OLED_VBAT
+  n: 9
+  section: before-power
+  block: oled
+  title: resistance from OLED_VBAT to GND (power off)
+  measure: resistance
+  nets: [OLED_VBAT, /ui/oled/OLED_VBAT]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP14
+    pad: '1'
+    net: /ui/oled/OLED_VBAT
+    side: bottom
+    size: 1.0
+    at: [145.2, 63.32]
+- id: short:V_I2C
+  n: 10
+  section: before-power
+  block: ext_i2c
+  title: resistance from V_I2C to GND (power off)
+  measure: resistance
+  nets: [V_I2C, /comms/ext_i2c/V_I2C]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: pad
+    ref: R22
+    pad: '1'
+    net: /comms/ext_i2c/V_I2C
+    side: top
+    size: 0.8
+    at: [173.75, 79.775]
+- id: short:V_SPI
+  n: 11
+  section: before-power
+  block: ext_spi
+  title: resistance from V_SPI to GND (power off)
+  measure: resistance
+  nets: [V_SPI, /comms/ext_spi/V_SPI]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe: null
+  why: 'no probe point: no test point; the pads of two-terminal parts on it are at most 0.56 mm, below the 0.6 mm probe
+    size'
+- id: short:+5V_AUX
+  n: 12
+  section: before-power
+  block: sensor_ldo
+  title: resistance from +5V_AUX to GND (power off)
+  measure: resistance
+  nets: [+5V_AUX]
+  expect: {min: 10.0, unit: ohm, source: 'house-default, not approved, kb/parts/bringup.yaml short_min'}
+  probe:
+    kind: test-point
+    ref: TP5
+    pad: '1'
+    net: +5V_AUX
+    side: top
+    size: 1.5
+    at: [155.4, 74.45]
+- id: look:power_in
+  n: 13
+  section: before-power
+  block: power_in
+  title: 'by eye: 2 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: D11, family: protection, check: orientation (pin 1 or cathode) matches the silkscreen}
+  - {ref: Q1, family: mosfet, check: 'orientation matches the footprint (gate, source, drain)'}
+- id: look:buck_5v
+  n: 14
+  section: before-power
+  block: buck_5v
+  title: 'by eye: 5 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: C19, family: capacitor-electrolytic, check: polarity mark matches the silkscreen}
+  - {ref: C20, family: capacitor-electrolytic, check: polarity mark matches the silkscreen}
+  - {ref: C62, family: capacitor-electrolytic, check: polarity mark matches the silkscreen}
+  - {ref: D2, family: diode, check: cathode band matches the silkscreen}
+  - {ref: U4, family: regulator-switching, check: pin 1 matches the silkscreen dot}
+- id: look:ldo_3v3
+  n: 15
+  section: before-power
+  block: ldo_3v3
+  title: 'by eye: 4 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: C4, family: capacitor-tantalum, check: polarity mark (anode band) matches the silkscreen}
+  - {ref: D10, family: diode, check: cathode band matches the silkscreen}
+  - {ref: Q8, family: mosfet, check: 'orientation matches the footprint (gate, source, drain)'}
+  - {ref: U2, family: regulator-linear, check: pin 1 (or the tab) matches the footprint}
+- id: look:monitor
+  n: 16
+  section: before-power
+  block: monitor
+  title: 'by eye: 1 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: U10, family: sensor, check: pin 1 matches the silkscreen dot}
+- id: look:sensor_ldo
+  n: 17
+  section: before-power
+  block: sensor_ldo
+  title: 'by eye: 1 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: U8, family: regulator-linear, check: pin 1 (or the tab) matches the footprint}
+- id: look:power_out
+  n: 18
+  section: before-power
+  block: power_out
+  title: 'by eye: 3 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: D7, family: led, check: cathode matches the silkscreen}
+  - {ref: D8, family: led, check: cathode matches the silkscreen}
+  - {ref: D9, family: led, check: cathode matches the silkscreen}
+- id: look:usb
+  n: 19
+  section: before-power
+  block: usb
+  title: 'by eye: 1 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: U1, family: protection, check: orientation (pin 1 or cathode) matches the silkscreen}
+- id: look:esp32
+  n: 20
+  section: before-power
+  block: esp32
+  title: 'by eye: 2 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: Q2, family: mosfet, check: 'orientation matches the footprint (gate, source, drain)'}
+  - {ref: U3, family: mcu, check: pin 1 matches the silkscreen dot}
+- id: look:dc_motors
+  n: 21
+  section: before-power
+  block: dc_motors
+  title: 'by eye: 2 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: C11, family: capacitor-electrolytic, check: polarity mark matches the silkscreen}
+  - {ref: U6, family: motor-driver, check: pin 1 matches the silkscreen dot}
+- id: look:stepper
+  n: 22
+  section: before-power
+  block: stepper
+  title: 'by eye: 2 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: C91, family: capacitor-electrolytic, check: polarity mark matches the silkscreen}
+  - {ref: U13, family: motor-driver, check: pin 1 matches the silkscreen dot}
+- id: look:servos
+  n: 23
+  section: before-power
+  block: servos
+  title: 'by eye: 1 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: C64, family: capacitor-electrolytic, check: polarity mark matches the silkscreen}
+- id: look:rp2040
+  n: 24
+  section: before-power
+  block: rp2040
+  title: 'by eye: 4 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: Q3, family: mosfet, check: 'orientation matches the footprint (gate, source, drain)'}
+  - {ref: U11, family: mcu, check: pin 1 matches the silkscreen dot}
+  - {ref: U12, family: interface, check: pin 1 matches the silkscreen dot}
+  - {ref: Y2, family: crystal, check: orientation (pin 1) matches the footprint}
+- id: look:can
+  n: 25
+  section: before-power
+  block: can
+  title: 'by eye: 3 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: U14, family: interface, check: pin 1 matches the silkscreen dot}
+  - {ref: U15, family: interface, check: pin 1 matches the silkscreen dot}
+  - {ref: Y3, family: crystal, check: orientation (pin 1) matches the footprint}
+- id: look:rs485
+  n: 26
+  section: before-power
+  block: rs485
+  title: 'by eye: 1 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: U16, family: interface, check: pin 1 matches the silkscreen dot}
+- id: look:pi_header
+  n: 27
+  section: before-power
+  block: pi_header
+  title: 'by eye: 4 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: Q4, family: mosfet, check: 'orientation matches the footprint (gate, source, drain)'}
+  - {ref: Q5, family: mosfet, check: 'orientation matches the footprint (gate, source, drain)'}
+  - {ref: Q6, family: mosfet, check: 'orientation matches the footprint (gate, source, drain)'}
+  - {ref: Q7, family: mosfet, check: 'orientation matches the footprint (gate, source, drain)'}
+- id: look:oled
+  n: 28
+  section: before-power
+  block: oled
+  title: 'by eye: 2 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: DISP1, family: interface, check: pin 1 matches the silkscreen dot}
+  - {ref: U20, family: regulator-linear, check: pin 1 (or the tab) matches the footprint}
+- id: look:status_leds
+  n: 29
+  section: before-power
+  block: status_leds
+  title: 'by eye: 5 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: D3, family: led, check: cathode matches the silkscreen}
+  - {ref: D4, family: led, check: cathode matches the silkscreen}
+  - {ref: D5, family: led, check: cathode matches the silkscreen}
+  - {ref: D6, family: led, check: cathode matches the silkscreen}
+  - {ref: D13, family: diode, check: cathode band matches the silkscreen}
+- id: look:imu
+  n: 30
+  section: before-power
+  block: imu
+  title: 'by eye: 1 polarised parts fitted the right way round'
+  measure: look
+  nets: []
+  expect: {see: every part as listed, source: 'kb/parts/bringup.yaml `polarised:`'}
+  items:
+  - {ref: U9, family: sensor, check: pin 1 matches the silkscreen dot}
+- id: supply:VBUS
+  n: 31
+  section: first-power
+  block: usb
+  title: 'bench supply on VBUS: 5 V, current limit 0.012 A; read the current drawn'
+  measure: current
+  nets: [VBUS]
+  expect: {max: 0.012, unit: A, source: 'the current limit: the board draws less with nothing connected'}
+  probe:
+    kind: test-point
+    ref: TP12
+    pad: '1'
+    net: VBUS
+    side: top
+    size: 1.0
+    at: [140.5, 98.5]
+  supply: {voltage: 5.0, voltage_from: 'the rail''s nominal 5 V (its `max:` is 5.25 V)', capacity: 0.5, capacity_from: declared,
+    demand: 0.01, limit: 0.012, limit_from: 'demand 0.01 A (power tree, worst case) x 1.2 (house-default, not approved,
+      kb/parts/bringup.yaml current_limit_factor)'}
+- id: supply:+12V
+  n: 32
+  section: first-power
+  block: dc_motors
+  title: 'bench supply on +12V: 12.6 V, current limit 4.63 A; read the current drawn'
+  measure: current
+  nets: [+12V, +12V_IN, VIN, VIN_FUSED]
+  expect: {max: 4.631105, unit: A, source: 'the current limit: the board draws less with nothing connected'}
+  probe:
+    kind: test-point
+    ref: TP1
+    pad: '1'
+    net: +12V
+    side: top
+    size: 1.5
+    at: [139.45, 86.6]
+  supply: {voltage: 12.6, voltage_from: the rail's nominal 12.6 V, capacity: 6.0, capacity_from: declared, demand: 3.859254,
+    limit: 4.631105, limit_from: 'demand 3.86 A (power tree, worst case) x 1.2 (house-default, not approved, kb/parts/bringup.yaml
+      current_limit_factor)'}
+- id: rail:VBUS
+  n: 33
+  section: rails
+  block: usb
+  title: 'VBUS: 4.75V to 5.25V (input)'
+  measure: voltage
+  nets: [VBUS]
+  expect: {nominal: 5.0, min: 4.75, max: 5.25, unit: V, tolerance: 0.05, source: 'rail_tolerance 5 %, house-default, not
+      approved, kb/parts/bringup.yaml rail_tolerance; upper end the rail''s declared `max:` 5.25 V'}
+  probe:
+    kind: test-point
+    ref: TP12
+    pad: '1'
+    net: VBUS
+    side: top
+    size: 1.0
+    at: [140.5, 98.5]
+  rail: VBUS
+  made:
+    from: null
+    sources: []
+    kind: null
+    ref: null
+    input: true
+  idle: {value: null, max: 0.01, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:+12V
+  n: 34
+  section: rails
+  block: dc_motors
+  title: '+12V: 11.97V to 13.23V (input)'
+  measure: voltage
+  nets: [+12V, +12V_IN, VIN, VIN_FUSED]
+  expect: {nominal: 12.6, min: 11.97, max: 13.23, unit: V, tolerance: 0.05, source: 'rail_tolerance 5 %, house-default,
+      not approved, kb/parts/bringup.yaml rail_tolerance'}
+  probe:
+    kind: test-point
+    ref: TP1
+    pad: '1'
+    net: +12V
+    side: top
+    size: 1.5
+    at: [139.45, 86.6]
+  rail: +12V
+  made:
+    from: null
+    sources: []
+    kind: null
+    ref: null
+    input: true
+  idle: {value: null, max: 3.859254, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:+3V3_SENS
+  n: 35
+  section: rails
+  block: sensor_ldo
+  title: '+3V3_SENS: 3.135V to 3.465V (from +12V by U8 (linear))'
+  measure: voltage
+  nets: [+3V3_SENS]
+  expect: {nominal: 3.3, min: 3.135, max: 3.465, unit: V, tolerance: 0.05, source: 'rail_tolerance 5 %, house-default, not
+      approved, kb/parts/bringup.yaml rail_tolerance'}
+  probe:
+    kind: test-point
+    ref: TP4
+    pad: '1'
+    net: +3V3_SENS
+    side: top
+    size: 1.5
+    at: [139.45, 89.4]
+  rail: +3V3_SENS
+  made:
+    from: +12V
+    sources: [+12V]
+    kind: linear
+    ref: U8
+    input: false
+  idle: {value: null, max: 0.056, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:+5V
+  n: 36
+  section: rails
+  block: buck_5v
+  title: '+5V: 4.75V to 5.25V (from +12V by U4 (switching))'
+  measure: voltage
+  nets: [+5V, +5V_BUCK]
+  expect: {nominal: 5.0, min: 4.75, max: 5.25, unit: V, tolerance: null, source: card LM2596S-5.0 vout_min / vout_max (page
+      6)}
+  probe:
+    kind: test-point
+    ref: TP2
+    pad: '1'
+    net: +5V
+    side: top
+    size: 1.5
+    at: [141.95, 86.6]
+  rail: +5V
+  made:
+    from: +12V
+    sources: [+12V]
+    kind: switching
+    ref: U4
+    input: false
+  idle: {value: null, max: 2.204, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:LED_VDD
+  n: 37
+  section: rails
+  block: status_leds
+  title: 'LED_VDD: 4.465V to 4.935V (from +5V by D13 (diode))'
+  measure: voltage
+  nets: [LED_VDD, /ui/status_leds/LED_VDD]
+  expect: {nominal: 4.7, min: 4.465, max: 4.935, unit: V, tolerance: 0.05, source: 'rail_tolerance 5 %, house-default, not
+      approved, kb/parts/bringup.yaml rail_tolerance'}
+  probe:
+    kind: test-point
+    ref: TP13
+    pad: '1'
+    net: /ui/status_leds/LED_VDD
+    side: top
+    size: 1.0
+    at: [145.14, 77.75]
+  rail: LED_VDD
+  made:
+    from: +5V
+    sources: [+5V]
+    kind: diode
+    ref: D13
+    input: false
+  idle: {value: null, max: 0.15, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:+5V_SYS
+  n: 38
+  section: rails
+  block: ldo_3v3
+  title: '+5V_SYS: 4.75V to 5.25V (from +5V by Q8 (switch))'
+  measure: voltage
+  nets: [+5V_SYS]
+  expect: {nominal: 5.0, min: 4.75, max: 5.25, unit: V, tolerance: null, source: 'as +5V, passed on by Q8 (switch): card
+      LM2596S-5.0 vout_min / vout_max (page 6)'}
+  probe:
+    kind: test-point
+    ref: TP11
+    pad: '1'
+    net: +5V_SYS
+    side: top
+    size: 1.0
+    at: [139.6, 95.8]
+  rail: +5V_SYS
+  made:
+    from: +5V
+    sources: [+5V]
+    kind: switch
+    ref: Q8
+    input: false
+  idle: {value: null, max: 0.544, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:+3V3
+  n: 39
+  section: rails
+  block: ldo_3v3
+  title: '+3V3: 3.201V to 3.399V (from +5V_SYS by U2 (linear))'
+  measure: voltage
+  nets: [+3V3, +3V3_REG, +3V3_RAW]
+  expect: {nominal: 3.3, min: 3.201, max: 3.399, unit: V, tolerance: null, source: card AMS1117-3.3 vout_min / vout_max
+      (page 2)}
+  probe:
+    kind: test-point
+    ref: TP3
+    pad: '1'
+    net: +3V3
+    side: top
+    size: 1.5
+    at: [141.95, 89.4]
+  rail: +3V3
+  made:
+    from: +5V_SYS
+    sources: [+5V_SYS]
+    kind: linear
+    ref: U2
+    input: false
+  idle: {value: null, max: 0.514, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:RP_1V1
+  n: 40
+  section: rails
+  block: rp2040
+  title: 'RP_1V1: 1.045V to 1.155V (from +3V3 by U11 (linear))'
+  measure: voltage
+  nets: [RP_1V1, /comms/rp2040/RP_1V1]
+  expect: {nominal: 1.1, min: 1.045, max: 1.155, unit: V, tolerance: 0.05, source: 'rail_tolerance 5 %, house-default, not
+      approved, kb/parts/bringup.yaml rail_tolerance'}
+  probe:
+    kind: test-point
+    ref: TP15
+    pad: '1'
+    net: /comms/rp2040/RP_1V1
+    side: bottom
+    size: 1.0
+    at: [122.9, 68.5]
+  rail: RP_1V1
+  made:
+    from: +3V3
+    sources: [+3V3]
+    kind: linear
+    ref: U11
+    input: false
+  idle: {value: null, max: 0.05, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:OLED_VBAT
+  n: 41
+  section: rails
+  block: oled
+  title: 'OLED_VBAT: 3.667V to 3.893V (from +5V_SYS by U20 (linear))'
+  measure: voltage
+  nets: [OLED_VBAT, /ui/oled/OLED_VBAT]
+  expect: {nominal: 3.7798, min: 3.6665, max: 3.8932, unit: V, tolerance: 0.03, source: 'feedback divider R80 / R85: Vout
+      3.78V (SCH-FEEDBACK), card SPX3819M5-L/TR feedback tolerance 3 % (page 8)'}
+  probe:
+    kind: test-point
+    ref: TP14
+    pad: '1'
+    net: /ui/oled/OLED_VBAT
+    side: bottom
+    size: 1.0
+    at: [145.2, 63.32]
+  rail: OLED_VBAT
+  made:
+    from: +5V_SYS
+    sources: [+5V_SYS]
+    kind: linear
+    ref: U20
+    input: false
+  idle: {value: null, max: 0.03, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:V_I2C
+  n: 42
+  section: rails
+  block: ext_i2c
+  title: 'V_I2C: 4.75V to 5.25V (from +5V by SW4 (switch))'
+  measure: voltage
+  nets: [V_I2C, /comms/ext_i2c/V_I2C]
+  expect: {nominal: 5.0, min: 4.75, max: 5.25, unit: V, tolerance: null, source: 'as +5V, passed on by SW4 (switch): card
+      LM2596S-5.0 vout_min / vout_max (page 6)'}
+  probe:
+    kind: pad
+    ref: R22
+    pad: '1'
+    net: /comms/ext_i2c/V_I2C
+    side: top
+    size: 0.8
+    at: [173.75, 79.775]
+  rail: V_I2C
+  made:
+    from: +5V
+    sources: [+5V]
+    kind: switch
+    ref: SW4
+    input: false
+  idle: {value: null, max: 0.03, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:V_SPI
+  n: 43
+  section: rails
+  block: ext_spi
+  title: 'V_SPI: 4.75V to 5.25V (from +5V by SW5 (switch))'
+  measure: voltage
+  nets: [V_SPI, /comms/ext_spi/V_SPI]
+  expect: {nominal: 5.0, min: 4.75, max: 5.25, unit: V, tolerance: null, source: 'as +5V, passed on by SW5 (switch): card
+      LM2596S-5.0 vout_min / vout_max (page 6)'}
+  probe: null
+  why: 'no probe point: no test point; the pads of two-terminal parts on it are at most 0.56 mm, below the 0.6 mm probe
+    size'
+  rail: V_SPI
+  made:
+    from: +5V
+    sources: [+5V]
+    kind: switch
+    ref: SW5
+    input: false
+  idle: {value: null, max: 0.03, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: rail:+5V_AUX
+  n: 44
+  section: rails
+  block: sensor_ldo
+  title: '+5V_AUX: 4.75V to 5.25V (from +12V by U8 (linear))'
+  measure: voltage
+  nets: [+5V_AUX]
+  expect: {nominal: 5.0, min: 4.75, max: 5.25, unit: V, tolerance: 0.05, source: 'rail_tolerance 5 %, house-default, not
+      approved, kb/parts/bringup.yaml rail_tolerance'}
+  probe:
+    kind: test-point
+    ref: TP5
+    pad: '1'
+    net: +5V_AUX
+    side: top
+    size: 1.5
+    at: [155.4, 74.45]
+  rail: +5V_AUX
+  made:
+    from: +12V
+    sources: [+12V]
+    kind: linear
+    ref: U8
+    input: false
+  idle: {value: null, max: 0.01, unit: A, source: power tree demand (worst case); the idle value is not known}
+- id: pin:DISP1:RES#
+  n: 45
+  section: parts
+  block: oled
+  title: 'DISP1 9 (RES#) (reset-n, card ER-OLED0.91-3W): high (released) after power-on'
+  measure: voltage
+  nets: [/OLED_RST]
+  expect: {level: high, nominal: 3.3, min: 3.201, max: 3.399, unit: V, source: 'its domain VDD on +3V3: the window of rail:+3V3
+      (card AMS1117-3.3 vout_min / vout_max (page 2))'}
+  probe:
+    kind: pad
+    ref: R57
+    pad: '1'
+    net: /OLED_RST
+    side: top
+    size: 0.8
+    at: [154.775, 58.7]
+  ref: DISP1
+  function: reset-n
+- id: pin:U3:EN
+  n: 46
+  section: parts
+  block: esp32
+  title: 'U3 3 (EN) (enable, card ESP32-S3-WROOM-1-N16): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [/motion/esp32/ESP_EN]
+  expect: {level: high, nominal: 3.3, min: 3.201, max: 3.399, unit: V, source: 'pulled up by R4 to +3V3: the window of rail:+3V3
+      (card AMS1117-3.3 vout_min / vout_max (page 2))'}
+  probe:
+    kind: pad
+    ref: R4
+    pad: '2'
+    net: /motion/esp32/ESP_EN
+    side: bottom
+    size: 0.8
+    at: [105.97, 68.425]
+  ref: U3
+  function: enable
+- id: pin:U4:ON/OFF
+  n: 47
+  section: parts
+  block: buck_5v
+  title: 'U4 5 (ON/OFF) (enable-n, card LM2596S-5.0): low (enabled) once its supply is up'
+  measure: voltage
+  nets: [GND]
+  expect: {level: low, nominal: 0.0, min: 0.0, max: 0.0, unit: V, source: 'low: under 5 % of the 0 V it is tied to ground
+      (GND) (rail_tolerance, house-default, not approved, kb/parts/bringup.yaml rail_tolerance)'}
+  probe:
+    kind: test-point
+    ref: TP6
+    pad: '1'
+    net: GND
+    side: top
+    size: 1.5
+    at: [140.7, 92.2]
+  ref: U4
+  function: enable-n
+- id: pin:U6:STBY
+  n: 48
+  section: parts
+  block: dc_motors
+  title: 'U6 19 (STBY) (enable, card TB6612FNG): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [/motion/MOTOR_STBY]
+  expect: {level: high, nominal: 3.3, min: 3.201, max: 3.399, unit: V, source: 'its domain VCC on +3V3: the window of rail:+3V3
+      (card AMS1117-3.3 vout_min / vout_max (page 2))'}
+  probe:
+    kind: pad
+    ref: R11
+    pad: '1'
+    net: /motion/MOTOR_STBY
+    side: bottom
+    size: 0.8
+    at: [111.7, 68.425]
+  ref: U6
+  function: enable
+- id: pin:U8:RESET
+  n: 49
+  section: parts
+  block: sensor_ldo
+  title: 'U8 8 (RESET) (reset-n, card MAX6793TPSD2+): high (released) after power-on'
+  measure: voltage
+  nets: [/BNO_NRST]
+  expect: {level: high, nominal: 3.3, min: 3.135, max: 3.465, unit: V, source: 'pulled up by R28 to +3V3_SENS: the window
+      of rail:+3V3_SENS (rail_tolerance 5 %, house-default, not approved, kb/parts/bringup.yaml rail_tolerance)'}
+  probe:
+    kind: pad
+    ref: R28
+    pad: '2'
+    net: /BNO_NRST
+    side: top
+    size: 0.8
+    at: [152.075, 81.2]
+  ref: U8
+  function: reset-n
+- id: pin:U8:EN2
+  n: 50
+  section: parts
+  block: sensor_ldo
+  title: 'U8 15 (EN2) (enable, card MAX6793TPSD2+): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [+12V]
+  expect: {level: high, nominal: 12.6, min: 11.97, max: 13.23, unit: V, source: 'tied to +12V: the window of rail:+12V (rail_tolerance
+      5 %, house-default, not approved, kb/parts/bringup.yaml rail_tolerance)'}
+  probe:
+    kind: test-point
+    ref: TP1
+    pad: '1'
+    net: +12V
+    side: top
+    size: 1.5
+    at: [139.45, 86.6]
+  ref: U8
+  function: enable
+- id: pin:U8:EN1
+  n: 51
+  section: parts
+  block: sensor_ldo
+  title: 'U8 20 (EN1) (enable, card MAX6793TPSD2+): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [+12V]
+  expect: {level: high, nominal: 12.6, min: 11.97, max: 13.23, unit: V, source: 'tied to +12V: the window of rail:+12V (rail_tolerance
+      5 %, house-default, not approved, kb/parts/bringup.yaml rail_tolerance)'}
+  probe:
+    kind: test-point
+    ref: TP1
+    pad: '1'
+    net: +12V
+    side: top
+    size: 1.5
+    at: [139.45, 86.6]
+  ref: U8
+  function: enable
+- id: pin:U9:nRESET
+  n: 52
+  section: parts
+  block: imu
+  title: 'U9 11 (nRESET) (reset-n, card BNO055): high (released) after power-on'
+  measure: voltage
+  nets: [/BNO_NRST]
+  expect: {level: high, nominal: 3.3, min: 3.135, max: 3.465, unit: V, source: 'pulled up by R28 to +3V3_SENS: the window
+      of rail:+3V3_SENS (rail_tolerance 5 %, house-default, not approved, kb/parts/bringup.yaml rail_tolerance)'}
+  probe:
+    kind: pad
+    ref: R28
+    pad: '2'
+    net: /BNO_NRST
+    side: top
+    size: 0.8
+    at: [152.075, 81.2]
+  ref: U9
+  function: reset-n
+- id: pin:U11:RUN
+  n: 53
+  section: parts
+  block: rp2040
+  title: 'U11 26 (RUN) (reset-n, card RP2040): high (released) after power-on'
+  measure: voltage
+  nets: [/comms/rp2040/RP_RUN]
+  expect: {level: high, nominal: 3.3, min: 3.201, max: 3.399, unit: V, source: 'pulled up by R43 to +3V3: the window of
+      rail:+3V3 (card AMS1117-3.3 vout_min / vout_max (page 2))'}
+  probe:
+    kind: pad
+    ref: R43
+    pad: '2'
+    net: /comms/rp2040/RP_RUN
+    side: top
+    size: 0.8
+    at: [123.6, 64.525]
+  ref: U11
+  function: reset-n
+- id: pin:U13:ENN
+  n: 54
+  section: parts
+  block: stepper
+  title: 'U13 2 (ENN) (enable-n, card TMC2209-LA-T): low (enabled) once its supply is up'
+  measure: voltage
+  nets: [/motion/STEP_EN_N]
+  expect: {level: low, nominal: 0.0, min: 0.0, max: 0.165, unit: V, source: 'low: under 5 % of the 3.3 V it is pulled up
+      by R33 to +3V3 (rail_tolerance, house-default, not approved, kb/parts/bringup.yaml rail_tolerance)'}
+  probe:
+    kind: pad
+    ref: R33
+    pad: '2'
+    net: /motion/STEP_EN_N
+    side: bottom
+    size: 0.8
+    at: [165.925, 84.3]
+  ref: U13
+  function: enable-n
+- id: pin:U14:RESET
+  n: 55
+  section: parts
+  block: can
+  title: 'U14 19 (RESET) (reset-n, card MCP2515-I/ST): high (released) after power-on'
+  measure: voltage
+  nets: [/comms/can/CAN_RST_N]
+  expect: {level: high, nominal: 3.3, min: 3.201, max: 3.399, unit: V, source: 'pulled up by R46 to +3V3: the window of
+      rail:+3V3 (card AMS1117-3.3 vout_min / vout_max (page 2))'}
+  probe:
+    kind: pad
+    ref: R46
+    pad: '2'
+    net: /comms/can/CAN_RST_N
+    side: top
+    size: 0.8
+    at: [120.7, 85.025]
+  ref: U14
+  function: reset-n
+- id: pin:U16:RE
+  n: 56
+  section: parts
+  block: rs485
+  title: 'U16 2 (RE) (enable-n, card SP3485EN-L/TR): low (enabled) once its supply is up'
+  measure: voltage
+  nets: [/comms/RS485_DE]
+  expect: {level: low, nominal: 0.0, min: 0.0, max: 0.165, unit: V, source: 'low: under 5 % of the 3.3 V it is its domain
+      VCC on +3V3 (rail_tolerance, house-default, not approved, kb/parts/bringup.yaml rail_tolerance)'}
+  probe:
+    kind: pad
+    ref: R96
+    pad: '1'
+    net: /comms/RS485_DE
+    side: top
+    size: 0.8
+    at: [150.025, 87.2]
+  ref: U16
+  function: enable-n
+- id: pin:U16:DE
+  n: 57
+  section: parts
+  block: rs485
+  title: 'U16 3 (DE) (enable, card SP3485EN-L/TR): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [/comms/RS485_DE]
+  expect: {level: high, nominal: 3.3, min: 3.201, max: 3.399, unit: V, source: 'its domain VCC on +3V3: the window of rail:+3V3
+      (card AMS1117-3.3 vout_min / vout_max (page 2))'}
+  probe:
+    kind: pad
+    ref: R96
+    pad: '1'
+    net: /comms/RS485_DE
+    side: top
+    size: 0.8
+    at: [150.025, 87.2]
+  ref: U16
+  function: enable
+- id: pin:U17:OE
+  n: 58
+  section: parts
+  block: ttl_uart
+  title: 'U17 6 (OE) (enable, card TXS0102DCUR): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [/comms/ttl_uart/TTL_OE]
+  expect: {level: high, nominal: 3.3, min: 3.201, max: 3.399, unit: V, source: 'pulled up by R56 to +3V3: the window of
+      rail:+3V3 (card AMS1117-3.3 vout_min / vout_max (page 2))'}
+  probe:
+    kind: pad
+    ref: R56
+    pad: '2'
+    net: /comms/ttl_uart/TTL_OE
+    side: top
+    size: 0.8
+    at: [133.525, 97.5]
+  ref: U17
+  function: enable
+- id: pin:U18:OE
+  n: 59
+  section: parts
+  block: ext_i2c
+  title: 'U18 6 (OE) (enable, card TXS0102DCUR): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [/comms/ext_i2c/I2C_OE]
+  expect: {level: high, nominal: 3.3, min: 3.135, max: 3.465, unit: V, source: 'pulled up by R59 to +3V3_SENS: the window
+      of rail:+3V3_SENS (rail_tolerance 5 %, house-default, not approved, kb/parts/bringup.yaml rail_tolerance)'}
+  probe:
+    kind: pad
+    ref: R59
+    pad: '2'
+    net: /comms/ext_i2c/I2C_OE
+    side: top
+    size: 0.8
+    at: [172.325, 88.3]
+  ref: U18
+  function: enable
+- id: pin:U19:OE
+  n: 60
+  section: parts
+  block: ext_spi
+  title: 'U19 8 (OE) (enable, card TXS0104EPWR): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [/comms/ext_spi/SPI_OE]
+  expect: {level: high, nominal: 3.3, min: 3.201, max: 3.399, unit: V, source: 'pulled up by R53 to +3V3: the window of
+      rail:+3V3 (card AMS1117-3.3 vout_min / vout_max (page 2))'}
+  probe:
+    kind: pad
+    ref: R53
+    pad: '2'
+    net: /comms/ext_spi/SPI_OE
+    side: top
+    size: 0.8
+    at: [160.275, 82.4]
+  ref: U19
+  function: enable
+- id: pin:U20:EN
+  n: 61
+  section: parts
+  block: oled
+  title: 'U20 3 (EN) (enable, card SPX3819M5-L/TR): high (enabled) once its supply is up'
+  measure: voltage
+  nets: [/OLED_RST]
+  expect: {level: high, unknown: 'high expected; the voltage is not known: no rail, pull-up or domain gives its level'}
+  probe:
+    kind: pad
+    ref: R57
+    pad: '1'
+    net: /OLED_RST
+    side: top
+    size: 0.8
+    at: [154.775, 58.7]
+  ref: U20
+  function: enable
+- id: xtal:U11
+  n: 62
+  section: parts
+  block: rp2040
+  title: U11 oscillates on /comms/rp2040/RP_XIN / /comms/rp2040/RP_XOUT
+  measure: frequency
+  nets: [/comms/rp2040/RP_XIN, /comms/rp2040/RP_XOUT]
+  expect: {unknown: no crystal with a frequency fact or a readable value between /comms/rp2040/RP_XIN and /comms/rp2040/RP_XOUT}
+  probe: null
+  why: 'no probe point: no test point; the pads of two-terminal parts on it are at most 0.56 mm, below the 0.6 mm probe
+    size'
+  ref: U11
+- id: xtal:U14
+  n: 63
+  section: parts
+  block: can
+  title: U14 oscillates on /comms/can/CAN_OSC1 / /comms/can/CAN_OSC2 at 16MHz
+  measure: frequency
+  nets: [/comms/can/CAN_OSC1, /comms/can/CAN_OSC2]
+  expect: {nominal: 16000000.0, unit: Hz, source: Y3 value 16MHz, tolerance: null, note: 'no frequency tolerance is known:
+      the reading is recorded, not judged'}
+  probe: null
+  why: 'no probe point: no test point; the pads of two-terminal parts on it are at most 0.56 mm, below the 0.6 mm probe
+    size'
+  ref: U14
+- id: set:U20:feedback
+  n: 64
+  section: parts
+  block: oled
+  title: R80 / R85 set OLED_VBAT to 3.78V (U20 vref 1.235V)
+  measure: check
+  nets: []
+  expect: {see: the fitted values give Vout 3.78V; rail OLED_VBAT is 3.78V, source: 'SCH-FEEDBACK, card SPX3819M5-L/TR feedback
+      (page 8)'}
+  ref: U20
+  parts: [R80, R85]
+- id: set:DISP1:IREF-GND
+  n: 65
+  section: parts
+  block: oled
+  title: 'DISP1: the resistor between IREF and GND (R58 560kohm)'
+  measure: check
+  nets: []
+  expect: {see: fitted as drawn; card ER-OLED0.91-3W asks 560k, source: card ER-OLED0.91-3W required_parts (page 10)}
+  ref: DISP1
+  parts: [R58]
+- id: set:U13:BRA-GND
+  n: 66
+  section: parts
+  block: stepper
+  title: 'U13: the resistor between BRA and GND (R35 110mohm)'
+  measure: check
+  nets: []
+  expect: {see: fitted as drawn; card TMC2209-LA-T asks this part (no value range on the card), source: card TMC2209-LA-T
+      required_parts (page 10)}
+  ref: U13
+  parts: [R35]
+- id: set:U13:BRB-GND
+  n: 67
+  section: parts
+  block: stepper
+  title: 'U13: the resistor between BRB and GND (R36 110mohm)'
+  measure: check
+  nets: []
+  expect: {see: fitted as drawn; card TMC2209-LA-T asks this part (no value range on the card), source: card TMC2209-LA-T
+      required_parts (page 10)}
+  ref: U13
+  parts: [R36]
+- id: set:U20:ADJ-GND
+  n: 68
+  section: parts
+  block: oled
+  title: 'U20: the resistor between ADJ and GND (R85 33kohm)'
+  measure: check
+  nets: []
+  expect: {see: fitted as drawn; card SPX3819M5-L/TR asks 22k to 47k, source: card SPX3819M5-L/TR required_parts (page 8)}
+  ref: U20
+  parts: [R85]
+- id: iface:USB
+  n: 69
+  section: interfaces
+  block: usb
+  title: interface USB (/motion/usb/USB_DP_CON, /motion/usb/USB_DN_CON, /motion/usb/USB_DP, /motion/usb/USB_DN)
+  measure: functional
+  nets: [/motion/usb/USB_DP_CON, /motion/usb/USB_DN_CON, /motion/usb/USB_DP, /motion/usb/USB_DN]
+  expect: {unknown: 'what to see is not stated: give interface USB a `kind:` (i2c, uart, usb, spi) or a `check:` in project.yaml'}
+  probes:
+    /motion/usb/USB_DP_CON: {none: no test point and no two-terminal part on it (its 3 pads belong to larger parts)}
+    /motion/usb/USB_DN_CON: {none: no test point and no two-terminal part on it (its 3 pads belong to larger parts)}
+    /motion/usb/USB_DP: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm
+        probe size'}
+    /motion/usb/USB_DN: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm
+        probe size'}
+- id: i2c:/SDA
+  n: 70
+  section: interfaces
+  block: imu
+  title: 'I2C /SDA / /SCL: U9 at 0x28; U10 at 1000000; U11 host'
+  measure: functional
+  nets: [/SDA, /SCL]
+  expect:
+    see: a bus scan answers at each address below; SDA and SCL idle high
+    source: kb/parts/bringup.yaml buses.i2c
+    addresses:
+    - {ref: U9, address: '0x28', from: card BNO055 i2c_address (page 100)}
+    - {ref: U10, address: '1000000', from: card INA3221AIRGVR i2c_address (page 20)}
+    - {ref: U11, address: null, from: the bus host (family mcu)}
+  probes:
+    /SDA:
+      kind: pad
+      ref: R20
+      pad: '2'
+      net: /SDA
+      side: top
+      size: 0.8
+      at: [148.2, 98.325]
+    /SCL:
+      kind: pad
+      ref: R21
+      pad: '2'
+      net: /SCL
+      side: top
+      size: 0.8
+      at: [148.2, 95.325]
+  members:
+  - ref: U9
+    mpn: BNO055
+    pins: [19 (COM1), 20 (COM0)]
+    address: '0x28'
+    address_from: card BNO055 i2c_address (page 100)
+  - ref: U10
+    mpn: INA3221AIRGVR
+    pins: [6 (SCL), 7 (SDA)]
+    address: '1000000'
+    address_from: card INA3221AIRGVR i2c_address (page 20)
+  - ref: U11
+    mpn: RP2040
+    pins: [6 (GPIO4), 37 (GPIO25)]
+    address: null
+    address_from: the bus host (family mcu)
+- id: spi:DISP1
+  n: 71
+  section: interfaces
+  block: oled
+  title: 'SPI of DISP1 (ER-OLED0.91-3W): 8 (CS#), 11 (SCLK), 12 (SDIN)'
+  measure: functional
+  nets: [/OLED_CS, /SPI1_MOSI, /SPI1_SCK]
+  expect: {see: the device answers its ID read; SCK toggles with CS low, source: kb/parts/bringup.yaml buses.spi}
+  probes:
+    /OLED_CS: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+    /SPI1_MOSI: {none: no test point and no two-terminal part on it (its 3 pads belong to larger parts)}
+    /SPI1_SCK: {none: no test point and no two-terminal part on it (its 3 pads belong to larger parts)}
+  members:
+  - ref: DISP1
+    mpn: ER-OLED0.91-3W
+    pins: [8 (CS#), 11 (SCLK), 12 (SDIN)]
+- id: usb:U3
+  n: 72
+  section: interfaces
+  block: esp32
+  title: 'USB of U3 (ESP32-S3-WROOM-1-N16): 13 (IO19), 14 (IO20)'
+  measure: functional
+  nets: [/motion/USB_DN_MCU, /motion/USB_DP_MCU]
+  expect: {see: 'the host enumerates the device (its VID:PID shows on the host)', source: kb/parts/bringup.yaml buses.usb}
+  probes:
+    /motion/USB_DN_MCU: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm
+        probe size'}
+    /motion/USB_DP_MCU: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm
+        probe size'}
+  members:
+  - ref: U3
+    mpn: ESP32-S3-WROOM-1-N16
+    pins: [13 (IO19), 14 (IO20)]
+- id: uart:U3
+  n: 73
+  section: interfaces
+  block: esp32
+  title: 'UART of U3 (ESP32-S3-WROOM-1-N16): 36 (RXD0), 37 (TXD0)'
+  measure: functional
+  nets: [/motion/esp32/ESP_RXD0, /motion/esp32/ESP_TXD0]
+  expect: {see: data at the expected baud rate on TX; a loopback or the host reads it, source: kb/parts/bringup.yaml buses.uart}
+  probes:
+    /motion/esp32/ESP_RXD0:
+      kind: test-point
+      ref: TP8
+      pad: '1'
+      net: /motion/esp32/ESP_RXD0
+      side: bottom
+      size: 1.0
+      at: [106.4, 57.95]
+    /motion/esp32/ESP_TXD0:
+      kind: test-point
+      ref: TP7
+      pad: '1'
+      net: /motion/esp32/ESP_TXD0
+      side: bottom
+      size: 1.0
+      at: [103.95, 58.25]
+  members:
+  - ref: U3
+    mpn: ESP32-S3-WROOM-1-N16
+    pins: [36 (RXD0), 37 (TXD0)]
+- id: uart:U11
+  n: 74
+  section: interfaces
+  block: rp2040
+  title: 'UART of U11 (RP2040): 2 (GPIO0), 3 (GPIO1), 4 (GPIO2), 7 (GPIO5), 31 (GPIO20), 32 (GPIO21)'
+  measure: functional
+  nets: [/ESP_LINK_RX, /ESP_LINK_TX, /PI_RX, /PI_TX, /comms/RS485_RX, /comms/RS485_TX]
+  expect: {see: data at the expected baud rate on TX; a loopback or the host reads it, source: kb/parts/bringup.yaml buses.uart}
+  probes:
+    /ESP_LINK_RX: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+    /ESP_LINK_TX: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+    /PI_RX: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm probe size'}
+    /PI_TX: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm probe size'}
+    /comms/RS485_RX:
+      kind: pad
+      ref: R95
+      pad: '2'
+      net: /comms/RS485_RX
+      side: top
+      size: 0.8
+      at: [156.925, 85.42]
+    /comms/RS485_TX: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+  members:
+  - ref: U11
+    mpn: RP2040
+    pins: [2 (GPIO0), 3 (GPIO1), 4 (GPIO2), 7 (GPIO5), 31 (GPIO20), 32 (GPIO21)]
+- id: spi:U11
+  n: 75
+  section: interfaces
+  block: rp2040
+  title: 'SPI of U11 (RP2040): 13 (GPIO10), 18 (GPIO15), 27 (GPIO16), 28 (GPIO17), 30 (GPIO19), 34 (GPIO22), 36 (GPIO24),
+    40 (GPIO28/ADC2)'
+  measure: functional
+  nets: [/PI_CE0, /PI_MISO, /PI_MOSI, /PI_SCLK, /SPI1_MOSI, /SPI1_SCK, /comms/CAN_CS, /comms/SPI1_MISO]
+  expect: {see: the device answers its ID read; SCK toggles with CS low, source: kb/parts/bringup.yaml buses.spi}
+  probes:
+    /PI_CE0: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm probe size'}
+    /PI_MISO:
+      kind: pad
+      ref: R75
+      pad: '2'
+      net: /PI_MISO
+      side: bottom
+      size: 0.8
+      at: [127.7, 59.525]
+    /PI_MOSI:
+      kind: pad
+      ref: R74
+      pad: '2'
+      net: /PI_MOSI
+      side: bottom
+      size: 0.8
+      at: [124.7, 59.525]
+    /PI_SCLK:
+      kind: pad
+      ref: R73
+      pad: '2'
+      net: /PI_SCLK
+      side: bottom
+      size: 0.8
+      at: [129.35, 59.525]
+    /SPI1_MOSI: {none: no test point and no two-terminal part on it (its 3 pads belong to larger parts)}
+    /SPI1_SCK: {none: no test point and no two-terminal part on it (its 3 pads belong to larger parts)}
+    /comms/CAN_CS: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+    /comms/SPI1_MISO: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+  members:
+  - ref: U11
+    mpn: RP2040
+    pins: [13 (GPIO10), 18 (GPIO15), 27 (GPIO16), 28 (GPIO17), 30 (GPIO19), 34 (GPIO22), 36 (GPIO24), 40 (GPIO28/ADC2)]
+- id: usb:U11
+  n: 76
+  section: interfaces
+  block: rp2040
+  title: 'USB of U11 (RP2040): 46 (USB_DM), 47 (USB_DP)'
+  measure: functional
+  nets: [/comms/rp2040/RP_USB_DM, /comms/rp2040/RP_USB_DP]
+  expect: {see: 'the host enumerates the device (its VID:PID shows on the host)', source: kb/parts/bringup.yaml buses.usb}
+  probes:
+    /comms/rp2040/RP_USB_DM: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the
+        0.6 mm probe size'}
+    /comms/rp2040/RP_USB_DP: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the
+        0.6 mm probe size'}
+  members:
+  - ref: U11
+    mpn: RP2040
+    pins: [46 (USB_DM), 47 (USB_DP)]
+- id: spi:U14
+  n: 77
+  section: interfaces
+  block: can
+  title: 'SPI of U14 (MCP2515-I/ST): 14 (SCK), 16 (SI), 17 (SO), 18 (CS)'
+  measure: functional
+  nets: [/SPI1_MOSI, /SPI1_SCK, /comms/CAN_CS, /comms/SPI1_MISO]
+  expect: {see: the device answers its ID read; SCK toggles with CS low, source: kb/parts/bringup.yaml buses.spi}
+  probes:
+    /SPI1_MOSI: {none: no test point and no two-terminal part on it (its 3 pads belong to larger parts)}
+    /SPI1_SCK: {none: no test point and no two-terminal part on it (its 3 pads belong to larger parts)}
+    /comms/CAN_CS: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+    /comms/SPI1_MISO: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+  members:
+  - ref: U14
+    mpn: MCP2515-I/ST
+    pins: [14 (SCK), 16 (SI), 17 (SO), 18 (CS)]
+- id: uart:U16
+  n: 78
+  section: interfaces
+  block: rs485
+  title: 'UART of U16 (SP3485EN-L/TR): 1 (RO), 4 (DI)'
+  measure: functional
+  nets: [/comms/RS485_RX, /comms/RS485_TX]
+  expect: {see: data at the expected baud rate on TX; a loopback or the host reads it, source: kb/parts/bringup.yaml buses.uart}
+  probes:
+    /comms/RS485_RX:
+      kind: pad
+      ref: R95
+      pad: '2'
+      net: /comms/RS485_RX
+      side: top
+      size: 0.8
+      at: [156.925, 85.42]
+    /comms/RS485_TX: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+  members:
+  - ref: U16
+    mpn: SP3485EN-L/TR
+    pins: [1 (RO), 4 (DI)]
+- id: net:/PWR_FAIL_N
+  n: 79
+  section: interfaces
+  block: power
+  title: block plan interface PWR_FAIL_N of power (/PWR_FAIL_N)
+  measure: functional
+  nets: [/PWR_FAIL_N]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /PWR_FAIL_N:
+      kind: pad
+      ref: R32
+      pad: '2'
+      net: /PWR_FAIL_N
+      side: bottom
+      size: 0.8
+      at: [165.77, 65.275]
+- id: net:/MON_ALERT_N
+  n: 80
+  section: interfaces
+  block: power
+  title: block plan interface MON_ALERT_N of power (/MON_ALERT_N)
+  measure: functional
+  nets: [/MON_ALERT_N]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /MON_ALERT_N:
+      kind: pad
+      ref: R29
+      pad: '2'
+      net: /MON_ALERT_N
+      side: bottom
+      size: 0.8
+      at: [120.9, 90.325]
+- id: net:/ESP_RST_REQ
+  n: 81
+  section: interfaces
+  block: motion
+  title: block plan interface ESP_RST_REQ of motion (/ESP_RST_REQ)
+  measure: functional
+  nets: [/ESP_RST_REQ]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /ESP_RST_REQ: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm probe
+        size'}
+- id: net:/TTL_TX
+  n: 82
+  section: interfaces
+  block: motion
+  title: block plan interface TTL_TX of motion (/TTL_TX)
+  measure: functional
+  nets: [/TTL_TX]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /TTL_TX: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/TTL_RX
+  n: 83
+  section: interfaces
+  block: motion
+  title: block plan interface TTL_RX of motion (/TTL_RX)
+  measure: functional
+  nets: [/TTL_RX]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /TTL_RX: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/EXT_SCK
+  n: 84
+  section: interfaces
+  block: motion
+  title: block plan interface EXT_SCK of motion (/EXT_SCK)
+  measure: functional
+  nets: [/EXT_SCK]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /EXT_SCK: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/EXT_MOSI
+  n: 85
+  section: interfaces
+  block: motion
+  title: block plan interface EXT_MOSI of motion (/EXT_MOSI)
+  measure: functional
+  nets: [/EXT_MOSI]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /EXT_MOSI: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/EXT_MISO
+  n: 86
+  section: interfaces
+  block: motion
+  title: block plan interface EXT_MISO of motion (/EXT_MISO)
+  measure: functional
+  nets: [/EXT_MISO]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /EXT_MISO: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/EXT_CS
+  n: 87
+  section: interfaces
+  block: motion
+  title: block plan interface EXT_CS of motion (/EXT_CS)
+  measure: functional
+  nets: [/EXT_CS]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /EXT_CS: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/PWMA
+  n: 88
+  section: interfaces
+  block: esp32
+  title: block plan interface PWMA of esp32 (/motion/PWMA)
+  measure: functional
+  nets: [/motion/PWMA]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/PWMA: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/AIN1
+  n: 89
+  section: interfaces
+  block: esp32
+  title: block plan interface AIN1 of esp32 (/motion/AIN1)
+  measure: functional
+  nets: [/motion/AIN1]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/AIN1: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/AIN2
+  n: 90
+  section: interfaces
+  block: esp32
+  title: block plan interface AIN2 of esp32 (/motion/AIN2)
+  measure: functional
+  nets: [/motion/AIN2]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/AIN2: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/BIN1
+  n: 91
+  section: interfaces
+  block: esp32
+  title: block plan interface BIN1 of esp32 (/motion/BIN1)
+  measure: functional
+  nets: [/motion/BIN1]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/BIN1: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/BIN2
+  n: 92
+  section: interfaces
+  block: esp32
+  title: block plan interface BIN2 of esp32 (/motion/BIN2)
+  measure: functional
+  nets: [/motion/BIN2]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/BIN2: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/PWMB
+  n: 93
+  section: interfaces
+  block: esp32
+  title: block plan interface PWMB of esp32 (/motion/PWMB)
+  measure: functional
+  nets: [/motion/PWMB]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/PWMB: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/STEP
+  n: 94
+  section: interfaces
+  block: esp32
+  title: block plan interface STEP of esp32 (/motion/STEP)
+  measure: functional
+  nets: [/motion/STEP]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/STEP: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/DIR
+  n: 95
+  section: interfaces
+  block: esp32
+  title: block plan interface DIR of esp32 (/motion/DIR)
+  measure: functional
+  nets: [/motion/DIR]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/DIR: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/STEP_UART
+  n: 96
+  section: interfaces
+  block: esp32
+  title: block plan interface STEP_UART of esp32 (/motion/STEP_UART)
+  measure: functional
+  nets: [/motion/STEP_UART]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/STEP_UART: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm
+        probe size'}
+- id: net:/motion/STEP_DIAG
+  n: 97
+  section: interfaces
+  block: esp32
+  title: block plan interface STEP_DIAG of esp32 (/motion/STEP_DIAG)
+  measure: functional
+  nets: [/motion/STEP_DIAG]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/STEP_DIAG: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/motion/SERVO_1
+  n: 98
+  section: interfaces
+  block: esp32
+  title: block plan interface SERVO_1 of esp32 (/motion/SERVO_1)
+  measure: functional
+  nets: [/motion/SERVO_1]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/SERVO_1:
+      kind: pad
+      ref: R63
+      pad: '1'
+      net: /motion/SERVO_1
+      side: top
+      size: 0.8
+      at: [163.175, 58.3]
+- id: net:/motion/SERVO_2
+  n: 99
+  section: interfaces
+  block: esp32
+  title: block plan interface SERVO_2 of esp32 (/motion/SERVO_2)
+  measure: functional
+  nets: [/motion/SERVO_2]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/SERVO_2:
+      kind: pad
+      ref: R64
+      pad: '1'
+      net: /motion/SERVO_2
+      side: top
+      size: 0.8
+      at: [163.175, 59.9]
+- id: net:/motion/SERVO_3
+  n: 100
+  section: interfaces
+  block: esp32
+  title: block plan interface SERVO_3 of esp32 (/motion/SERVO_3)
+  measure: functional
+  nets: [/motion/SERVO_3]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/SERVO_3:
+      kind: pad
+      ref: R65
+      pad: '1'
+      net: /motion/SERVO_3
+      side: top
+      size: 0.8
+      at: [163.175, 61.5]
+- id: net:/motion/SERVO_4
+  n: 101
+  section: interfaces
+  block: esp32
+  title: block plan interface SERVO_4 of esp32 (/motion/SERVO_4)
+  measure: functional
+  nets: [/motion/SERVO_4]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /motion/SERVO_4:
+      kind: pad
+      ref: R66
+      pad: '1'
+      net: /motion/SERVO_4
+      side: top
+      size: 0.8
+      at: [163.175, 63.1]
+- id: net:/IMU_INT
+  n: 102
+  section: interfaces
+  block: comms
+  title: block plan interface IMU_INT of comms (/IMU_INT)
+  measure: functional
+  nets: [/IMU_INT]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /IMU_INT: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/PI_IRQ
+  n: 103
+  section: interfaces
+  block: comms
+  title: block plan interface PI_IRQ of comms (/PI_IRQ)
+  measure: functional
+  nets: [/PI_IRQ]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /PI_IRQ: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm probe size'}
+- id: net:/RP_RST_REQ
+  n: 104
+  section: interfaces
+  block: comms
+  title: block plan interface RP_RST_REQ of comms (/RP_RST_REQ)
+  measure: functional
+  nets: [/RP_RST_REQ]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /RP_RST_REQ: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm probe
+        size'}
+- id: net:/SWCLK
+  n: 105
+  section: interfaces
+  block: comms
+  title: block plan interface SWCLK of comms (/SWCLK)
+  measure: functional
+  nets: [/SWCLK]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /SWCLK:
+      kind: pad
+      ref: R79
+      pad: '2'
+      net: /SWCLK
+      side: bottom
+      size: 0.8
+      at: [126.2, 59.525]
+- id: net:/SWDIO
+  n: 106
+  section: interfaces
+  block: comms
+  title: block plan interface SWDIO of comms (/SWDIO)
+  measure: functional
+  nets: [/SWDIO]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /SWDIO:
+      kind: pad
+      ref: R78
+      pad: '2'
+      net: /SWDIO
+      side: bottom
+      size: 0.8
+      at: [123.2, 59.525]
+- id: net:/OLED_DC
+  n: 107
+  section: interfaces
+  block: comms
+  title: block plan interface OLED_DC of comms (/OLED_DC)
+  measure: functional
+  nets: [/OLED_DC]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /OLED_DC: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+- id: net:/LED_DATA
+  n: 108
+  section: interfaces
+  block: comms
+  title: block plan interface LED_DATA of comms (/LED_DATA)
+  measure: functional
+  nets: [/LED_DATA]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /LED_DATA:
+      kind: pad
+      ref: R48
+      pad: '1'
+      net: /LED_DATA
+      side: top
+      size: 0.8
+      at: [136.525, 70.2]
+- id: net:/ADC_1
+  n: 109
+  section: interfaces
+  block: comms
+  title: block plan interface ADC_1 of comms (/ADC_1)
+  measure: functional
+  nets: [/ADC_1]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /ADC_1: {none: 'no test point; the pads of two-terminal parts on it are at most 0.56 mm, below the 0.6 mm probe size'}
+- id: net:/ADC_2
+  n: 110
+  section: interfaces
+  block: comms
+  title: block plan interface ADC_2 of comms (/ADC_2)
+  measure: functional
+  nets: [/ADC_2]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /ADC_2: {none: 'no test point; the pads of two-terminal parts on it are at most 0.56 mm, below the 0.6 mm probe size'}
+- id: net:/DAC_1
+  n: 111
+  section: interfaces
+  block: comms
+  title: block plan interface DAC_1 of comms (/DAC_1)
+  measure: functional
+  nets: [/DAC_1]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /DAC_1: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm probe size'}
+- id: net:/DAC_2
+  n: 112
+  section: interfaces
+  block: comms
+  title: block plan interface DAC_2 of comms (/DAC_2)
+  measure: functional
+  nets: [/DAC_2]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /DAC_2: {none: 'no test point; the pads of two-terminal parts on it are at most 0.54 mm, below the 0.6 mm probe size'}
+- id: net:/comms/CAN_INT
+  n: 113
+  section: interfaces
+  block: rp2040
+  title: block plan interface CAN_INT of rp2040 (/comms/CAN_INT)
+  measure: functional
+  nets: [/comms/CAN_INT]
+  expect: {unknown: 'no card pin function and no `interfaces:` entry says what this net carries'}
+  probes:
+    /comms/CAN_INT: {none: no test point and no two-terminal part on it (its 2 pads belong to larger parts)}
+unknown:
+- {step: 'short:V_SPI', what: 'no probe point: no test point; the pads of two-terminal parts on it are at most 0.56 mm,
+    below the 0.6 mm probe size'}
+- {step: 'rail:V_SPI', what: 'no probe point: no test point; the pads of two-terminal parts on it are at most 0.56 mm, below
+    the 0.6 mm probe size'}
+- {step: 'pin:U20:EN', what: 'high expected; the voltage is not known: no rail, pull-up or domain gives its level'}
+- {step: 'xtal:U11', what: no crystal with a frequency fact or a readable value between /comms/rp2040/RP_XIN and /comms/rp2040/RP_XOUT}
+- {step: 'xtal:U14', what: 'no probe point: no test point; the pads of two-terminal parts on it are at most 0.56 mm, below
+    the 0.6 mm probe size'}
+- {step: 'iface:USB', what: 'what to see is not stated: give interface USB a `kind:` (i2c, uart, usb, spi) or a `check:`
+    in project.yaml'}
+- {step: 'net:/PWR_FAIL_N', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/MON_ALERT_N', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/ESP_RST_REQ', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/TTL_TX', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/TTL_RX', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/EXT_SCK', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/EXT_MOSI', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/EXT_MISO', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/EXT_CS', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/PWMA', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/AIN1', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/AIN2', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/BIN1', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/BIN2', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/PWMB', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/STEP', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/DIR', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/STEP_UART', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/STEP_DIAG', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/SERVO_1', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/SERVO_2', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/SERVO_3', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/motion/SERVO_4', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/IMU_INT', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/PI_IRQ', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/RP_RST_REQ', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/SWCLK', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/SWDIO', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/OLED_DC', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/LED_DATA', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/ADC_1', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/ADC_2', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/DAC_1', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/DAC_2', what: 'no card pin function and no `interfaces:` entry says what this net carries'}
+- {step: 'net:/comms/CAN_INT', what: 'no card pin function and no `interfaces:` entry says what this net carries'}

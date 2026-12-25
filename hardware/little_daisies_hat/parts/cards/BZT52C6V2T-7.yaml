@@ -1,0 +1,24 @@
+# Part card for BZT52C6V2T-7 (Diodes Incorporated, SOD-523), from DS30502 Rev. 17. Stands in for the ROMER part
+# BZT52B6V2T-HT (Hottech), whose datasheet could not be fetched: same type, package and polarity; C = 5 %, B = 2 %.
+card: 1
+mpn: BZT52C6V2T-7
+manufacturer: Diodes Incorporated
+family: diode
+package: {name: SOD-523, pins: 2}
+datasheet: {url: 'https://datasheet.lcsc.com/datasheet/pdf/985430dfb69a59f7055b7da167a4cc16.pdf?productCode=C513236', sha256: "f06d3ed08bd0d710f7a31310c5c03c1d4db20cd4c81e7a6d1d2dcef9c550062a",
+  pages: 5, title: 'BZT52C2V0T - BZT52C36T Surface Mount Zener Diode (DS30502 Rev. 17)'}
+status: checked
+checked_by: cards-motion
+checked: {by: "cards-motion", sha256: "7b20bea7c4c3a456c759426e507c68137e9440bb269a67f5b05cb25757c1d37c", date: 2026-12-25}
+facts:
+  vr_max: {value: 5.8, unit: V, page: 2, quote: "BZT52C6V2T WA 6.2 5.8 6.6 5 10 150 1.0 3.0 4.0 0.4 3.7", column: "Min (V)", note: "a Zener has no reverse voltage rating: the lowest breakdown voltage at 5 mA bounds the working voltage"}
+  vz_max: {value: 6.6, unit: V, page: 2, quote: "BZT52C6V2T WA 6.2 5.8 6.6 5 10 150 1.0 3.0 4.0 0.4 3.7", column: "Max (V)"}
+  if_max: {not_stated: true, note: "only 300 mW at 25 degC (p2): 45 mA of Zener current at 6.6 V"}
+  pd_max: {value: 300, unit: mW, page: 2, quote: "Power Dissipation (Note 7) PD 300 mW"}
+  vf: {value: 0.9, unit: V, page: 2, quote: "Forward Voltage @ IF = 10mA VF 0.9 V"}
+pins:
+  - {number: "1", name: K, type: passive}
+  - {number: "2", name: A, type: passive}
+decoupling: []
+unused_pins: []
+layout_notes: []

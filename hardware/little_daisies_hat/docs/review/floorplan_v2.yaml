@@ -1,0 +1,72 @@
+# Floorplan of little_daisies_hat, set by hand on 2026-12-25: one region per block, in pieces where a block has its
+# connector at an edge or parts on both sides. mm from the top-left corner of the outline, y down, seen from the top.
+floorplan: 1
+units: mm
+regions:
+  pi_header:
+    - {rect: [6.4, 0.3, 58.6, 6.6], side: bottom, origin: chosen, note: "2x20 socket"}
+    - {polygon: [[32.2, 6.7], [16.8, 6.7], [16.8, 24.4], [24.2, 24.4], [24.2, 16.7], [32.2, 16.7]], side: bottom, origin: chosen, note: "series resistors, I2C isolation, reset request parts next to the header"}
+  esp32:
+    - {rect: [20.4, 5.9, 36, 10.8], side: top, origin: chosen, note: "reset and supply parts"}
+    - {rect: [23.7, 34.35, 35.8, 38.4], side: top, origin: chosen, note: "RST and BOOT buttons between the module and the USB-C"}
+    - {polygon: [[20.3, 7.2], [0, 7.2], [0, 27], [0.3, 27], [0.3, 28.4], [20.3, 28.4]], side: top, origin: chosen, note: "module, antenna past the left edge; 0.1 uF at pin 2"}
+    - {rect: [1.2, 7.3, 16.7, 19.2], side: bottom, origin: chosen, note: "bulk capacitors and quiet small parts under the module"}
+  rp2040:
+    - {rect: [80.7, 2.6, 84.7, 11.6], side: top, origin: chosen, note: "SWD header"}
+    - {polygon: [[36, 10.9], [24, 10.9], [24, 26], [23.5, 26], [23.5, 34.25], [37.95, 34.25], [37.95, 26], [33.2, 26], [33.2, 19.7], [36, 19.7]], side: top, origin: chosen, note: "crystal; RP2040; flash and BOOTSEL below it"}
+    - {rect: [24.25, 16.75, 32.2, 24.4], side: bottom, origin: chosen, note: "decoupling under the chip"}
+  can:
+    - {polygon: [[21.5, 29.6], [8.1, 29.6], [8.1, 49.45], [8.2, 49.45], [8.2, 55.97], [17.85, 55.97], [17.85, 49.45], [19.92, 49.45], [19.92, 38], [21.5, 38]], side: top, origin: chosen, note: "MCP2515 and crystal; transceiver, termination switch; connector"}
+  usb:
+    - {rect: [19.93, 38.5, 30.6, 55.98], side: top, origin: chosen, note: "USB-C on the bottom edge, ESD protection in line with it"}
+  ttl_uart:
+    - {polygon: [[37.25, 42.6], [30.8, 42.6], [30.8, 55.97], [40.4, 55.97], [40.4, 49.45], [38.9, 49.45], [38.9, 43.5], [37.25, 43.5]], side: top, origin: chosen, note: "level shifter; connector"}
+  rs485:
+    - {polygon: [[57.65, 33.9], [50.05, 33.9], [50.05, 34.9], [47.2, 34.9], [47.2, 43], [57.65, 43]], side: top, origin: chosen, note: "transceiver, bias and termination"}
+    - {rect: [47.2, 49, 57.1, 55.97], side: top, origin: chosen, note: "connector"}
+  oled:
+    - {rect: [36.1, 5.8, 56, 19.7], side: top, origin: chosen, note: "display glass over its connector; only parts under 0.95 mm below the glass, the two tall capacitors above it"}
+    - {rect: [37.97, 26.1, 50, 34.8], side: top, origin: chosen, note: "3.8 V regulator"}
+  status_leds:
+    - {rect: [33.3, 19.8, 51.6, 26], side: top, origin: chosen, note: "RGB LEDs in a row"}
+  power_out:
+    - {polygon: [[84.75, 33.1], [77.8, 33.1], [77.8, 34.1], [73.75, 34.1], [73.75, 41.6], [75.9, 41.6], [75.9, 48.6], [84.75, 48.6]], side: top, origin: chosen, note: "fuse and 12 V output; 5 V output"}
+    - {polygon: [[62.7, 19.8], [51.7, 19.8], [51.7, 26], [58.2, 26], [58.2, 23.65], [62.7, 23.65]], side: top, origin: chosen, note: "rail LEDs"}
+    - {rect: [37.3, 34.9, 42.7, 43.5], side: top, origin: chosen, note: "test pads"}
+  servos:
+    - {polygon: [[84.7, 19.6], [73.15, 19.6], [73.15, 30.05], [74.55, 30.05], [74.55, 33.05], [84.7, 33.05]], side: top, origin: chosen, note: "servo buffer capacitor"}
+    - {rect: [65.75, 0.7, 80.35, 9.6], side: top, origin: chosen, note: "four servo headers"}
+    - {rect: [56.1, 7.6, 65.4, 19.7], side: top, origin: chosen, note: "series resistors"}
+  analog:
+    - {rect: [80.5, 11.8, 84.6, 19.5], side: top, origin: chosen, note: "filters"}
+    - {rect: [65.75, 9.65, 80.35, 18.5], side: top, origin: chosen, note: "ADC and DAC headers"}
+    - {rect: [20.6, 21, 23.9, 25.9], side: top, origin: chosen, note: "ADC capacitors at the RP2040 pins"}
+    - {rect: [66.7, 7, 80.35, 19.5], side: bottom, origin: chosen, note: "filters under their headers"}
+  ext_spi:
+    - {rect: [65.75, 18.65, 69.4, 35.4], side: top, origin: chosen, note: "SPI header"}
+    - {rect: [57.7, 42, 66.65, 48.9], side: top, origin: chosen, note: "3.3 / 5 V switch"}
+    - {rect: [58.3, 23.7, 65.6, 33.7], side: top, origin: chosen, note: "level shifter"}
+  ext_i2c:
+    - {rect: [66.7, 42, 75.8, 48.9], side: top, origin: chosen, note: "3.3 / 5 V switch"}
+    - {polygon: [[73.05, 18.65], [69.45, 18.65], [69.45, 41.9], [73.7, 41.9], [73.7, 34.08], [74.5, 34.08], [74.5, 30.1], [73.05, 30.1]], side: top, origin: chosen, note: "I2C header; level shifter"}
+  imu:
+    - {rect: [58.6, 34, 65.6, 41.9], side: top, origin: chosen, note: "pull-ups"}
+    - {rect: [47.2, 43.1, 57.6, 48.9], side: top, origin: chosen, note: "motion sensor, away from supply outputs, inductor and motor drivers"}
+  stepper:
+    - {rect: [65.9, 49.05, 79.5, 55.9], side: top, origin: chosen, note: "connector"}
+    - {polygon: [[78.4, 29.8], [65, 29.8], [65, 35.4], [47.2, 35.4], [47.2, 48.7], [78.4, 48.7]], side: bottom, origin: chosen, note: "TMC2209 above its connector"}
+  dc_motors:
+    - {rect: [0.3, 28.45, 7.95, 41.68], side: top, origin: chosen, note: "motor A and B terminals"}
+    - {polygon: [[16.75, 19.25], [1.2, 19.25], [1.2, 28.4], [5.9, 28.4], [5.9, 36.95], [15.9, 36.95], [15.9, 28.4], [17.1, 28.4], [17.1, 24.45], [16.75, 24.45]], side: bottom, origin: chosen, note: "motor supply capacitor; TB6612 beside its terminals"}
+  power_in:
+    - {rect: [0.3, 41.68, 7.95, 48.7], side: top, origin: chosen, note: "12 V terminal"}
+    - {polygon: [[16.1, 37], [5.9, 37], [5.9, 42.1], [5.2, 42.1], [5.2, 49.8], [20.35, 49.8], [20.35, 42.1], [16.1, 42.1]], side: bottom, origin: chosen, note: "fuse, reverse-polarity MOSFET; surge protection"}
+  monitor:
+    - {polygon: [[29.2, 36], [17.4, 36], [17.4, 42], [20.4, 42], [20.4, 48], [29.8, 48], [29.8, 42], [29.2, 42]], side: bottom, origin: chosen, note: "shunts between the supplies; INA3221"}
+  buck_5v:
+    - {polygon: [[58.36, 6.7], [32.3, 6.7], [32.3, 24.5], [17.15, 24.5], [17.15, 28.4], [15.93, 28.4], [15.93, 35.3], [17.15, 35.3], [17.15, 35.95], [29.3, 35.95], [29.3, 40.3], [42.8, 40.3], [42.8, 35.3], [64.5, 35.3], [64.5, 23], [58.36, 23]], side: bottom, origin: chosen, note: "LM2596, input capacitors; diode, inductor, output capacitor"}
+  ldo_3v3:
+    - {rect: [29.9, 40.4, 42.8, 55], side: bottom, origin: chosen, note: "3.3 V regulator and its two inputs"}
+  sensor_ldo:
+    - {rect: [58.4, 7.3, 66.6, 23], side: bottom, origin: chosen, note: "MAX6793"}
+keepouts: []

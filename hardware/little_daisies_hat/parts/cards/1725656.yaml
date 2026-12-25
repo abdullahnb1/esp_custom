@@ -1,0 +1,24 @@
+# Part card for 1725656 (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: "1725656"
+manufacturer: Phoenix Contact
+family: connector
+datasheet:
+  url: 'https://docs.rs-online.com/8cf7/A700000014328758.pdf'
+  sha256: "c380c4c94fa2352fc412683275fcf0035705e5b1d9879ab2384303e99f742ecb"
+  pages: 10
+  title: 'MPT 0,5/ 2-2,54 PCB terminal block (Chinese edition of the product PDF)'
+status: checked
+checked_by: cards-power
+checked: {by: "cards-power", sha256: "153a51a52c699359af38c39f07609ef07c848af84df75f71bab8bfe87cd316c6", date: 2026-12-25}
+package:
+  name: MPT-0,5-2-2.54
+  pins: 2
+  pitch: {value: 2.54, unit: mm, page: 2, quote: "针距 2.54 mm"}
+  land: {source: datasheet, page: 7, quote: "1,1"}
+facts:
+  current_max: {value: 6, unit: A, page: 2, quote: "额定电流IN 6A", at: "0.5 mm2 wire; the curve on page 6 holds 6 A up to about 83 degC ambient"}
+  voltage_max: {value: 160, unit: V, page: 2, quote: "额定电压 UN 160 V"}
+pins:
+  - {number: "1", name: "1", type: passive, current_max: current_max}
+  - {number: "2", name: "2", type: passive, current_max: current_max}

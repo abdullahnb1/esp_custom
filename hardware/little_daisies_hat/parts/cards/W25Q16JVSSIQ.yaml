@@ -1,0 +1,43 @@
+# Part card for W25Q16JVSSIQ (cards-comms, stage parts). The PDF covers W25Q16JV and the 208-mil SS package (pages 66, 72, 73).
+card: 1
+mpn: W25Q16JVSSIQ
+manufacturer: Winbond
+family: interface
+package:
+  name: SOIC-8
+  pins: 8
+  pitch: {value: 1.27, unit: mm, page: 66, quote: "1.27 BSC", drawing: true, unit_quote: "Millimeters"}
+  land: {source: ipc-7351}
+datasheet:
+  url: "https://datasheet.lcsc.com/datasheet/pdf/abc83bb7f5b7f022c50f4fddf07136a0.pdf?productCode=C82317"
+  sha256: "ebb56256faa029672fcc69dc4cc2f4e091f1a74f2719c2fb624df62bbc68fc79"
+  pages: 75
+  title: "W25Q16JV 3V 16M-bit serial flash, revision H"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "88eb76305ddd57187b4565276d1c8722499a5cdbc5bc2766409078806ef8a25e", date: 2026-12-25}
+facts:
+  vcc_abs_max: {value: 4.6, unit: V, page: 58, quote: "Supply Voltage VCC –0.6 to 4.6 V"}
+  vcc_max: {value: 3.6, unit: V, page: 58, quote: "FR = 133MHz, fR = 50MHz 3.0 3.6 V", column: "MAX", unit_quote: "V"}
+  vcc_min: {value: 2.7, unit: V, page: 72, quote: "2.7V to 3.6V", at: "up to 104 MHz; 3.0 V for 133 MHz (page 58)"}
+  vio: {value: 0.4, unit: V, above: domain, page: 58, quote: "Relative to Ground –0.6 to VCC+0.4 V", unit_quote: "V"}
+  icc_max: {value: 25, unit: mA, page: 60, quote: "Current Page Program ICC5 /CS = VCC 20 25 mA", column: "MAX", unit_quote: "mA"}
+  order_code: {value: "W25Q16JVSSIQ", unit: text, page: 73, quote: "W25Q16JVSSIQ"}
+  package_code: {value: "SS = 8-pin SOIC 208-mil", unit: text, page: 72, quote: "SS = 8-pin SOIC 208-mil"}
+  quad_enable: {value: "with QE = 1 (fixed) in Status register-2", unit: text, page: 72, quote: "with QE = 1 (fixed) in Status register-2", at: "QE = 1 fixed"}
+pins:
+  - {number: "1", name: "/CS", type: input, domain: VCC, tolerant: vio}
+  - {number: "2", name: "DO/IO1", type: bidir, domain: VCC, tolerant: vio}
+  - {number: "3", name: "/WP/IO2", type: bidir, domain: VCC, tolerant: vio}
+  - {number: "4", name: "GND", type: ground}
+  - {number: "5", name: "DI/IO0", type: bidir, domain: VCC, tolerant: vio}
+  - {number: "6", name: "CLK", type: input, domain: VCC, tolerant: vio}
+  - {number: "7", name: "/HOLD/IO3", type: bidir, domain: VCC, tolerant: vio}
+  - {number: "8", name: "VCC", type: power-in}
+decoupling: []       # the datasheet states none; 100 nF is good practice
+pullups:
+  - {pin: /CS, to: VCC, page: 8, quote: "If needed a pull-up resister on the /CS pin can be used to accomplish this.", note: "no value printed; 10 k is from the RP2040 hardware guide"}
+pulldowns: []
+unused_pins: []
+layout_notes: []
+reference: {source: none published, reason: "no layout section in the flash datasheet; the RP2040 hardware guide wants it next to the RP2040"}

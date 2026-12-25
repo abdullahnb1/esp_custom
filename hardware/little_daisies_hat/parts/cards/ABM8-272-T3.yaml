@@ -1,0 +1,30 @@
+# Part card for ABM8-272-T3 (cards-comms, stage parts). Pads 1 and 3 are the crystal, 2 and 4 are ground (drawing on page 2, a picture).
+card: 1
+mpn: ABM8-272-T3
+manufacturer: Abracon
+family: crystal
+package:
+  name: "3225"
+  pins: 4
+  # body 3.2 x 2.5 x 0.8 mm (page 1)
+  land: {source: ipc-7351}
+datasheet:
+  url: "https://abracon.com/datasheets/ABM8-272-T3.pdf"
+  sha256: "aead22b6bd9d6f8ad4472352f70fce3ade633e90b9772ba80fabe8fd0856ae91"
+  pages: 3
+  title: "ABM8-272-T3 Ultra Miniature Ceramic SMD Crystal"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "28ba3fcf2715da2883a44c251f1486f0c8cc49c9e4895d3c5e9efa2d7cdf0a97", date: 2026-12-25}
+facts:
+  frequency: {value: 12.000, unit: MHz, page: 1, quote: "Center Frequency 12.000 MHz", unit_quote: "MHz"}
+  load_capacitance: {value: 10, unit: pF, page: 1, quote: "Load capacitance (CL) 10 pF", unit_quote: "pF"}
+  esr_max: {value: 50, unit: ohm, page: 1, quote: "Equivalent series resistance (R1) 50 Ω", unit_quote: "Ω"}
+  drive_level_max: {value: 200, unit: uW, page: 1, quote: "Drive Level 10 200 µW", column: "Maximum", unit_quote: "µW"}
+pins:
+  - {number: "1", name: X1, type: passive}
+  - {number: "2", name: GND, type: ground}
+  - {number: "3", name: X2, type: passive}
+  - {number: "4", name: GND2, type: ground}
+layout_notes: []
+reference: {source: none published, reason: "crystal datasheet without a layout section; see the MCU card"}

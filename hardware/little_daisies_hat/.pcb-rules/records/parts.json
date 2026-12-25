@@ -1,0 +1,130 @@
+{
+ "stage": "parts",
+ "title": "Component selection and part cards",
+ "by": "Claude Code",
+ "date": "2026-12-25",
+ "time": "2026-12-25T22:55:38",
+ "board_sha256": "0fab627402cb70648485ed11b61a5a857951abb4b555b25bff49e030172346f5",
+ "brief_sha256": "679c1fe21b42378b",
+ "done": "Change 0006: test pad added on the rail that had none (TP11 to TP15, copper only, TestPoint_Pad_D1.0mm like TP7). parts check, library check and schematic check pass; netlist compared before and after: only the five new pins differ.",
+ "note": "",
+ "forced": false,
+ "evidence": {
+  "ok": true,
+  "why": "",
+  "note": "derating: house defaults, not approved by the owner (kb/parts/derating.yaml `approved_by`); no LCSC number on 151 of 235 rows: those are not checked for stock; no Copperpour catalog at /home/zado/.copperpour/jlcpcb_parts.sqlite3: stock not checked"
+ },
+ "metrics": {
+  "check": {
+   "verdict": "fail",
+   "counts": {
+    "error": 499,
+    "warning": 574,
+    "waived": 0
+   },
+   "time": "2026-12-25T22:55:01",
+   "current": true
+  },
+  "inspect": {
+   "verdict": "fail",
+   "counts": {
+    "error": 14,
+    "advisory": 0,
+    "warning": 144,
+    "info": 43,
+    "waived": 2,
+    "waived_warnings": 0
+   },
+   "time": "2026-12-25T22:55:02",
+   "current": true,
+   "by_section": {
+    "pairs": 8,
+    "high_current": 4,
+    "layers": 2,
+    "blocks": 118,
+    "reference": 2,
+    "guide": 1,
+    "escape": 7,
+    "assembly": 4,
+    "mask": 2,
+    "guides": 2,
+    "ground": 10
+   }
+  },
+  "routing": {
+   "connections": 443,
+   "unrouted": 441,
+   "worst_detour": [],
+   "hints": 144
+  }
+ },
+ "settings_files": [],
+ "router_runs": [],
+ "deviations": [
+  {
+   "id": "D-004",
+   "requirement": "E-02",
+   "stage": "parts",
+   "what": "Part cards AO4407A and AO3401A stay draft",
+   "reason": "The verifier refuses P-channel currents printed with a minus sign; claude read the ratings on page 1 of both datasheets",
+   "proposed_by": "claude",
+   "date": "2026-12-25",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "findings": [
+    {
+     "rule": "PART-CARD-STATUS",
+     "match": "AO4407A"
+    },
+    {
+     "rule": "PART-CARD-STATUS",
+     "match": "AO3401A"
+    }
+   ],
+   "approval_recorded_by": "Claude Code",
+   "answer": "Yes I accept now go and draw the layout",
+   "accepted_date": "2026-12-25",
+   "accepted_time": "2026-12-25T08:30:09"
+  }
+ ],
+ "checkpoint": null,
+ "blocks": [
+  "rp2040"
+ ],
+ "evidence_items": {
+  "parts.rows": {
+   "ok": true,
+   "why": ""
+  },
+  "parts.ratings": {
+   "ok": true,
+   "why": "",
+   "note": "derating: house defaults, not approved by the owner (kb/parts/derating.yaml `approved_by`)"
+  },
+  "parts.footprints": {
+   "ok": true,
+   "why": ""
+  },
+  "parts.stock": {
+   "ok": true,
+   "why": "",
+   "note": "no LCSC number on 151 of 235 rows: those are not checked for stock; no Copperpour catalog at /home/zado/.copperpour/jlcpcb_parts.sqlite3: stock not checked"
+  },
+  "parts.cards_checked": {
+   "ok": true,
+   "why": ""
+  },
+  "parts.references": {
+   "ok": true,
+   "why": ""
+  }
+ },
+ "not_applicable": false,
+ "reason": "",
+ "schematic_sha256": "8e3726f11ef8356b61eeab9800d7580be618c1615f97e3073f2a41230585e1fc",
+ "first_time": "2026-12-25T01:56:14",
+ "documents": {
+  "requirements": "2609fe443a0d4400",
+  "interview": "ed8c2f6c47a7b902",
+  "blocks": "12e13ec52b4e7542"
+ }
+}

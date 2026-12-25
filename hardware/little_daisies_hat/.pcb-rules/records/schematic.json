@@ -1,0 +1,157 @@
+{
+ "stage": "schematic",
+ "title": "Hierarchical schematic, ERC clean",
+ "by": "Claude Code",
+ "date": "2026-12-25",
+ "time": "2026-12-25T22:56:10",
+ "board_sha256": "0fab627402cb70648485ed11b61a5a857951abb4b555b25bff49e030172346f5",
+ "brief_sha256": "f99e28196c2c95c0",
+ "done": "Change 0006: test pad added on the sheet's rail with its own power symbol or label, like TP7. ERC 0 errors, schematic check passes, sheet rendered and looked at, netlist diff shows only the new pin.",
+ "note": "",
+ "forced": false,
+ "evidence": {
+  "ok": true,
+  "why": "",
+  "note": "card checks: 4 not checked (`pcbrules schematic check` lists them)"
+ },
+ "metrics": {
+  "check": {
+   "verdict": "fail",
+   "counts": {
+    "error": 499,
+    "warning": 574,
+    "waived": 0
+   },
+   "time": "2026-12-25T22:55:01",
+   "current": true
+  },
+  "inspect": {
+   "verdict": "fail",
+   "counts": {
+    "error": 14,
+    "advisory": 0,
+    "warning": 144,
+    "info": 43,
+    "waived": 2,
+    "waived_warnings": 0
+   },
+   "time": "2026-12-25T22:55:02",
+   "current": true,
+   "by_section": {
+    "pairs": 8,
+    "high_current": 4,
+    "layers": 2,
+    "blocks": 118,
+    "reference": 2,
+    "guide": 1,
+    "escape": 7,
+    "assembly": 4,
+    "mask": 2,
+    "guides": 2,
+    "ground": 10
+   }
+  },
+  "routing": {
+   "connections": 443,
+   "unrouted": 441,
+   "worst_detour": [],
+   "hints": 144
+  }
+ },
+ "settings_files": [],
+ "router_runs": [],
+ "deviations": [
+  {
+   "id": "D-001",
+   "requirement": "E-11",
+   "stage": "schematic",
+   "what": "XOUT load capacitor C33 sits behind the 1k drive resistor R42",
+   "reason": "This is the crystal circuit of the Raspberry Pi RP2040 hardware guide; the checker looks only at the XOUT net itself",
+   "proposed_by": "claude",
+   "date": "2026-12-25",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "findings": [
+    {
+     "rule": "SCH-CRYSTAL",
+     "match": "U11: no load capacitor to ground on 21 (XOUT)"
+    }
+   ],
+   "approval_recorded_by": "Claude Code",
+   "answer": "Yes I accept now go and draw the layout",
+   "accepted_date": "2026-12-25",
+   "accepted_time": "2026-12-25T08:30:09"
+  },
+  {
+   "id": "D-002",
+   "requirement": "F-02",
+   "stage": "schematic",
+   "what": "RP2040 DVDD at 1.1 V reported below the 1.62 V I/O minimum",
+   "reason": "DVDD is the core supply, 1.05 to 1.16 V (datasheet p. 599); the checker applies the IOVDD minimum to it",
+   "proposed_by": "claude",
+   "date": "2026-12-25",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "findings": [
+    {
+     "rule": "SCH-PINV",
+     "match": "pin DVDD on RP_1V1"
+    }
+   ],
+   "approval_recorded_by": "Claude Code",
+   "answer": "Yes I accept now go and draw the layout",
+   "accepted_date": "2026-12-25",
+   "accepted_time": "2026-12-25T08:30:09"
+  },
+  {
+   "id": "D-003",
+   "requirement": "F-12",
+   "stage": "schematic",
+   "what": "OLED VBAT at 3.78 V reported above the 3.3 V logic maximum",
+   "reason": "VBAT is the charge pump supply, 3.5 to 4.2 V (datasheet p. 10); the checker applies the logic supply maximum to it",
+   "proposed_by": "claude",
+   "date": "2026-12-25",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "findings": [
+    {
+     "rule": "SCH-PINV",
+     "match": "pin VBAT on OLED_VBAT"
+    }
+   ],
+   "approval_recorded_by": "Claude Code",
+   "answer": "Yes I accept now go and draw the layout",
+   "accepted_date": "2026-12-25",
+   "accepted_time": "2026-12-25T08:30:09"
+  }
+ ],
+ "checkpoint": null,
+ "blocks": [
+  "status_leds"
+ ],
+ "evidence_items": {
+  "schematic.sheets_match_plan": {
+   "ok": true,
+   "why": ""
+  },
+  "schematic.erc_clean": {
+   "ok": true,
+   "why": "",
+   "sheets": 28,
+   "erc_errors": 0,
+   "erc_warnings": 0,
+   "violations": []
+  },
+  "schematic.card_checks": {
+   "ok": true,
+   "why": "",
+   "note": "card checks: 4 not checked (`pcbrules schematic check` lists them)"
+  }
+ },
+ "not_applicable": false,
+ "reason": "",
+ "schematic_sha256": "8e3726f11ef8356b61eeab9800d7580be618c1615f97e3073f2a41230585e1fc",
+ "first_time": "2026-12-25T01:56:49",
+ "documents": {
+  "requirements": "2609fe443a0d4400",
+  "interview": "ed8c2f6c47a7b902",
+  "blocks": "12e13ec52b4e7542"
+ }
+}

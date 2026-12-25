@@ -1,0 +1,23 @@
+# Part card for PTS810SJS250SMTRLFS (C&K), the 600 gf type; ROMER lists it as PTS810-SJS-250. From the PTS 810 series page.
+# LCSC C221897. C116501, the number the datasheet was fetched under, is the 160 gf type PTS810SJM250SMTRLFS.
+# Terminals 1 and 2 are joined, 3 and 4 are joined (p2 schematic). KiCad SW_SPST_PTS810 names the pads 1,1 and 2,2.
+card: 1
+mpn: PTS810SJS250SMTRLFS
+manufacturer: C&K
+family: switch
+package: {name: PTS810, pins: 4, pin1: "KiCad pad 1 = terminals 1 and 2, KiCad pad 2 = terminals 3 and 4", land: {source: datasheet, page: 2, quote: "RECOMMENDED PCB LAYOUT"}}
+datasheet: {url: 'https://datasheet.lcsc.com/datasheet/pdf/9ac992ed606e32e1a05ee92be38006dd.pdf?productCode=C116501', sha256: "886eeb830bce6e22c19b3a0b861243c705ed13e5d5e4b3ba15e30293c9fa0d03",
+  pages: 2, title: 'PTS 810 Series Microminiature SMT Top Actuated'}
+status: checked
+checked_by: cards-motion
+checked: {by: "cards-motion", sha256: "da09f32142b7b9557b00ebd76ae4430033cb5d01d3b3898716f0a0bb99b7bb42", date: 2026-12-25}
+facts:
+  voltage_max: {value: 16, unit: V, page: 1, quote: "MAXIMUM VOLTAGE: 16 VDC", unit_quote: "V"}
+  current_max: {value: 50, unit: mA, page: 1, quote: "MAXIMUM CURRENT DC: 50 mA"}
+  bounce_max: {value: 10, unit: ms, page: 1, quote: "BOUNCE TIME: ≤ 10 ms"}
+pins:
+  - {number: "1", name: "1", type: passive, note: "terminals 1 and 2"}
+  - {number: "2", name: "2", type: passive, note: "terminals 3 and 4"}
+decoupling: []
+unused_pins: []
+layout_notes: []

@@ -1,0 +1,20 @@
+# Part card for B5819W (cards-ui, stage parts). Replaces the 1N4148W in the LED supply: same SOD-123 pads, lower drop.
+card: 1
+mpn: B5819W
+manufacturer: Jiangsu Changjiang (JCET/CJ)
+family: diode
+package: {name: SOD-123, pins: 2, land: {source: datasheet, page: 3, quote: "SOD-123 Suggested Pad Layout"}}
+datasheet: {url: 'https://datasheet.lcsc.com/datasheet/pdf/4ac2c059be7c462694ab0715ce987a85.pdf?productCode=C8598', sha256: "1a0fd53a8ed6c62591a3983fd4c29b607975d30ba96c9381679109461399d442", pages: 4, title: 'B5817W-5819W Schottky barrier diode (D, Mar 2015)'}
+status: checked
+checked_by: cards-ui
+checked: {by: "cards-ui", sha256: "176decd1b551f7c6a7d44fc3eb9e07723dd738122a2af2a93046ef985e2bf996", date: 2026-12-25}
+facts:
+  vr_max: {value: 40, unit: V, page: 1, quote: "VR=40V B5819W", at: "leakage test voltage; the ratings table on the same page gives VRRM = VRWM = VR = 40 V"}
+  if_max: {value: 1, unit: A, page: 1, quote: "Average Rectified Output Current IO 1 A"}
+  vf: {value: 0.6, unit: V, page: 1, quote: "B5819W IF=1A 0.6", column: "Max", unit_quote: "V", at: "maximum at 1 A, 25 degC; lower currents only as the curve on page 2"}
+pins:
+  - {number: "1", name: K, type: passive}
+  - {number: "2", name: A, type: passive}
+decoupling: []
+unused_pins: []
+layout_notes: []

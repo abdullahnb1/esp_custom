@@ -1,0 +1,37 @@
+# Part card for AO4407A (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: AO4407A
+manufacturer: Alpha & Omega Semiconductor
+family: mosfet
+datasheet:
+  url: 'https://www.aosmd.com/res/datasheets/AO4407A.pdf'
+  sha256: "ef4b3686383ca7264dad41bd466b750785a08c709d886a61d68ad39d21538bf8"
+  pages: 5
+  title: 'AO4407A 30V P-Channel MOSFET (Rev. 11.1)'
+status: draft
+checked_by: null
+package: {name: SOIC-8, pins: 8, land: {source: ipc-7351}}
+facts:
+  vds_max: {value: 30, unit: V, page: 1, quote: "30V P-Channel MOSFET", at: "printed as -30 V in the table"}
+  vgs_max: {value: 25, unit: V, page: 1, quote: "Gate-Source Voltage VGS ±25 V"}
+  id_max: {value: 10, unit: A, page: 1, quote: "Current TA=70°C ID -10", unit_quote: "A", at: "TA = 70 degC, on 1 in2 of 2-oz copper, from the 10 s thermal resistance; 12 A at 25 degC"}
+  rds_on: {value: 17, unit: mohm, page: 1, quote: "RDS(ON) < 17mΩ (VGS = -6V)", at: "VGS = -6 V, 25 degC; 13 mohm at -10 V"}
+  tj_max: {value: 150, unit: degC, page: 1, quote: "Junction and Storage Temperature Range TJ, TSTG -55 to 150 °C"}
+  theta_ja: {value: 75, unit: degC/W, page: 1, quote: "60 75 °C/W", column: "Max"}
+# The drawing on page 1 names the leads without numbers: S, S, S, G on the side of the pin-1 dot, D on the other side
+# (the usual SOIC-8 order). Numbers by position from the dot.
+pins:
+  - {number: "1", name: S, type: passive}
+  - {number: "2", name: S, type: passive}
+  - {number: "3", name: S, type: passive}
+  - {number: "4", name: G, type: input}
+  - {number: "5", name: D, type: passive}
+  - {number: "6", name: D, type: passive}
+  - {number: "7", name: D, type: passive}
+  - {number: "8", name: D, type: passive}
+decoupling: []
+pullups: []
+unused_pins: []
+required_parts: []
+layout_notes: []
+reference: {source: none published, reason: "a transistor datasheet without a layout section or evaluation board"}

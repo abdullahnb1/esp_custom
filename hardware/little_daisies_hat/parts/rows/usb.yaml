@@ -1,0 +1,120 @@
+# Rows of block usb for parts.yaml (goes under blocks:). Written by cards-motion.
+usb:
+- refs:
+  - J1
+  function: USB-C receptacle, USB 2.0 device port
+  mpn: UJ20-C-H-G-SMT-1-P16-TR
+  manufacturer: Same Sky
+  lcsc: C45082766
+  package: USB_C_Receptacle_GCT_USB4105
+  footprint: little_daisies:USB_C_Receptacle_GCT_USB4105_16P_Trim0.01   # change 0004: stock land pattern, lands A1/B12/A12/B1 0.01 mm shorter, 0.2 mm to the unplated holes
+  card: UJ20-C-H-G-SMT-1-P16-TR
+  pins:
+    VBUS: VBUS
+    GND: GND
+    SHIELD: GND
+    CC1: USB_CC1
+    CC2: USB_CC2
+    DP1: USB_DP_CON
+    DP2: USB_DP_CON
+    DN1: USB_DN_CON
+    DN2: USB_DN_CON
+  datasheet: https://www.sameskydevices.com/product/resource/uj20-c-h-g-smt-1-p16-tr.pdf
+  alternates:
+  - USB4105-GF-A (GCT, same land pattern)
+  current: 0.5
+  note: ROMER stock. Same Sky land pattern (p3) equals the footprint within 0.01 mm. The drawing asks a 0.80 mm board; on 1.6 mm the shell stakes end inside
+    the hole. SBU1 and SBU2 open.
+  origin: chosen
+- refs:
+  - R1
+  function: CC1 pull-down, sink
+  family: resistor
+  value: 5.1k
+  mpn: 0603WAF5101T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23186
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C23186 catalog: "100mW 5.1kΩ 75V Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': USB_CC1
+    '2': GND
+  across: 5.25
+  origin: chosen
+- refs:
+  - R2
+  function: CC2 pull-down, sink
+  family: resistor
+  value: 5.1k
+  mpn: 0603WAF5101T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23186
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C23186 catalog: "100mW 5.1kΩ 75V Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': USB_CC2
+    '2': GND
+  across: 5.25
+  origin: chosen
+- refs:
+  - U1
+  function: ESD protection of D+, D- and VBUS
+  mpn: USBLC6-2SC6
+  manufacturer: STMicroelectronics
+  lcsc: C7519
+  package: SOT-23-6
+  footprint: Package_TO_SOT_SMD:SOT-23-6
+  card: USBLC6-2SC6
+  pins:
+    '1': USB_DP_CON
+    '6': USB_DP
+    '3': USB_DN_CON
+    '4': USB_DN
+    VBUS: VBUS
+    GND: GND
+  datasheet: https://www.st.com/resource/en/datasheet/usblc6-2.pdf
+  note: 'ROMER stock. Pins 1 and 6 are one node, 3 and 4 are one node: connector side on 1 and 3, module side on 6 and 4.'
+  origin: chosen
+- refs:
+  - D1
+  function: '6.2 V Zener on VBUS (advice: leave out)'
+  mpn: BZT52C6V2T-7
+  manufacturer: Diodes Incorporated
+  lcsc: C513236
+  package: SOD-523
+  footprint: Diode_SMD:D_SOD-523
+  card: BZT52C6V2T-7
+  pins:
+    K: VBUS
+    A: GND
+  alternates:
+  - BZT52B6V2T-HT (Hottech, ROMER stock; datasheet not obtained)
+  note: 'Fails the diode derating (5.25 V against 0.8 x 5.8 V), as it should: 300 mW cannot clamp a wrong supply, and U1 pin 5 already clamps VBUS at 6
+    V. Delete the part, or use SMF5.0A (SOD-123FL, C193402).'
+  origin: chosen
+- refs:
+  - C1
+  function: VBUS input capacitor
+  family: capacitor-ceramic
+  value: 4.7uF
+  mpn: CL10A475KO8NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C19666
+  rating:
+    voltage: 16V
+    dielectric: X5R
+  source: 'LCSC C19666 catalog: "16V 4.7uF X5R ±10%"'
+  package: '0603'
+  footprint: Capacitor_SMD:C_0603_1608Metric
+  pins:
+    '1': VBUS
+    '2': GND
+  origin: chosen

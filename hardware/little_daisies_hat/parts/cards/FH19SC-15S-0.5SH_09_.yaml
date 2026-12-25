@@ -1,0 +1,42 @@
+# Part card for FH19SC-15S-0.5SH(09) (cards-ui, stage parts). Bottom contact, 0.93 mm high; its FPC drawing is the tail of the ER-OLED0.91-3W.
+card: 1
+mpn: FH19SC-15S-0.5SH(09)
+manufacturer: Hirose
+family: connector
+package: 
+  name: Hirose_FH19SC-15S-0.5SH
+  pins: 17
+  pitch: {value: 0.5, unit: mm, page: 1, quote: "0.5mm Pitch, 0.9mm Height, FPC/FFC Connectors"}
+  land: {source: datasheet, page: 5, quote: "Recommended PCB Land and Metal Mask Dimensions"}
+datasheet: {url: 'https://cdn.components.ru/media/PDF/8082242.pdf', sha256: "035f4856261f6cfd58c7d86e051ef6281ea24afc761503e795e18f831a1acaac", pages: 12, title: 'FH19C Series/FH19SC Series 0.5 mm pitch, 0.9 mm height FPC/FFC connectors (Aug 2022)'}
+status: checked
+checked_by: cards-ui
+checked: {by: "cards-ui", sha256: "bcaaa173e4490c3da7a12824a0245e981c049cc54fe79bccd5f7aa9d569df6ee", date: 2026-12-25}
+facts:
+  current_max: {value: 0.5, unit: A, page: 2, quote: "Current rating 0.5A (Note 1)"}
+  voltage_max: {value: 50, unit: V, page: 2, quote: "Voltage rating 50V AC", at: "AC; no DC value printed"}
+  fpc_thickness: {value: "0.3±0.03mm", unit: text, page: 1, quote: "FH19SC – FPC/FFC thickness : 0.3±0.03mm"}
+  fpc_exposed: {value: "2.5±0.3", unit: text, page: 5, quote: "2.5±0.3", at: "mm, exposed traces; the panel tail has 2.5 +/- 0.3"}
+  fpc_stiffener_min: {value: "3.5mm min.", unit: text, page: 5, quote: "Stiffener dimension should be 3.5mm min."}
+  contact_side: {value: "conductive traces facing down", unit: text, page: 9, quote: "exposed conductive traces facing down."}
+pins:
+  - {number: "1", name: "1", type: passive}
+  - {number: "2", name: "2", type: passive}
+  - {number: "3", name: "3", type: passive}
+  - {number: "4", name: "4", type: passive}
+  - {number: "5", name: "5", type: passive}
+  - {number: "6", name: "6", type: passive}
+  - {number: "7", name: "7", type: passive}
+  - {number: "8", name: "8", type: passive}
+  - {number: "9", name: "9", type: passive}
+  - {number: "10", name: "10", type: passive}
+  - {number: "11", name: "11", type: passive}
+  - {number: "12", name: "12", type: passive}
+  - {number: "13", name: "13", type: passive}
+  - {number: "14", name: "14", type: passive}
+  - {number: "15", name: "15", type: passive}
+  - {number: "MP", name: MP, type: mechanical}
+decoupling: []
+unused_pins: []
+layout_notes: []
+reference: {source: none published, reason: "connector catalogue with a land pattern only"}

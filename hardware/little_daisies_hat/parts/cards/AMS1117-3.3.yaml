@@ -1,0 +1,45 @@
+# Part card for AMS1117-3.3 (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: AMS1117-3.3
+manufacturer: Advanced Monolithic Systems
+family: regulator-linear
+datasheet:
+  url: 'https://datasheet.lcsc.com/datasheet/pdf/e6935943fc6b1bbf350a1a0f3e90dc4a.pdf?productCode=C6186'
+  sha256: "189a2651878a87d590b768eaa9b44217a3fdf460352ce6ecaff127221282a3f0"
+  pages: 8
+  title: 'AMS1117 1A low dropout voltage regulator'
+status: checked
+checked_by: claude
+checked: {by: "claude", sha256: "13277bb897e202b41b39dcb810306f9757d47e812190e285a223d03dc9ee253e", date: 2026-12-25}
+package:
+  name: SOT-223
+  pins: 4                                   # three leads and the tab (the tab is VOUT, pad 2)
+  land: {source: ipc-7351}
+facts:
+  vin_abs_max: {value: 15, unit: V, page: 2, quote: "Input Voltage 15V"}
+  vin_max: {not_stated: true, note: "no recommended VIN maximum; 12 V on page 2 is the VIN - VOUT range"}
+  vin_reg_min: {value: 4.75, unit: V, page: 3, quote: "AMS1117-3.3 VIN = 4.75V, 0 ≤ IOUT ≤ 0.8A", column: "Conditions", at: "load regulation test condition, 0 to 0.8 A"}
+  iout_max: {value: 1, unit: A, page: 1, quote: "Output Current of 1A", at: "current limit 900 mA at the lowest (page 3)"}
+  ilim_min: {value: 900, unit: mA, page: 3, quote: "AMS1117-1.5/-1.8/-2.5/- (VIN - VOUT) = 1.5V 900 1,100 1,500 mA", column: "Min", unit_quote: "mA"}
+  dropout: {value: 1.3, unit: V, page: 1, quote: "The dropout voltage of the device is guaranteed maximum 1.3V", at: "0.8 A (page 3); 1.1 V typical"}
+  vout: {value: 3.3, unit: V, page: 1, quote: "1.5V, 1.8V, 2.5V, 2.85V, 3.3V and 5.0V"}
+  vout_min: {value: 3.201, unit: V, page: 2, quote: "3.201 3.300 3.399 V", column: "Min", unit_quote: "V", at: "over the operating temperature range, VIN = 4.8 V"}
+  vout_max: {value: 3.399, unit: V, page: 2, quote: "3.201 3.300 3.399 V", column: "Max", unit_quote: "V", at: "over the operating temperature range, VIN = 4.8 V"}
+  tj_max: {value: 125, unit: degC, page: 5, quote: "Maximum junction temperature must not exceed 125°C."}
+  theta_ja: {value: 65, unit: degC/W, page: 5, quote: "225 Sq. mm 2500 Sq. mm 2500 Sq. mm 65°C/W", column: "(JUNCTION-TO-AMBIENT)", at: "table 1: 225 mm2 on top with 2500 mm2 on the back; the text says the spreading layer need not be connected to the tab. 90 on page 2 is for the bare package"}
+  pd_max: {value: 1.2, unit: W, page: 3, quote: "guaranteed up to the maximum power dissipation of 1.2 W for SOT-223", at: "above it line and load regulation are not guaranteed"}
+pins:
+  - {number: "1", name: GND, type: ground, page: 1, quote: "1- Ground/Adjust"}
+  - {number: "2", name: VO, type: power-out, page: 1, quote: "2- VOUT"}
+  - {number: "3", name: VI, type: power-in, abs_max: vin_abs_max, min: vin_reg_min, page: 1, quote: "3- VIN"}
+decoupling:
+  - {pins: [VO], min: 22uF, kind: tantalum, page: 4, quote: "The addition of 22µF solid tantalum on the output will ensure stability for all operating conditions."}
+pullups: []
+unused_pins: []
+required_parts: []
+layout_notes:
+  - {text: "The tab (VO) is the heat sink; copper on both sides, table 1", page: 5, quote: "board and its copper traces is used as a heat sink for the device", by_eye: "copper area of the tab against table 1 on page 5"}
+reference:
+  source: {document: "AMS1117 datasheet", figure: "Figure 1 (output capacitor)", page: 4}
+  roles:
+    - {role: output-cap, pins: [VO], family: capacitor-tantalum, value: 22uF, max_distance: 10, basis: house, page: 4, quote: "The addition of 22µF solid tantalum on the output will ensure stability for all operating conditions."}

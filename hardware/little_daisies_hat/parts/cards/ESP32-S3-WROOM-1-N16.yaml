@@ -1,0 +1,88 @@
+# Part card for ESP32-S3-WROOM-1-N16 (format: kb/SCHEMA.md, "Part card"). From the Espressif module datasheet v1.8.
+# N16: 16 MB quad flash, no PSRAM, so IO35, IO36, IO37 are free and IO47, IO48 work at 3.3 V (p12 notes b, c).
+# The antenna clearance (15 mm) is in the ESP32-S3 Hardware Design Guidelines, section 1.4.7, not in this datasheet.
+card: 1
+mpn: ESP32-S3-WROOM-1-N16
+manufacturer: Espressif Systems
+family: mcu
+package:
+  name: ESP32-S3-WROOM-1
+  pins: 41
+  pitch: {value: 1.27, unit: mm, page: 45, quote: "1.27", drawing: true, unit_quote: "Unit: mm"}
+  body: {length: 25.5, width: 18, unit: mm, page: 45, quotes: ["25.5", "18"], drawing: true, unit_quote: "Unit: mm"}
+  land: {source: datasheet, page: 45, quote: "ESP32-S3-WROOM-1 Recommended PCB Land Pattern"}
+datasheet: {url: 'https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf', sha256: "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+  pages: 53, title: 'ESP32-S3-WROOM-1 / WROOM-1U Datasheet v1.8'}
+status: checked
+checked_by: cards-motion
+checked: {by: "cards-motion", sha256: "1193825ce32a1c9a1474b50113da8285c5869adaababf867387c81fc916b806a", date: 2026-12-25}
+facts:
+  vdd_abs_max: {value: 3.6, unit: V, page: 27, quote: "VDD33 Power supply voltage –0.3 3.6 V", column: "Max"}
+  vdd_max: {value: 3.6, unit: V, page: 27, quote: "VDD33 Power supply voltage 3.0 3.3 3.6 V", column: "Max"}
+  vdd_min: {value: 3.0, unit: V, page: 27, quote: "VDD33 Power supply voltage 3.0 3.3 3.6 V", column: "Min", unit_quote: "V"}
+  idd_supply_min: {value: 0.5, unit: A, page: 27, quote: "Current delivered by external power supply 0.5", column: "Min", unit_quote: "A", note: "what the 3.3 V supply must be able to give"}
+  idd_max: {value: 355, unit: mA, page: 28, quote: "802.11b, 1 Mbps, @20.5 dBm 355", column: "Peak (mA)", at: "Wi-Fi TX peak, 25 degC"}
+  tj_max: {not_stated: true, note: "the module datasheet gives an ambient range only: -40 to 85 degC for the N16 (p3)"}
+  flash: {value: "16 MB (Quad SPI)", unit: text, page: 3, quote: "ESP32-S3-WROOM-1-N16 16 MB (Quad SPI)"}
+pins:
+  - {number: "1", name: GND, type: ground}
+  - {number: "2", name: 3V3, type: power-in, abs_max: vdd_abs_max, max: vdd_max, min: vdd_min}
+  - {number: "3", name: EN, type: input, domain: 3V3, function: enable, page: 11, quote: "Note: Do not leave the EN pin floating."}
+  - {number: "4", name: IO4, type: bidir, domain: 3V3}
+  - {number: "5", name: IO5, type: bidir, domain: 3V3}
+  - {number: "6", name: IO6, type: bidir, domain: 3V3}
+  - {number: "7", name: IO7, type: bidir, domain: 3V3}
+  - {number: "8", name: IO15, type: bidir, domain: 3V3}
+  - {number: "9", name: IO16, type: bidir, domain: 3V3}
+  - {number: "10", name: IO17, type: bidir, domain: 3V3}
+  - {number: "11", name: IO18, type: bidir, domain: 3V3}
+  - {number: "12", name: IO8, type: bidir, domain: 3V3}
+  - {number: "13", name: IO19, type: bidir, domain: 3V3, function: usb-dm, note: "USB_D-"}
+  - {number: "14", name: IO20, type: bidir, domain: 3V3, function: usb-dp, note: "USB_D+"}
+  - {number: "15", name: IO3, type: bidir, domain: 3V3, note: "strap: JTAG source, ignored with unburnt eFuses; no internal pull"}
+  - {number: "16", name: IO46, type: bidir, domain: 3V3, internal: pull-down, page: 13, quote: "Weak pull-down", note: "strap: must be 0 for download boot"}
+  - {number: "17", name: IO9, type: bidir, domain: 3V3}
+  - {number: "18", name: IO10, type: bidir, domain: 3V3}
+  - {number: "19", name: IO11, type: bidir, domain: 3V3}
+  - {number: "20", name: IO12, type: bidir, domain: 3V3}
+  - {number: "21", name: IO13, type: bidir, domain: 3V3}
+  - {number: "22", name: IO14, type: bidir, domain: 3V3}
+  - {number: "23", name: IO21, type: bidir, domain: 3V3}
+  - {number: "24", name: IO47, type: bidir, domain: 3V3}
+  - {number: "25", name: IO48, type: bidir, domain: 3V3}
+  - {number: "26", name: IO45, type: bidir, domain: 3V3, internal: pull-down, page: 13, quote: "Weak pull-down", note: "strap: VDD_SPI voltage; high selects 1.8 V and the 3.3 V flash of the N16 does not start"}
+  - {number: "27", name: IO0, type: bidir, domain: 3V3, internal: pull-up, page: 13, quote: "Weak pull-up", note: "strap: 1 = SPI boot, 0 (with IO46 = 0) = download boot"}
+  - {number: "28", name: IO35, type: bidir, domain: 3V3, note: "free on the N16; used by octal PSRAM on R8 and R16V modules"}
+  - {number: "29", name: IO36, type: bidir, domain: 3V3, note: "as IO35"}
+  - {number: "30", name: IO37, type: bidir, domain: 3V3, note: "as IO35"}
+  - {number: "31", name: IO38, type: bidir, domain: 3V3}
+  - {number: "32", name: IO39, type: bidir, domain: 3V3}
+  - {number: "33", name: IO40, type: bidir, domain: 3V3}
+  - {number: "34", name: IO41, type: bidir, domain: 3V3}
+  - {number: "35", name: IO42, type: bidir, domain: 3V3}
+  - {number: "36", name: RXD0, type: bidir, domain: 3V3, function: uart-rx}
+  - {number: "37", name: TXD0, type: bidir, domain: 3V3, function: uart-tx}
+  - {number: "38", name: IO2, type: bidir, domain: 3V3}
+  - {number: "39", name: IO1, type: bidir, domain: 3V3}
+  - {number: "40", name: GND, type: ground}
+  - {number: "41", name: EPAD, type: ground}
+decoupling:
+  - {pins: [3V3], min: 22uF, kind: any, page: 41, quote: "22uF"}
+  - {pins: [3V3], min: 100nF, kind: ceramic, page: 41, quote: "0.1uF"}
+pullups:
+  - {pin: EN, to: 3V3, min: 10k, max: 10k, page: 41, quote: "The recommended setting for the RC delay circuit is usually R = 10 kΩ"}
+pulldowns: []
+required_parts:
+  - {between: [EN, GND], family: capacitor-ceramic, min: 1uF, page: 41, quote: "C = 1 µF."}
+unused_pins:
+  - {pin: IO45, handling: float, page: 39, quote: "please ensure that GPIO45 is not pulled high when the module is powered up by the external circuit"}
+  - {pin: IO46, handling: float, page: 13, quote: "Weak pull-down"}
+  - {pin: IO3, handling: float, page: 16, quote: "Ignored", note: "GPIO3 is ignored while EFUSE_STRAP_JTAG_SEL is not burnt"}
+layout_notes:
+  - {text: "Antenna at the board edge; 15 mm clear in all directions (Hardware Design Guidelines 1.4.7)", page: 46, quote: "The interference of the base board on the module’s antenna performance should be minimized.", rule: ANT-001}
+  - {text: "Exposed pad to ground is optional; if soldered, little paste", page: 41, quote: "Soldering the EPAD to the ground of the base board is not a must", by_eye: "paste amount is a stencil choice"}
+reference:
+  source: {document: ESP32-S3-WROOM-1 datasheet v1.8, figure: Figure 9-1, page: 41}
+  roles:
+    - {role: decoupling, pins: [3V3], value: 100nF, count: 1, page: 41, quote: "0.1uF"}
+    - {role: input-bulk, pins: [3V3], value: 22uF, count: 1, page: 41, quote: "22uF"}

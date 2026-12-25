@@ -1,0 +1,239 @@
+rp2040:
+  - refs: [U11]
+    function: communication and sensor MCU
+    mpn: RP2040
+    manufacturer: Raspberry Pi
+    package: QFN-56
+    footprint: Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm
+    card: "RP2040"
+    pins: {"1": +3V3, "2": PI_RX, "3": PI_TX, "4": SDA, "5": SCL, "6": RS485_TX, "7": RS485_RX, "8": RS485_DE, "9": CAN_INT, "10": +3V3, "11": SPI1_MISO, "12": CAN_CS, "13": SPI1_SCK, "14": SPI1_MOSI, "15": OLED_CS, "16": OLED_DC, "17": OLED_RST, "18": IMU_INT, "19": GND, "20": RP_XIN, "21": RP_XOUT, "22": +3V3, "23": RP_1V1, "24": SWCLK, "25": SWDIO, "26": RP_RUN, "27": PI_MOSI, "28": PI_CE0, "29": PI_SCLK, "30": PI_MISO, "31": ESP_LINK_RX, "32": ESP_LINK_TX, "33": +3V3, "34": PI_IRQ, "35": MON_ALERT_N, "36": BNO_NRST, "37": LED_DATA, "38": ADC_1, "39": ADC_2, "40": DAC_1, "41": DAC_2, "42": +3V3, "43": +3V3, "44": +3V3, "45": RP_1V1, "46": RP_USB_DM, "47": RP_USB_DP, "48": +3V3, "49": +3V3, "50": RP_1V1, "51": QSPI_SD3, "52": QSPI_SCLK, "53": QSPI_SD0, "54": QSPI_SD2, "55": QSPI_SD1, "56": QSPI_SS, "57": GND}
+    origin: chosen
+    note: "pins by number. UART1 is taken by RS485 (GPIO4/5) and UART0 by the Pi, so the ESP link on GPIO20/21 runs on a PIO UART"
+  - refs: [U12]
+    function: QSPI boot flash 16 Mbit
+    mpn: W25Q16JVSSIQ
+    manufacturer: Winbond
+    package: SOIC-8
+    footprint: Package_SO:SOIC-8_5.3x5.3mm_P1.27mm
+    card: "W25Q16JVSSIQ"
+    pins: {"1": QSPI_SS, "2": QSPI_SD1, "3": QSPI_SD2, "4": GND, "5": QSPI_SD0, "6": QSPI_SCLK, "7": QSPI_SD3, "8": +3V3}
+    origin: chosen
+    lcsc: C82317
+    alternates: [W25Q32JVSSIQ]
+  - refs: [C35, C36, C37, C40, C67, C68, C69, C70, C71]
+    function: decoupling of six IOVDD pins, ADC_AVDD, USB_VDD and the flash
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+  - refs: [C34]
+    function: VREG_VIN capacitor
+    family: capacitor-ceramic
+    value: 1uF
+    mpn: CL05A105KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 4: \"Capacitor MLCC 1uF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+  - refs: [C38]
+    function: VREG_VOUT capacitor
+    family: capacitor-ceramic
+    value: 1uF
+    mpn: CL05A105KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 4: \"Capacitor MLCC 1uF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": RP_1V1, "2": GND}
+    origin: chosen
+  - refs: [C39, C72]
+    function: decoupling of the two DVDD pins
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": RP_1V1, "2": GND}
+    origin: chosen
+  - refs: [Y2]
+    function: 12 MHz crystal of the RP2040
+    mpn: ABM8-272-T3
+    manufacturer: Abracon
+    package: "3225"
+    footprint: Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm
+    card: "ABM8-272-T3"
+    pins: {"1": RP_XIN, "2": GND, "3": RP_XOUT_R, "4": GND}
+    origin: chosen
+    lcsc: C20625731
+    mouser: 815-ABM8-272-T3
+    note: "replaces X322512MSB4SI, whose ESR of 80 ohm is over the 50 ohm of the hardware guide"
+  - refs: [R42]
+    function: crystal drive limit
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER purchase list, feeder 11: \"Resistor 1k Ohm 1/16W 0402\""
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": RP_XOUT, "2": RP_XOUT_R}
+    origin: chosen
+    across: 3.3
+  - refs: [C32]
+    function: crystal load capacitor
+    family: capacitor-ceramic
+    value: 15pF
+    rating: {voltage: 50, dielectric: C0G}
+    source: "required value; C0G 0402 50 V is a standard rating"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": RP_XIN, "2": GND}
+    origin: chosen
+    note: "15/2 + 3 pF stray = 10.5 pF for CL 10 pF; same values as the hardware guide"
+  - refs: [C33]
+    function: crystal load capacitor
+    family: capacitor-ceramic
+    value: 15pF
+    rating: {voltage: 50, dielectric: C0G}
+    source: "required value; C0G 0402 50 V is a standard rating"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": RP_XOUT_R, "2": GND}
+    origin: chosen
+    note: "see C32"
+  - refs: [R40]
+    function: flash chip-select pull-up
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +3V3, "2": QSPI_SS}
+    origin: chosen
+  - refs: [R41]
+    function: BOOTSEL series resistor
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER purchase list, feeder 11: \"Resistor 1k Ohm 1/16W 0402\""
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": QSPI_SS, "2": BOOTSEL_SW}
+    origin: chosen
+    across: 3.3
+  - refs: [SW3]
+    function: BOOTSEL button
+    mpn: PTS810SJS250SMTRLFS
+    manufacturer: "C&K"
+    package: PTS810
+    footprint: Button_Switch_SMD:SW_SPST_PTS810
+    card: "PTS810SJS250SMTRLFS"
+    pins: {"1": BOOTSEL_SW, "2": GND}
+    origin: chosen
+    across: 3.3
+  - refs: [R43]
+    function: RUN pull-up
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +3V3, "2": RP_RUN}
+    origin: chosen
+  - refs: [Q3]
+    function: reset of the RP2040 from the Pi
+    mpn: BSS138
+    manufacturer: JSCJ
+    package: SOT-23
+    footprint: Package_TO_SOT_SMD:SOT-23
+    card: "BSS138"
+    pins: {"1": RP_RST_G, "2": GND, "3": RP_RUN}
+    origin: chosen
+    across: 3.3
+    current: 0.33mA
+  - refs: [R67]
+    function: gate series resistor
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER purchase list, feeder 11: \"Resistor 1k Ohm 1/16W 0402\""
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": RP_RST_REQ, "2": RP_RST_G}
+    origin: chosen
+    across: 3.3
+  - refs: [R68]
+    function: gate pull-down
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": RP_RST_G, "2": GND}
+    origin: chosen
+  - refs: [J17]
+    function: SWD header
+    mpn: TSW-103-07-G-S
+    manufacturer: Samtec
+    package: PinHeader_1x03
+    footprint: Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+    card: "TSW-103-07-G-S"
+    pins: {"1": SWCLK, "2": GND, "3": SWDIO}
+    origin: chosen
+    note: "any 1x03 2.54 mm header strip fits"
+  - refs: [R69]
+    function: USB series termination
+    family: resistor
+    value: "27"
+    rating: {power: 0.0625}
+    source: "required rating; 1/16 W 0402 is the standard size"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": RP_USB_DP, "2": RP_USB_DP_TP}
+    origin: chosen
+    dissipation: 22mW
+    note: "3.3 V into 27 + 90 ohm while the line is driven"
+  - refs: [R70]
+    function: USB series termination
+    family: resistor
+    value: "27"
+    rating: {power: 0.0625}
+    source: "required rating; 1/16 W 0402 is the standard size"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": RP_USB_DM, "2": RP_USB_DM_TP}
+    origin: chosen
+    dissipation: 22mW
+    note: "3.3 V into 27 + 90 ohm while the line is driven"
+  - refs: [TP9]
+    function: test pad RP_USB_DP_TP
+    kind: mechanical
+    footprint: TestPoint:TestPoint_Pad_D1.5mm
+  - refs: [TP10]
+    function: test pad RP_USB_DM_TP
+    kind: mechanical
+    footprint: TestPoint:TestPoint_Pad_D1.5mm

@@ -1,0 +1,23 @@
+# Part card for HL-PST-1608H203BC (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: HL-PST-1608H203BC
+manufacturer: Honglitronic
+family: led
+datasheet:
+  url: 'https://datasheet.lcsc.com/datasheet/pdf/16b301866a426f9d22f64cb1dde9c6ab.pdf?productCode=C497940'
+  sha256: "8c39a55921ac2891acee6531a2c44b5a3ed0992c9dae83ac76f2e9e4c4c28823"
+  pages: 8
+  title: 'HL-PST-1608H203BC blue 0603 LED (B-09-C-0099 B/0)'
+status: checked
+checked_by: cards-power
+checked: {by: "cards-power", sha256: "cda673ce82d1e29b7bc84e86055e0a27c8414d378c53d565f388f29278a15bef", date: 2026-12-25}
+package: {name: "0603", pins: 2, land: {source: datasheet, page: 2, quote: "Recommended Soldering Pattern"}}
+facts:
+  if_max: {value: 20, unit: mA, page: 3, quote: "IF 20 mA"}
+  vf: {value: 3.3, unit: V, page: 3, quote: "VF 2.7 -- 3.3 V IF=10mA", column: "Max.", at: "10 mA, maximum"}
+  vr_max: {value: 5, unit: V, page: 3, quote: "VR 5 V"}
+# Page 2 numbers terminals 1 and 2 and shows a polarity mark, but no diode symbol. 1 = cathode is taken from the
+# sister part HL-PST-1608U51GC (same mark, symbol drawn): check one LED before assembly.
+pins:
+  - {number: "1", name: K, type: passive}
+  - {number: "2", name: A, type: passive}

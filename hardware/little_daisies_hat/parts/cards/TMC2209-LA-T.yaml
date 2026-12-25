@@ -1,0 +1,91 @@
+# Part card for TMC2209-LA-T (Trinamic, now Analog Devices), QFN28 5 x 5 mm, from the datasheet Rev. 1.02 (2019-05-14).
+# Current: IRMS = 0.325 V / (RSENSE + 20 mOhm) / sqrt(2) x VREF / 2.5 V (p51). With 110 mOhm: 1.77 A at 2.5 V, 1.17 A at 1.65 V.
+# Figure 3.1 also draws 100 nF (printed "100n") on VCC_IO and two on VS, one per VS pin: they are in reference:, because
+# the checker cannot read "100n" as a capacitance in decoupling:.
+card: 1
+mpn: TMC2209-LA-T
+manufacturer: Trinamic (Analog Devices)
+family: motor-driver
+package:
+  name: VQFN-28
+  pins: 29
+  pitch: {value: 0.5, unit: mm, page: 9, quote: "QFN28, 5x5mm², 0.5mm pitch"}
+  body: {length: 5, width: 5, unit: mm, page: 9, quote: "QFN28, 5x5mm², 0.5mm pitch"}
+datasheet: {url: 'https://datasheet.lcsc.com/datasheet/pdf/1bc47021bea1eea7a1f2a7a8cd8f5b6d.pdf?productCode=C465949', sha256: "f34eb4cbcbd4bc753deb1df13ba4ad914d443b73b5c83d554ad902bd968e2ac7",
+  pages: 86, title: 'TMC2209/TMC2226 family Datasheet Rev. 1.02 (2019-MAY-14)'}
+status: checked
+checked_by: cards-motion
+checked: {by: "cards-motion", sha256: "1e3617a8e6ff72c184972338d2eb42f8ba190d70cb1ea12164f7de2cb9ca53f0", date: 2026-12-25}
+facts:
+  vm_abs_max: {value: 32, unit: V, page: 73, quote: "Supply voltage operating with inductive load VVS -0.5 32 V", column: "Max"}
+  vm_max: {value: 29, unit: V, page: 73, quote: "Supply voltage (using internal +5V regulator) VVS 5.5 29 V", column: "Max"}
+  vm_min: {value: 5.5, unit: V, page: 73, quote: "Supply voltage (using internal +5V regulator) VVS 5.5 29 V", column: "Min", unit_quote: "V"}
+  iout_max: {value: 1.4, unit: A, page: 73, quote: "RMS motor coil current per coil (value for design guideline) IRMS 1.4 A", column: "Max", at: "RMS per coil, continuous; 2.0 A with a duty cycle limit"}
+  ipeak_max: {value: 2.8, unit: A, page: 73, quote: "Peak output current per motor coil output (sine wave peak) IOx 2.8 A", column: "Max"}
+  vio_abs_max: {value: 5.5, unit: V, page: 73, quote: "I/O supply voltage VVIO -0.5 5.5 V", column: "Max"}
+  vio_max: {value: 5.25, unit: V, page: 73, quote: "I/O supply voltage VVIO 3.00 5.25 V", column: "Max"}
+  vio_min: {value: 3.00, unit: V, page: 73, quote: "I/O supply voltage VVIO 3.00 5.25 V", column: "Min", unit_quote: "V"}
+  vref_abs_max: {value: 6, unit: V, page: 73, quote: "VREF input voltage (Do not exceed both, VCC_IO and VVREF -0.5 6 V", column: "Max"}
+  tj_max: {value: 125, unit: degC, page: 73, quote: "Junction temperature TJ -40 125 °C", column: "Max"}
+  vfs: {value: 325, unit: mV, page: 76, quote: "325 mV", at: "sense input peak threshold, vsense = 0"}
+  rsense_internal: {value: 20, unit: mohm, page: 76, quote: "20 mΩ", note: "in series with the external sense resistor"}
+  theta_ja: {value: 30, unit: degC/W, page: 78, quote: "A thermal resistance of 30K/W for a typical board", unit_quote: "K/W"}
+pins:
+  - {number: "1", name: OB2, type: output}
+  - {number: "2", name: ENN, type: input, domain: VCC_IO, function: enable-n}
+  - {number: "3", name: GND, type: ground}
+  - {number: "4", name: CPO, type: passive}
+  - {number: "5", name: CPI, type: passive}
+  - {number: "6", name: VCP, type: passive}
+  - {number: "7", name: SPREAD, type: input, domain: VCC_IO, internal: pull-down, page: 9, quote: "DI (pd)"}
+  - {number: "8", name: 5VOUT, type: power-out, internal: regulator, page: 9, quote: "Output of internal 5V regulator."}
+  - {number: "9", name: MS1_AD0, type: input, domain: VCC_IO, internal: pull-down, page: 9, quote: "Microstep resolution configuration (internal pull-down resistors)"}
+  - {number: "10", name: MS2_AD1, type: input, domain: VCC_IO, internal: pull-down, page: 9, quote: "Microstep resolution configuration (internal pull-down resistors)"}
+  - {number: "11", name: DIAG, type: output, domain: VCC_IO}
+  - {number: "12", name: INDEX, type: output, domain: VCC_IO}
+  - {number: "13", name: CLK, type: input, domain: VCC_IO}
+  - {number: "14", name: PDN_UART, type: bidir, domain: VCC_IO}
+  - {number: "15", name: VCC_IO, type: power-in, abs_max: vio_abs_max, max: vio_max, min: vio_min}
+  - {number: "16", name: STEP, type: input, domain: VCC_IO}
+  - {number: "17", name: VREF, type: analog, tolerant: vref_abs_max}
+  - {number: "18", name: GND, type: ground}
+  - {number: "19", name: DIR, type: input, domain: VCC_IO, internal: pull-down, page: 10, quote: "DIR input (internal pull-down resistor)"}
+  - {number: "20", name: STDBY, type: input, domain: VCC_IO, internal: pull-down, page: 10, quote: "100kOhm pulldown. (may be left unconnected)"}
+  - {number: "21", name: OA2, type: output}
+  - {number: "22", name: VS, type: power-in, abs_max: vm_abs_max, max: vm_max, min: vm_min}
+  - {number: "23", name: BRA, type: passive}
+  - {number: "24", name: OA1, type: output}
+  - {number: "25", name: NC, type: nc}
+  - {number: "26", name: OB1, type: output}
+  - {number: "27", name: BRB, type: passive}
+  - {number: "28", name: VS, type: power-in, abs_max: vm_abs_max, max: vm_max, min: vm_min}
+  - {number: "29", name: EP, type: ground}
+decoupling:
+  - {pins: [VS], min: 100uF, kind: electrolytic, shared: true, page: 12, quote: "A minimum capacity of 100µF near the driver is recommended for best performance."}
+  - {pins: [5VOUT], min: 2.2uF, kind: ceramic, page: 79, quote: "The 5VOUT output voltage ceramic filtering capacitor (2.2 to 4.7 µF recommended)"}
+pullups: []
+pulldowns: []
+required_parts:
+  - {between: [CPO, CPI], family: capacitor-ceramic, min: 22nF, max: 22nF, page: 9, quote: "Tie to CPO using 22nF 50V capacitor."}
+  - {between: [VCP, VS], family: capacitor-ceramic, min: 100nF, page: 9, quote: "Tie to VS using 100nF capacitor."}
+  - {between: [BRA, GND], family: resistor, page: 10, quote: "Sense resistor connection for coil A. Place sense resistor to GND near"}
+  - {between: [BRB, GND], family: resistor, page: 10, quote: "Sense resistor connection for coil B. Place sense resistor to GND near"}
+unused_pins:
+  - {pin: CLK, handling: ground, page: 9, quote: "CLK input. Tie to GND using short wire for internal clock"}
+  - {pin: STDBY, handling: ground, page: 10, quote: "100kOhm pulldown. (may be left unconnected)"}
+  - {pin: SPREAD, handling: ground, page: 9, quote: "(may be left unconnected)"}
+  - {pin: INDEX, handling: float, page: 9, quote: "Configurable index output."}
+  - {pin: NC, handling: ground, page: 10, quote: "May be connected to GND for better PCB routing"}
+layout_notes:
+  - {text: "5VOUT capacitor at the pin, its ground straight to the die pad, not shared", page: 79, quote: "with its GND return going directly to the die pad or the nearest", role: decoupling}
+  - {text: "Each sense resistor near the IC with its own vias to the ground plane", page: 79, quote: "with one or more vias to the GND plane for each sense resistor.", role: sense}
+  - {text: "Exposed pad with many vias to the ground plane", page: 10, quote: "Provide as many as", role: thermal-vias}
+  - {text: "VS: electrolytic of 47 uF or more and a ceramic, close to the device", page: 79, quote: "The motor supply pins VS should be decoupled with an electrolytic capacitor", role: [decoupling, input-bulk]}
+reference:
+  source: {document: TMC2209 datasheet Rev. 1.02, figure: Figure 3.1, page: 12}
+  roles:
+    - {role: decoupling, pins: [VS, VCC_IO], value: 100nF, count: 1, page: 12, quote: "100n"}
+    - {role: input-bulk, pins: [VS], value: 100uF, count: 1, page: 12, quote: "A minimum capacity of 100µF near the driver is recommended"}
+    - {role: sense, pins: [BRA, BRB], page: 10, quote: "Place sense resistor to GND near"}
+    - {role: bootstrap, pins: [CPO], to: CPI, value: 22nF, count: 1, page: 9, quote: "Tie to CPO using 22nF 50V capacitor."}
+    - {role: thermal-vias, pins: [EP], page: 10, quote: "possible vias for heat transfer to GND plane."}

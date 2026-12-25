@@ -1,0 +1,31 @@
+# Part card for ABM8G-16.000MHZ-4Y-T3 (cards-comms, stage parts). Pads 1 and 3 are the crystal, 2 and 4 are ground (drawing on page 2, a picture).
+card: 1
+mpn: ABM8G-16.000MHZ-4Y-T3
+manufacturer: Abracon
+family: crystal
+package:
+  name: "3225"
+  pins: 4
+  # body 3.2 x 2.5 x 1.0 mm (page 1); land 1.4 x 1.2, centres 2.2 x 1.7 mm (page 2, as KiCad's 3225 footprint)
+  land: {source: datasheet, page: 2, quote: "OUTLINE DRAWING"}
+datasheet:
+  url: "https://abracon.com/Resonators/abm8g.pdf"
+  sha256: "232c973118b76d246d51789118b3e7fa7ce6252e94e2dfc4ca3999436bd0c788"
+  pages: 2
+  title: "ABM8G ceramic glass sealed SMD crystal, revised 08.13.15"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "b1cc49183fc7afc9c9d0d857c9cf5ac6f401ce2f6e2e39ca043ce9a0bb196b7b", date: 2026-12-25}
+facts:
+  # Order code ABM8G - 16.000MHz - CL blank (standard 10 pF) - temperature blank (-10 to +60 C) - 4 (30 ppm) - Y (30 ppm) - T3
+  frequency: {not_stated: true, page: 1, quote: "Please specify the", note: "16.000 MHz comes from the order code; the series page covers 12 to 50 MHz"}
+  load_capacitance: {value: 10, unit: pF, page: 1, quote: "Load capacita nce (CL) 10 pF", unit_quote: "pF"}
+  esr_max: {value: 80, unit: ohm, page: 1, quote: "80 12.001MHz ~ 20.000MHz", column: "Maximum", unit_quote: "Ω"}
+  # drive level 100 uW maximum (page 1; the row does not verify word by word)
+pins:
+  - {number: "1", name: X1, type: passive}
+  - {number: "2", name: GND, type: ground}
+  - {number: "3", name: X2, type: passive}
+  - {number: "4", name: GND2, type: ground}
+layout_notes: []
+reference: {source: none published, reason: "crystal datasheet without a layout section; see the MCU card"}

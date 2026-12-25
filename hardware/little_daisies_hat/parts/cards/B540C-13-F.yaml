@@ -1,0 +1,25 @@
+# Part card for B540C-13-F (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: B540C-13-F
+manufacturer: Diodes Incorporated
+family: diode
+datasheet:
+  url: 'https://www.diodes.com/assets/Datasheets/B520C-B560C.pdf'
+  sha256: "1fefc73bb16596e01cda57a2b6a4c59e9d2aacecf2f07f7337e0177b97845235"
+  pages: 5
+  title: 'B520C - B560C 5.0A surface-mount Schottky barrier rectifier (DS13012 Rev. 19)'
+status: checked
+checked_by: cards-power
+checked: {by: "cards-power", sha256: "e3687512a6d208bf1e9db79fae35bd48df14a6f4c1fc25f4dd31e7324caeaf9a", date: 2026-12-25}
+package:
+  name: SMC
+  pins: 2
+  land: {source: datasheet, page: 4, quote: "Suggested Pad Layout"}
+facts:
+  vr_max: {value: 40, unit: V, page: 2, quote: "VRWM 20 30 40 50 60 V", column: "B540C", unit_quote: "V"}
+  if_max: {value: 5, unit: A, page: 2, quote: "Average Rectified Output Current IO 5.0 A"}
+  vf: {value: 0.55, unit: V, page: 2, quote: "B520C, B530C, B540C — 0.475 0.55", column: "Max", unit_quote: "V", at: "5 A, 25 degC"}
+  tj_max: {value: 150, unit: degC, page: 2, quote: "Operating Temperature Range TJ -55 to +150 °C"}
+pins:
+  - {number: "1", name: K, type: passive, page: 1, quote: "Polarity: Cathode Band or Cathode Notch"}
+  - {number: "2", name: A, type: passive}

@@ -1,0 +1,342 @@
+# Rows of block stepper for parts.yaml (goes under blocks:). Written by cards-motion.
+stepper:
+- refs:
+  - U13
+  function: stepper driver, STEP/DIR and UART
+  mpn: TMC2209-LA-T
+  manufacturer: Trinamic (Analog Devices)
+  lcsc: C2150710
+  package: VQFN-28
+  footprint: Package_DFN_QFN:VQFN-28-1EP_5x5mm_P0.5mm_EP3.7x3.7mm
+  card: TMC2209-LA-T
+  pins:
+    VS: +12V
+    VCC_IO: +3V3
+    GND: GND
+    EP: GND
+    STEP: STEP
+    DIR: DIR
+    ENN: STEP_EN_N
+    PDN_UART: STEP_PDN
+    DIAG: STEP_DIAG
+    SPREAD: GND
+    MS1_AD0: GND
+    MS2_AD1: GND
+    CLK: GND
+    STDBY: GND
+    VREF: STEP_VREF
+    5VOUT: STEP_5VOUT
+    CPO: STEP_CPO
+    CPI: STEP_CPI
+    VCP: STEP_VCP
+    OA1: STEP_OA1
+    OA2: STEP_OA2
+    OB1: STEP_OB1
+    OB2: STEP_OB2
+    BRA: STEP_BRA
+    BRB: STEP_BRB
+  datasheet: https://www.analog.com/media/en/technical-documentation/data-sheets/tmc2209_datasheet_rev1.09.pdf
+  note: 'UART address 0, 1/8 microstep, StealthChop. Stock footprint without vias: the ThermalVias variant has 0.2 mm drills, T-01 allows none below 0.3
+    mm. Place the pad vias on the board. Card pages are of datasheet Rev. 1.02, LCSC C465949.'
+  origin: chosen
+- refs:
+  - R62
+  function: UART series resistor, Figure 4.1
+  family: resistor
+  value: 1k
+  mpn: 0402WGF1001TCE
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C11702
+  rating:
+    power: 0.0625W
+    voltage_max: 50V
+  source: 'LCSC C11702 catalog: "1kΩ 50V 62.5mW Thick Film Resistor ±1%"'
+  package: '0402'
+  footprint: Resistor_SMD:R_0402_1005Metric
+  pins:
+    '1': STEP_UART
+    '2': STEP_PDN
+  across: 3.3
+  origin: chosen
+- refs:
+  - R90
+  function: UART idle level
+  family: resistor
+  value: 22k
+  mpn: 0402WGF2202TCE
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25768
+  rating:
+    power: 0.0625W
+    voltage_max: 50V
+  source: 'LCSC C25768 catalog: "22kΩ 50V 62.5mW Thick Film Resistor ±1%"'
+  package: '0402'
+  footprint: Resistor_SMD:R_0402_1005Metric
+  pins:
+    '1': +3V3
+    '2': STEP_PDN
+  across: 3.3
+  note: NEW, not in the connection plan. The line must be high when idle (p17); 22 kOhm as Figure 4.2 (p19). With one ESP32 pin for both directions that
+    pin has to be open-drain.
+  origin: chosen
+- refs:
+  - R33
+  function: driver off until the MCU runs
+  family: resistor
+  value: 10k
+  mpn: 0603WAF1002T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25804
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C25804 catalog: "100mW 75V 10k Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': +3V3
+    '2': STEP_EN_N
+  across: 3.3
+  origin: chosen
+- refs:
+  - R35
+  - R36
+  function: coil current sense resistors
+  family: resistor
+  value: 110m
+  mpn: RL1206FR-7W0R11L
+  manufacturer: YAGEO
+  lcsc: C859923
+  rating:
+    power: 0.5W
+  source: 'LCSC C859923 catalog: "110mΩ 500mW Thick Film Resistor ±1%"'
+  package: '1206'
+  footprint: Resistor_SMD:R_1206_3216Metric
+  dissipation: 0.155W
+  origin: chosen
+  note: 'R35 BRA to GND, R36 BRB to GND. The purchase list has RL1206FR-070R11L as 1/2 W; LCSC C327071 gives 250 mW. Trinamic asks 0.5 W (p12, p50). 1.18
+    A RMS: 0.155 W; standstill at a current peak 1.67 A: 0.31 W.'
+- refs:
+  - R37
+  function: VREF divider, upper
+  family: resistor
+  value: 10k
+  mpn: 0603WAF1002T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25804
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C25804 catalog: "100mW 75V 10k Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': +3V3
+    '2': STEP_VREF
+  across: 1.65
+  origin: chosen
+- refs:
+  - R38
+  function: VREF divider, lower
+  family: resistor
+  value: 10k
+  mpn: 0603WAF1002T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25804
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C25804 catalog: "100mW 75V 10k Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': STEP_VREF
+    '2': GND
+  across: 1.66
+  note: 'VREF 1.65 V: 1.17 A RMS with 110 mOhm (p51).'
+  origin: chosen
+- refs:
+  - C26
+  function: VS capacitor, pin 22
+  family: capacitor-ceramic
+  value: 10uF
+  mpn: CL31A106KAHNNNE
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C9807
+  rating:
+    voltage: 25V
+    dielectric: X5R
+  source: 'LCSC C9807 catalog: "10uF 25V X5R ±10%"'
+  package: '1206'
+  footprint: Capacitor_SMD:C_1206_3216Metric
+  pins:
+    '1': +12V
+    '2': GND
+  origin: chosen
+- refs:
+  - C66
+  function: VS capacitor, pin 28
+  family: capacitor-ceramic
+  value: 10uF
+  mpn: CL31A106KAHNNNE
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C9807
+  rating:
+    voltage: 25V
+    dielectric: X5R
+  source: 'LCSC C9807 catalog: "10uF 25V X5R ±10%"'
+  package: '1206'
+  footprint: Capacitor_SMD:C_1206_3216Metric
+  pins:
+    '1': +12V
+    '2': GND
+  origin: chosen
+- refs:
+  - C27
+  function: VS capacitor, pin 22
+  family: capacitor-ceramic
+  value: 100nF
+  mpn: CL10B104KB8NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1591
+  rating:
+    voltage: 50V
+    dielectric: X7R
+  source: 'LCSC C1591 catalog: "100nF 50V X7R ±10%"'
+  package: '0603'
+  footprint: Capacitor_SMD:C_0603_1608Metric
+  pins:
+    '1': +12V
+    '2': GND
+  origin: chosen
+- refs:
+  - C92
+  function: VS capacitor, pin 28
+  family: capacitor-ceramic
+  value: 100nF
+  mpn: CL10B104KB8NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1591
+  rating:
+    voltage: 50V
+    dielectric: X7R
+  source: 'LCSC C1591 catalog: "100nF 50V X7R ±10%"'
+  package: '0603'
+  footprint: Capacitor_SMD:C_0603_1608Metric
+  pins:
+    '1': +12V
+    '2': GND
+  note: NEW, not in the connection plan. Figure 3.1 (p12) draws two 100 nF on VS, and VS is on two sides of the package.
+  origin: chosen
+- refs:
+  - C91
+  function: VS bulk
+  family: capacitor-electrolytic
+  value: 220uF
+  mpn: 35TKV220M8X10.5
+  manufacturer: Rubycon
+  lcsc: C2162971
+  rating:
+    voltage: 35V
+    ripple_current: 0.85A
+  source: 'LCSC C2162971 catalog: "220uF 35V 80mΩ@100kHz 850mA@100kHz 8mm"'
+  package: 8x10.5
+  footprint: Capacitor_SMD:CP_Elec_8x10.5
+  pins:
+    '1': +12V
+    '2': GND
+  note: NEW, not in the connection plan. At least 100 uF near the driver (p12), 47 uF or more electrolytic (p79). C11 counts only if it stands at this driver
+    too.
+  origin: chosen
+- refs:
+  - C28
+  function: VCC_IO capacitor
+  family: capacitor-ceramic
+  value: 100nF
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  rating:
+    voltage: 16V
+    dielectric: X7R
+  source: 'LCSC C1525 catalog: "100nF 16V X7R ±10%"'
+  package: '0402'
+  footprint: Capacitor_SMD:C_0402_1005Metric
+  pins:
+    '1': +3V3
+    '2': GND
+  origin: chosen
+- refs:
+  - C29
+  function: 5VOUT capacitor
+  family: capacitor-ceramic
+  value: 4.7uF
+  mpn: CL10A475KO8NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C19666
+  rating:
+    voltage: 16V
+    dielectric: X5R
+  source: 'LCSC C19666 catalog: "16V 4.7uF X5R ±10%"'
+  package: '0603'
+  footprint: Capacitor_SMD:C_0603_1608Metric
+  pins:
+    '1': STEP_5VOUT
+    '2': GND
+  note: 2.2 to 4.7 uF (p9, p79).
+  origin: chosen
+- refs:
+  - C30
+  function: charge pump reservoir
+  family: capacitor-ceramic
+  value: 100nF
+  mpn: CL10B104KB8NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1591
+  rating:
+    voltage: 50V
+    dielectric: X7R
+  source: 'LCSC C1591 catalog: "100nF 50V X7R ±10%"'
+  package: '0603'
+  footprint: Capacitor_SMD:C_0603_1608Metric
+  pins:
+    '1': STEP_VCP
+    '2': +12V
+  note: 100 nF, 16 V (p9, p12).
+  origin: chosen
+- refs:
+  - C31
+  function: charge pump flying capacitor
+  family: capacitor-ceramic
+  value: 22nF
+  mpn: 0402B223K500NT
+  manufacturer: FH (Guangdong Fenghua)
+  lcsc: C1532
+  rating:
+    voltage: 50V
+    dielectric: X7R
+  source: 'LCSC C1532 catalog: "22nF 50V X7R ±10%"'
+  package: '0402'
+  footprint: Capacitor_SMD:C_0402_1005Metric
+  pins:
+    '1': STEP_CPO
+    '2': STEP_CPI
+  note: 22 nF, 50 V (p9).
+  origin: chosen
+- refs:
+  - J27
+  function: stepper motor connector
+  mpn: B4B-XH-A
+  manufacturer: JST
+  lcsc: C144395
+  package: JST_XH_B4B-XH-A
+  footprint: Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical
+  card: B4B-XH-A
+  pins:
+    '1': STEP_OA1
+    '2': STEP_OA2
+    '3': STEP_OB1
+    '4': STEP_OB2
+  datasheet: https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+  note: Order code B4B-XH-A(LF)(SN). 3 A per contact with AWG 22.
+  origin: chosen

@@ -1,0 +1,28 @@
+# Part card for SMBJ13A (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: SMBJ13A
+manufacturer: Littelfuse
+family: protection
+datasheet:
+  url: 'https://datasheet.lcsc.com/datasheet/pdf/4ab84a227fae39f9eac85241b8264ead.pdf?productCode=C151252'
+  sha256: "d7df155be4b1f612085401e8c946f065e284d65a0e7de22b9225a7b73946e51b"
+  pages: 6
+  title: 'SMBJ series TVS diodes, surface mount, 600 W'
+status: checked
+checked_by: cards-power
+checked: {by: "cards-power", sha256: "cfb0534c51b498516a6712fc918bf3543e81791d12e238e51a9f47af26a494a3", date: 2026-12-25}
+package:
+  name: SMB
+  pins: 2
+  land: {source: datasheet, page: 5, quote: "Solder Pads"}
+facts:
+  vrwm: {value: 13, unit: V, page: 2, quote: "SMBJ13A SMBJ13CA LG BG 13.0 14.40 15.90 1 21.5 28.0 1 0.076 X", column: "Stand off", unit_quote: "(Volts)"}
+  vbr_min: {value: 14.4, unit: V, page: 2, quote: "SMBJ13A SMBJ13CA LG BG 13.0 14.40 15.90 1 21.5 28.0 1 0.076 X", column: "MIN", unit_quote: "(Volts)", at: "1 mA, 25 degC"}
+  vbr_max: {value: 15.9, unit: V, page: 2, quote: "SMBJ13A SMBJ13CA LG BG 13.0 14.40 15.90 1 21.5 28.0 1 0.076 X", column: "MAX", unit_quote: "(Volts)", at: "1 mA, 25 degC"}
+  vclamp: {value: 21.5, unit: V, page: 2, quote: "SMBJ13A SMBJ13CA LG BG 13.0 14.40 15.90 1 21.5 28.0 1 0.076 X", column: "(V)", at: "at 28 A, 10/1000 us"}
+  ipp: {value: 28, unit: A, page: 2, quote: "SMBJ13A SMBJ13CA LG BG 13.0 14.40 15.90 1 21.5 28.0 1 0.076 X", column: "Peak", unit_quote: "(A)", at: "10/1000 us"}
+pins:
+  - {number: "1", name: K, type: passive, page: 5, quote: "a cathode band"}
+  - {number: "2", name: A, type: passive}
+layout_notes: []
+reference: {source: none published, reason: "a diode datasheet without a layout section or evaluation board"}

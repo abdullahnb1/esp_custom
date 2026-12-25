@@ -1,0 +1,324 @@
+# Rows of block esp32 for parts.yaml (goes under blocks:). Written by cards-motion.
+esp32:
+- refs:
+  - U3
+  function: motion MCU module with PCB antenna
+  mpn: ESP32-S3-WROOM-1-N16
+  manufacturer: Espressif Systems
+  lcsc: C2913199
+  package: ESP32-S3-WROOM-1
+  footprint: little_daisies:ESP32-S3-WROOM-1_Via0.3mm
+  card: ESP32-S3-WROOM-1-N16
+  pins:
+    3V3: +3V3
+    GND: GND
+    EPAD: GND
+    EN: ESP_EN
+    IO19: USB_DN
+    IO20: USB_DP
+    IO0: ESP_BOOT
+    IO4: PWMA
+    IO5: AIN1
+    IO6: AIN2
+    IO7: MOTOR_STBY
+    IO15: BIN1
+    IO16: BIN2
+    IO17: PWMB
+    IO18: ESP_LINK_TX
+    IO8: ESP_LINK_RX
+    IO9: STEP
+    IO10: DIR
+    IO11: STEP_EN_N
+    IO12: STEP_UART
+    IO13: STEP_DIAG
+    IO14: SERVO_1
+    IO21: SERVO_2
+    IO47: SERVO_3
+    IO48: SERVO_4
+    IO39: EXT_CS
+    IO40: EXT_SCK
+    IO41: EXT_MISO
+    IO42: EXT_MOSI
+    IO37: TTL_TX
+    IO38: TTL_RX
+    IO1: PWR_FAIL_N
+    TXD0: ESP_TXD0
+    RXD0: ESP_RXD0
+  datasheet: https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+  alternates:
+  - ESP32-S3-WROOM-1-N8 (8 MB flash, same pins)
+  note: ROMER stock. The stock footprint RF_Module:ESP32-S3-WROOM-1 matches the lands but has 0.2 mm thermal vias; T-01 allows no drill below 0.3 mm, so
+    a project copy with 0.3 mm vias. IO2, IO3, IO35, IO36, IO45, IO46 open; IO45 must never be pulled high.
+  origin: chosen
+- refs:
+  - C7
+  function: module decoupling
+  family: capacitor-ceramic
+  value: 100nF
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  rating:
+    voltage: 16V
+    dielectric: X7R
+  source: 'LCSC C1525 catalog: "100nF 16V X7R ±10%"'
+  package: '0402'
+  footprint: Capacitor_SMD:C_0402_1005Metric
+  pins:
+    '1': +3V3
+    '2': GND
+  origin: chosen
+- refs:
+  - C8
+  function: module bulk
+  family: capacitor-ceramic
+  value: 10uF
+  mpn: CL21B106KPQNNNE
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C32635
+  rating:
+    voltage: 10V
+    dielectric: X7R
+  source: 'LCSC C32635 catalog: "10V 10uF X7R ±10%"'
+  package: 0805
+  footprint: Capacitor_SMD:C_0805_2012Metric
+  pins:
+    '1': +3V3
+    '2': GND
+  note: ROMER part; it is a 10 V part, not 16 V as the plan says; fine at 3.3 V.
+  origin: chosen
+- refs:
+  - C13
+  function: module bulk, Figure 9-1 C1
+  family: capacitor-ceramic
+  value: 22uF
+  mpn: CL21A226MAQNNNE
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C45783
+  rating:
+    voltage: 25V
+    dielectric: X5R
+  source: 'LCSC C45783 catalog: "22uF 25V X5R ±20%"'
+  package: 0805
+  footprint: Capacitor_SMD:C_0805_2012Metric
+  pins:
+    '1': +3V3
+    '2': GND
+  origin: chosen
+- refs:
+  - R4
+  function: EN pull-up of the RC delay
+  family: resistor
+  value: 10k
+  mpn: 0603WAF1002T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25804
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C25804 catalog: "100mW 75V 10k Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': +3V3
+    '2': ESP_EN
+  across: 3.3
+  origin: chosen
+- refs:
+  - C5
+  function: EN delay capacitor
+  family: capacitor-ceramic
+  value: 1uF
+  mpn: CL05A105KA5NQNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C52923
+  rating:
+    voltage: 25V
+    dielectric: X5R
+  source: 'LCSC C52923 catalog: "1uF 25V X5R ±10%"'
+  package: '0402'
+  footprint: Capacitor_SMD:C_0402_1005Metric
+  pins:
+    '1': ESP_EN
+    '2': GND
+  note: 'R4 x C5 = 10 ms: EN reaches 0.75 x VDD after 14 ms (datasheet p41, p28).'
+  origin: chosen
+- refs:
+  - SW1
+  function: reset button
+  mpn: PTS810SJS250SMTRLFS
+  manufacturer: C&K
+  lcsc: C221897
+  package: PTS810
+  footprint: Button_Switch_SMD:SW_SPST_PTS810
+  card: PTS810SJS250SMTRLFS
+  pins:
+    '1': ESP_EN_SW
+    '2': GND
+  alternates:
+  - PTS810SJK250SMTRLFS (260 gf, C221896)
+  - PTS810SJM250SMTRLFS (160 gf, C116501)
+  note: ROMER stock as PTS810-SJS-250. KiCad pad 1 = terminals 1 and 2, pad 2 = terminals 3 and 4.
+  origin: chosen
+- refs:
+  - R5
+  function: limits the discharge of C5 through SW1
+  family: resistor
+  value: '100'
+  mpn: 0603WAF1000T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C22775
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C22775 catalog: "100mW 100Ω 75V Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': ESP_EN
+    '2': ESP_EN_SW
+  dissipation: 0.2mW
+  note: 33 mA peak from C5, switch rated 50 mA; steady 0.33 mA while pressed.
+  origin: chosen
+- refs:
+  - R6
+  function: IO0 strap pull-up
+  family: resistor
+  value: 10k
+  mpn: 0603WAF1002T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25804
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C25804 catalog: "100mW 75V 10k Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': +3V3
+    '2': ESP_BOOT
+  across: 3.3
+  origin: chosen
+- refs:
+  - SW2
+  function: boot button
+  mpn: PTS810SJS250SMTRLFS
+  manufacturer: C&K
+  lcsc: C221897
+  package: PTS810
+  footprint: Button_Switch_SMD:SW_SPST_PTS810
+  card: PTS810SJS250SMTRLFS
+  pins:
+    '1': ESP_BOOT_SW
+    '2': GND
+  alternates:
+  - PTS810SJK250SMTRLFS (260 gf, C221896)
+  - PTS810SJM250SMTRLFS (160 gf, C116501)
+  note: ROMER stock as PTS810-SJS-250. KiCad pad 1 = terminals 1 and 2, pad 2 = terminals 3 and 4.
+  origin: chosen
+- refs:
+  - R10
+  function: limits the discharge of C9 through SW2
+  family: resistor
+  value: '100'
+  mpn: 0603WAF1000T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C22775
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C22775 catalog: "100mW 100Ω 75V Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': ESP_BOOT
+    '2': ESP_BOOT_SW
+  dissipation: 0.2mW
+  origin: chosen
+- refs:
+  - C9
+  function: 'boot button debounce (advice: do not fit)'
+  family: capacitor-ceramic
+  value: 100nF
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  rating:
+    voltage: 16V
+    dielectric: X7R
+  source: 'LCSC C1525 catalog: "100nF 16V X7R ±10%"'
+  package: '0402'
+  footprint: Capacitor_SMD:C_0402_1005Metric
+  pins:
+    '1': ESP_BOOT
+    '2': GND
+  note: 'Espressif: no high-value capacitor at GPIO0 (HDG 1.3.9). With R6 it is 1 ms against the 14 ms of EN, so it boots, but it brings nothing: mark DNP.'
+  origin: chosen
+- refs:
+  - Q2
+  function: reset by the Pi, high = reset
+  mpn: BSS138
+  manufacturer: Jiangsu Changjing (CJ)
+  package: SOT-23
+  footprint: Package_TO_SOT_SMD:SOT-23
+  card: BSS138
+  pins:
+    D: ESP_EN
+    G: ESP_RST_G
+    S: GND
+  current: 1mA
+  origin: chosen
+  note: Same part and card as the other BSS138 of the board (another block writes the card).
+- refs:
+  - R7
+  function: gate series resistor
+  family: resistor
+  value: 1k
+  mpn: 0402WGF1001TCE
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C11702
+  rating:
+    power: 0.0625W
+    voltage_max: 50V
+  source: 'LCSC C11702 catalog: "1kΩ 50V 62.5mW Thick Film Resistor ±1%"'
+  package: '0402'
+  footprint: Resistor_SMD:R_0402_1005Metric
+  pins:
+    '1': ESP_RST_REQ
+    '2': ESP_RST_G
+  across: 3.3
+  origin: chosen
+- refs:
+  - R61
+  function: gate pull-down
+  family: resistor
+  value: 10k
+  mpn: 0603WAF1002T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25804
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C25804 catalog: "100mW 75V 10k Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': ESP_RST_G
+    '2': GND
+  across: 3.3
+  note: Holds the gate at 0.55 V against the 50 kOhm default pull-up of Pi GPIO4; BSS138 VGS(th) minimum 0.8 V.
+  origin: chosen
+- refs:
+  - TP7
+  function: test point ESP_TXD0
+  kind: mechanical
+  footprint: TestPoint:TestPoint_Pad_D1.0mm
+  pins:
+    '1': ESP_TXD0
+- refs:
+  - TP8
+  function: test point ESP_RXD0
+  kind: mechanical
+  footprint: TestPoint:TestPoint_Pad_D1.0mm
+  pins:
+    '1': ESP_RXD0

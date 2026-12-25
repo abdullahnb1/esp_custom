@@ -1,0 +1,172 @@
+# Rows of block dc_motors for parts.yaml (goes under blocks:). Written by cards-motion.
+dc_motors:
+- refs:
+  - U6
+  function: dual DC motor driver
+  mpn: TB6612FNG
+  manufacturer: Toshiba
+  lcsc: C141517
+  package: SSOP-24
+  footprint: Package_SO:SSOP-24_5.3x8.2mm_P0.65mm
+  card: TB6612FNG
+  pins:
+    VM1: +12V
+    VM2: +12V
+    VM3: +12V
+    VCC: +3V3
+    GND: GND
+    PGND1: GND
+    PGND2: GND
+    PWMA: PWMA
+    AIN1: AIN1
+    AIN2: AIN2
+    BIN1: BIN1
+    BIN2: BIN2
+    PWMB: PWMB
+    STBY: MOTOR_STBY
+    AO1: DC_A_P
+    AO2: DC_A_N
+    BO1: DC_B_P
+    BO2: DC_B_N
+  datasheet: https://toshiba.semicon-storage.com/info/TB6612FNG_datasheet_en_20141001.pdf?did=10660
+  note: Order code TB6612FNG,C,8,EL. VM 13.5 V recommended, 15 V absolute, against 12.6 V. Both channels at 1.0 A continuous exceed the package power at
+    45 degC.
+  origin: chosen
+- refs:
+  - J15
+  function: motor A connector
+  mpn: KF128-2.54-2P
+  manufacturer: Cixi Kefa Elec
+  lcsc: C474920
+  package: TerminalBlock_Phoenix
+  footprint: TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal
+  card: KF128-2.54-2P
+  pins:
+    '1': DC_A_P
+    '2': DC_A_N
+  note: Card and footprint belong to block power_in (J16); keep the two rows alike.
+  origin: chosen
+- refs:
+  - J10
+  function: motor B
+  mpn: KF128-2.54-2P
+  manufacturer: Cixi Kefa Elec
+  lcsc: C474920
+  package: TerminalBlock_Phoenix
+  footprint: TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal
+  card: KF128-2.54-2P
+  pins:
+    '1': DC_B_P
+    '2': DC_B_N
+  note: Card and footprint belong to block power_in (J16); keep the two rows alike.
+  origin: chosen
+- refs:
+  - C11
+  function: motor supply bulk
+  family: capacitor-electrolytic
+  value: 220uF
+  mpn: 35TKV220M8X10.5
+  manufacturer: Rubycon
+  lcsc: C2162971
+  rating:
+    voltage: 35V
+    ripple_current: 0.85A
+  source: 'LCSC C2162971 catalog: "220uF 35V 80mΩ@100kHz 850mA@100kHz 8mm"'
+  package: 8x10.5
+  footprint: Capacitor_SMD:CP_Elec_8x10.5
+  pins:
+    '1': +12V
+    '2': GND
+  origin: chosen
+- refs:
+  - C65
+  function: VM capacitor (Toshiba C1)
+  family: capacitor-ceramic
+  value: 10uF
+  mpn: CL31A106KAHNNNE
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C9807
+  rating:
+    voltage: 25V
+    dielectric: X5R
+  source: 'LCSC C9807 catalog: "10uF 25V X5R ±10%"'
+  package: '1206'
+  footprint: Capacitor_SMD:C_1206_3216Metric
+  pins:
+    '1': +12V
+    '2': GND
+  origin: chosen
+- refs:
+  - C12
+  function: VM capacitor (Toshiba C2)
+  family: capacitor-ceramic
+  value: 100nF
+  mpn: CL10B104KB8NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1591
+  rating:
+    voltage: 50V
+    dielectric: X7R
+  source: 'LCSC C1591 catalog: "100nF 50V X7R ±10%"'
+  package: '0603'
+  footprint: Capacitor_SMD:C_0603_1608Metric
+  pins:
+    '1': +12V
+    '2': GND
+  origin: chosen
+- refs:
+  - C10
+  function: VCC capacitor (Toshiba C4)
+  family: capacitor-ceramic
+  value: 100nF
+  mpn: CL05B104KO5NNNC
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C1525
+  rating:
+    voltage: 16V
+    dielectric: X7R
+  source: 'LCSC C1525 catalog: "100nF 16V X7R ±10%"'
+  package: '0402'
+  footprint: Capacitor_SMD:C_0402_1005Metric
+  pins:
+    '1': +3V3
+    '2': GND
+  origin: chosen
+- refs:
+  - C90
+  function: VCC capacitor (Toshiba C3)
+  family: capacitor-ceramic
+  value: 10uF
+  mpn: CL21B106KPQNNNE
+  manufacturer: Samsung Electro-Mechanics
+  lcsc: C32635
+  rating:
+    voltage: 10V
+    dielectric: X7R
+  source: 'LCSC C32635 catalog: "10V 10uF X7R ±10%"'
+  package: 0805
+  footprint: Capacitor_SMD:C_0805_2012Metric
+  pins:
+    '1': +3V3
+    '2': GND
+  note: NEW, not in the connection plan. The application circuit (p7) has 10 uF and 0.1 uF at VCC.
+  origin: chosen
+- refs:
+  - R11
+  function: driver off until the MCU runs
+  family: resistor
+  value: 10k
+  mpn: 0603WAF1002T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C25804
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C25804 catalog: "100mW 75V 10k Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': MOTOR_STBY
+    '2': GND
+  across: 3.3
+  origin: chosen

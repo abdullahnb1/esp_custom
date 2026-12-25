@@ -1,0 +1,91 @@
+ext_i2c:
+  - refs: [SW4]
+    function: external I2C voltage selector
+    mpn: PCM12SMTR
+    manufacturer: "C&K"
+    package: PCM12
+    footprint: Button_Switch_SMD:SW_SPDT_PCM12
+    card: "PCM12SMTR"
+    pins: {"1": +3V3_SENS, "2": V_I2C, "3": +5V}
+    origin: chosen
+    lcsc: C221841
+    across: 5
+    note: "position 1 joins 1-2 (3.3 V), position 2 joins 2-3 (5 V). At most 0.3 A. Set only with the board and the module unpowered"
+  - refs: [U18]
+    function: I2C level shifter
+    mpn: TXS0102DCUR
+    manufacturer: Texas Instruments
+    package: VSSOP-8
+    footprint: Package_SO:VSSOP-8_2.3x2mm_P0.5mm
+    card: "TXS0102DCUR"
+    pins: {"1": EXT_SCL, "2": GND, "3": +3V3_SENS, "4": SCL, "5": SDA, "6": I2C_OE, "7": V_I2C, "8": EXT_SDA}
+    origin: chosen
+  - refs: [C48]
+    function: VCCA decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3_SENS, "2": GND}
+    origin: chosen
+  - refs: [C59]
+    function: VCCB decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": V_I2C, "2": GND}
+    origin: chosen
+  - refs: [R59]
+    function: OE pull-up to VCCA
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +3V3_SENS, "2": I2C_OE}
+    origin: chosen
+  - refs: [R22]
+    function: external SDA pull-up
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": V_I2C, "2": EXT_SDA}
+    origin: chosen
+    note: "CHANGED from 2k: in parallel with the internal 10 k; keeps the total sink current near 3 mA at 5 V"
+  - refs: [R23]
+    function: external SCL pull-up
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": V_I2C, "2": EXT_SCL}
+    origin: chosen
+    note: "CHANGED from 2k: in parallel with the internal 10 k; keeps the total sink current near 3 mA at 5 V"
+  - refs: [J14]
+    function: external I2C socket
+    mpn: SSW-104-01-T-S
+    manufacturer: Samtec
+    package: PinSocket_1x04
+    footprint: Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical
+    card: "SSW-104-01-T-S"
+    pins: {"1": GND, "2": V_I2C, "3": EXT_SCL, "4": EXT_SDA}
+    origin: chosen
+    note: "any 1x04 2.54 mm socket strip fits"

@@ -1,0 +1,29 @@
+# Part card for BSS138 (format: kb/SCHEMA.md, "Part card"). JSCJ datasheet; the onsemi part of the same number has the same 0.8 to 1.5 V threshold, Diodes Inc. starts at 0.5 V.
+card: 1
+mpn: "BSS138"
+manufacturer: JSCJ (Jiangsu Changjiang)
+family: mosfet
+package: 
+  name: SOT-23
+  pins: 3
+datasheet: {url: 'https://datasheet.lcsc.com/datasheet/pdf/1535116261734d1ab70689525ce5ad35.pdf?productCode=C78284', sha256: "0c1c1f76b4802dda29133e539035d31e8415206ecd168231aec97ebee64107b3",
+  pages: 5, title: 'BSS138 N-Channel 50-V(D-S) MOSFET'}
+status: checked
+checked_by: cards-sense
+checked: {by: "cards-sense", sha256: "67111c765ae13c51be0fcc2c296f8b07ca31299bd937bec6a41f8d2076d4d1dc", date: 2026-12-25}
+facts:
+  vds_max: {value: 50, unit: V, page: 1, quote: "Drain-Source Voltage VDS 50", unit_quote: V, column: Value}
+  vgs_max: {value: 20, unit: V, page: 2, quote: "VDS =0V, VGS =±20V", note: "leakage test condition; page 1 gives the absolute maximum as the same +-20 V"}
+  id_max: {value: 0.22, unit: A, page: 1, quote: "Continuous Drain Current ID 0.22 A"}
+  rds_on: {value: 6, unit: ohm, page: 1, quote: "6Ω@4.5V", at: "VGS = 4.5 V, maximum; nothing stated at 3.3 V"}
+  vgs_th_min: {value: 0.80, unit: V, page: 2, quote: "VDS =VGS, ID =1mA 0.80 1.50 V", column: Min, unit_quote: V}
+  vgs_th_max: {value: 1.50, unit: V, page: 2, quote: "VDS =VGS, ID =1mA 0.80 1.50 V", column: Max}
+  tj_operating: {value: "150", unit: text, page: 1, quote: "Operating Temperature Tj 150", note: "degC"}
+pins:
+  - {number: "1", name: G, type: input}
+  - {number: "2", name: S, type: passive}
+  - {number: "3", name: D, type: passive}
+decoupling: []
+pullups: []
+layout_notes: []
+reference: {source: none published, reason: "a small-signal transistor; the datasheet has no layout section"}

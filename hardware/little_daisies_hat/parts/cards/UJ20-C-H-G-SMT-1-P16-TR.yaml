@@ -1,0 +1,45 @@
+# Part card for UJ20-C-H-G-SMT-1-P16-TR (Same Sky, formerly CUI Devices), from its datasheet of 2024-09-12.
+# USB 2.0 Type-C receptacle, 16 contacts on 12 lands. The current rating is for all power pins together.
+# Land pattern (p3) equals KiCad USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal within 0.01 mm.
+card: 1
+mpn: UJ20-C-H-G-SMT-1-P16-TR
+manufacturer: Same Sky
+family: connector
+package: {name: USB_C_Receptacle_GCT_USB4105, pins: 16, land: {source: datasheet, page: 3, quote: "Recommended PCB Layout"}}   # the four shell stakes (SH) not counted
+datasheet: {url: 'https://www.sameskydevices.com/product/resource/uj20-c-h-g-smt-1-p16-tr.pdf', sha256: "5f54fe5b074f109a48558b6f5c78e5f75017582750dcec9b3cfb345dd46a9834",
+  pages: 5, title: 'UJ20-C-H-G-SMT-1-P16-TR USB receptacle'}
+status: checked
+checked_by: cards-motion
+checked: {by: "cards-motion", sha256: "e52acb33287f15229c0ad3fd693cf9f8a608482fb8a538f300370b94e7c5fbed", date: 2026-12-25}
+facts:
+  current_max: {value: 5.0, unit: A, page: 1, quote: "power pins collectively (A1, A4, A9, A12, B1, B4, B9, B12) 5.0", column: "max", unit_quote: "A", at: "all power pins together"}
+  cc_current_max: {value: 1.25, unit: A, page: 1, quote: "VCONN pins individually (A5, B5) 1.25", column: "max", unit_quote: "A"}
+  signal_current_max: {value: 0.25, unit: A, page: 1, quote: "all other signal pins individually 0.25", column: "max", unit_quote: "A"}
+  voltage_max: {value: 48, unit: V, page: 1, quote: "rated input voltage 48 Vdc", column: "max", unit_quote: "V"}
+  t_op_max: {value: 85, unit: degC, page: 1, quote: "operating temperature -25 85", column: "max", unit_quote: "°C"}
+  pcb_thickness: {value: "0.80 mm", unit: text, page: 3, quote: "PCB thickness: 0.80 mm", note: "mm; the drawing's board. The board here is 1.6 mm: the shell stakes do not come through"}
+pins:
+  - {number: "A1", name: GND, type: ground}
+  - {number: "A12", name: GND, type: ground}
+  - {number: "B1", name: GND, type: ground}
+  - {number: "B12", name: GND, type: ground}
+  - {number: "A4", name: VBUS, type: power-in, max: voltage_max, current_max: current_max}
+  - {number: "A9", name: VBUS, type: power-in, max: voltage_max, current_max: current_max}
+  - {number: "B4", name: VBUS, type: power-in, max: voltage_max, current_max: current_max}
+  - {number: "B9", name: VBUS, type: power-in, max: voltage_max, current_max: current_max}
+  - {number: "A5", name: CC1, type: bidir}
+  - {number: "B5", name: CC2, type: bidir}
+  - {number: "A6", name: DP1, type: bidir}
+  - {number: "B6", name: DP2, type: bidir}
+  - {number: "A7", name: DN1, type: bidir}
+  - {number: "B7", name: DN2, type: bidir}
+  - {number: "A8", name: SBU1, type: bidir}
+  - {number: "B8", name: SBU2, type: bidir}
+  - {number: "SH", name: SHIELD, type: passive}
+decoupling: []
+unused_pins: []
+layout_notes:
+  - {text: "Land pattern for a 0.80 mm board; on 1.6 mm the stakes end inside the hole and need paste from the top", page: 3, quote: "PCB thickness: 0.80 mm", by_eye: "solder fill of the shell slots is an assembly check"}
+reference:
+  source: none published
+  reason: the datasheet has a land pattern and no circuit around the connector

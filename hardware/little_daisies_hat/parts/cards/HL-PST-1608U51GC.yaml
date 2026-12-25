@@ -1,0 +1,22 @@
+# Part card for HL-PST-1608U51GC (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+card: 1
+mpn: HL-PST-1608U51GC
+manufacturer: Honglitronic
+family: led
+datasheet:
+  url: 'https://www.tme.eu/Document/cd9e872996f101c767fbdfd91ea0737e/HL-PST-1608U51GC.pdf'
+  sha256: "9add73fa75ce0e3c9f64d86626818cef472c8cfd6198a818501149a87700d095"
+  pages: 9
+  title: 'HL-PST-1608U51GC green 0603 LED (B-10-C-0168 B/5)'
+status: checked
+checked_by: cards-power
+checked: {by: "cards-power", sha256: "a9dba445815dace057108417b8b2844ea61da5210126a545fbc40837b5c4cfb5", date: 2026-12-25}
+package: {name: "0603", pins: 2, land: {source: datasheet, page: 2, quote: "Recommended Soldering Pattern"}}
+facts:
+  if_max: {value: 20, unit: mA, page: 3, quote: "IF 20 mA"}
+  vf: {value: 3.1, unit: V, page: 3, quote: "VF 2.5 -- 3.1 V IF=10mA", column: "Max.", at: "10 mA, maximum"}
+  vr_max: {value: 5, unit: V, page: 3, quote: "VR 5 V"}
+# Page 2 draws the symbol with terminal 1 = cathode, 2 = anode: the numbering of KiCad's LED footprint.
+pins:
+  - {number: "1", name: K, type: passive}
+  - {number: "2", name: A, type: passive}

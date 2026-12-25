@@ -1,0 +1,92 @@
+# Block status_leds (cards-ui). D13 is a Schottky in place of the 1N4148W: same pads, legal LED supply.
+status_leds:
+  - refs: [D13]
+    function: drop from +5V to the LED supply
+    mpn: B5819W
+    manufacturer: Jiangsu Changjiang (JCET/CJ)
+    lcsc: C8598
+    package: SOD-123
+    footprint: Diode_SMD:D_SOD-123
+    card: B5819W
+    pins: {"1": LED_VDD, "2": +5V}
+    current: 0.147
+    reverse: 0
+    origin: chosen
+    note: "was 1N4148W: LED_VDD down to 3.35 V at full white, below the 3.7 V minimum. Current: 4 LEDs x (3 x 12 mA + 0.6 mA)"
+  - refs: [C73]
+    function: LED supply bulk
+    family: capacitor-ceramic
+    value: 10uF
+    mpn: CL21A106KOQNNNE
+    manufacturer: Samsung
+    lcsc: C1713
+    rating: {voltage: 16, dielectric: X5R}
+    source: 'LCSC C1713 catalogue: "CL21A106KOQNNNE 16V 10uF X5R"'
+    package: "0805"
+    footprint: Capacitor_SMD:C_0805_2012Metric
+    pins: {"1": LED_VDD, "2": GND}
+    origin: chosen
+  - refs: [C47, C74, C75, C76]
+    function: one per LED
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    lcsc: C1525
+    rating: {voltage: 16, dielectric: X7R}
+    source: 'LCSC C1525 catalogue: "CL05B104KO5NNNC 16V 100nF X7R"'
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": LED_VDD, "2": GND}
+    origin: chosen
+  - refs: [R48]
+    function: series resistor of the first data line
+    family: resistor
+    value: "330"
+    mpn: 0603WAF3300T5E
+    manufacturer: Uniroyal
+    lcsc: C23138
+    rating: {power: 0.1}
+    source: 'LCSC C23138 catalogue: "0603WAF3300T5E 100mW 1 %"'
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": LED_DATA, "2": LED_D0}
+    across: 0.1
+    origin: chosen
+  - refs: [D3]
+    function: status LED 1
+    mpn: WS2812B-2020
+    manufacturer: Worldsemi
+    package: WS2812B-2020
+    footprint: LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm
+    card: WS2812B-2020
+    pins: {"1": LED_D1, "2": GND, "3": LED_D0, "4": LED_VDD}
+    origin: chosen
+  - refs: [D4]
+    function: status LED 2
+    mpn: WS2812B-2020
+    manufacturer: Worldsemi
+    package: WS2812B-2020
+    footprint: LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm
+    card: WS2812B-2020
+    pins: {"1": LED_D2, "2": GND, "3": LED_D1, "4": LED_VDD}
+    origin: chosen
+  - refs: [D5]
+    function: status LED 3
+    mpn: WS2812B-2020
+    manufacturer: Worldsemi
+    package: WS2812B-2020
+    footprint: LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm
+    card: WS2812B-2020
+    pins: {"1": LED_D3, "2": GND, "3": LED_D2, "4": LED_VDD}
+    origin: chosen
+  - refs: [D6]
+    function: status LED 4
+    mpn: WS2812B-2020
+    manufacturer: Worldsemi
+    package: WS2812B-2020
+    footprint: LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm
+    card: WS2812B-2020
+    pins: {"2": GND, "3": LED_D3, "4": LED_VDD}
+    origin: chosen
+    note: "DOUT (pin 1) is left open: no-connect flag"

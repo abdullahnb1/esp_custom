@@ -1,0 +1,172 @@
+# Rows of block servos for parts.yaml (goes under blocks:). Written by cards-motion.
+servos:
+- refs:
+  - J2
+  function: 'servo 1 header: GND, +5V, PWM'
+  mpn: TSW-103-07-G-S
+  manufacturer: Samtec
+  lcsc: C3335811
+  package: PinHeader_1x03
+  footprint: Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+  card: TSW-103-07-G-S
+  pins:
+    '1': GND
+    '2': +5V
+    '3': SERVO_1_OUT
+  datasheet: https://suddendocs.samtec.com/catalog_english/tsw_th.pdf
+  alternates:
+  - any 1x03 2.54 mm header rated 3 A (PZ254V-11-03P, C2937625)
+  current: 2.0
+  note: 2 A is the whole servo budget of E-03 on one header, the worst case.
+  origin: chosen
+- refs:
+  - J4
+  function: 'servo 2 header: GND, +5V, PWM'
+  mpn: TSW-103-07-G-S
+  manufacturer: Samtec
+  lcsc: C3335811
+  package: PinHeader_1x03
+  footprint: Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+  card: TSW-103-07-G-S
+  pins:
+    '1': GND
+    '2': +5V
+    '3': SERVO_2_OUT
+  datasheet: https://suddendocs.samtec.com/catalog_english/tsw_th.pdf
+  alternates:
+  - any 1x03 2.54 mm header rated 3 A (PZ254V-11-03P, C2937625)
+  current: 2.0
+  note: 2 A is the whole servo budget of E-03 on one header, the worst case.
+  origin: chosen
+- refs:
+  - J5
+  function: 'servo 3 header: GND, +5V, PWM'
+  mpn: TSW-103-07-G-S
+  manufacturer: Samtec
+  lcsc: C3335811
+  package: PinHeader_1x03
+  footprint: Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+  card: TSW-103-07-G-S
+  pins:
+    '1': GND
+    '2': +5V
+    '3': SERVO_3_OUT
+  datasheet: https://suddendocs.samtec.com/catalog_english/tsw_th.pdf
+  alternates:
+  - any 1x03 2.54 mm header rated 3 A (PZ254V-11-03P, C2937625)
+  current: 2.0
+  note: 2 A is the whole servo budget of E-03 on one header, the worst case.
+  origin: chosen
+- refs:
+  - J3
+  function: 'servo 4 header: GND, +5V, PWM'
+  mpn: TSW-103-07-G-S
+  manufacturer: Samtec
+  lcsc: C3335811
+  package: PinHeader_1x03
+  footprint: Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
+  card: TSW-103-07-G-S
+  pins:
+    '1': GND
+    '2': +5V
+    '3': SERVO_4_OUT
+  datasheet: https://suddendocs.samtec.com/catalog_english/tsw_th.pdf
+  alternates:
+  - any 1x03 2.54 mm header rated 3 A (PZ254V-11-03P, C2937625)
+  current: 2.0
+  note: 2 A is the whole servo budget of E-03 on one header, the worst case.
+  origin: chosen
+- refs:
+  - R63
+  function: servo 1 signal series resistor
+  family: resistor
+  value: '330'
+  mpn: 0603WAF3300T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23138
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C23138 catalog: "100mW 330Ω 75V Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': SERVO_1
+    '2': SERVO_1_OUT
+  across: 3.3
+  origin: chosen
+- refs:
+  - R64
+  function: servo 2 signal series resistor
+  family: resistor
+  value: '330'
+  mpn: 0603WAF3300T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23138
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C23138 catalog: "100mW 330Ω 75V Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': SERVO_2
+    '2': SERVO_2_OUT
+  across: 3.3
+  origin: chosen
+- refs:
+  - R65
+  function: servo 3 signal series resistor
+  family: resistor
+  value: '330'
+  mpn: 0603WAF3300T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23138
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C23138 catalog: "100mW 330Ω 75V Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': SERVO_3
+    '2': SERVO_3_OUT
+  across: 3.3
+  origin: chosen
+- refs:
+  - R66
+  function: servo 4 signal series resistor
+  family: resistor
+  value: '330'
+  mpn: 0603WAF3300T5E
+  manufacturer: UNI-ROYAL(Uniroyal Elec)
+  lcsc: C23138
+  rating:
+    power: 0.1W
+    voltage_max: 75V
+  source: 'LCSC C23138 catalog: "100mW 330Ω 75V Thick Film Resistor ±1%"'
+  package: '0603'
+  footprint: Resistor_SMD:R_0603_1608Metric
+  pins:
+    '1': SERVO_4
+    '2': SERVO_4_OUT
+  across: 3.3
+  origin: chosen
+- refs:
+  - C64
+  function: servo start current
+  family: capacitor-electrolytic
+  value: 220uF
+  mpn: 35TKV220M8X10.5
+  manufacturer: Rubycon
+  lcsc: C2162971
+  rating:
+    voltage: 35V
+    ripple_current: 0.85A
+  source: 'LCSC C2162971 catalog: "220uF 35V 80mΩ@100kHz 850mA@100kHz 8mm"'
+  package: 8x10.5
+  footprint: Capacitor_SMD:CP_Elec_8x10.5
+  pins:
+    '1': +5V
+    '2': GND
+  origin: chosen

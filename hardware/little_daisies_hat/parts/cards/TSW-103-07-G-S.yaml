@@ -1,0 +1,22 @@
+# Part card for TSW-103-07-G-S (Samtec, 1x03 pin header, 2.54 mm, 0.64 mm square post), from the TSW catalogue page.
+# The current is the lowest of the mating parts (SNT, 2 positions powered); the voltage the lowest of the DC ratings (CES).
+card: 1
+mpn: TSW-103-07-G-S
+manufacturer: Samtec
+family: connector
+package: {name: PinHeader_1x03, pins: 3, pitch: {value: 2.54, unit: mm, page: 1, quote: "(2.54 mm) .100\" PITCH"}}
+datasheet: {url: 'https://suddendocs.samtec.com/catalog_english/tsw_th.pdf', sha256: "3a5770b11668f4e5a11ba9ceeb4817a23f467b8507e3592f55fb6bd8f96e71bc",
+  pages: 2, title: 'TSW/HTSW series .025" SQ post header'}
+status: checked
+checked_by: cards-motion
+checked: {by: "cards-motion", sha256: "fc6e9c9956872e2de2348c56aba0a87c44026fd37fadd6bc16fc2e94392c6390", date: 2026-12-25}
+facts:
+  current_max: {value: 4.3, unit: A, page: 1, quote: "4.3 A", at: "per pin, 2 positions powered, mated with SNT; 5.7 A with SSW"}
+  voltage_max: {value: 566, unit: V, page: 1, quote: "566 VDC", unit_quote: "V", at: "DC, mated with CES"}
+pins:
+  - {number: "1", name: "1", type: passive, current_max: current_max}
+  - {number: "2", name: "2", type: passive, current_max: current_max}
+  - {number: "3", name: "3", type: passive, current_max: current_max}
+decoupling: []
+unused_pins: []
+layout_notes: []

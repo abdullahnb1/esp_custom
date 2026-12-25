@@ -1,0 +1,153 @@
+analog:
+  - refs: [J6]
+    function: analog input 1
+    family: connector
+    mpn: SSW-103-01-T-S
+    manufacturer: Samtec
+    rating: {current_max: 4.7, voltage_max: 465}
+    source: 'Samtec SSW/SSQ catalogue page 1: "(SSW/TSM) = 4.7 A per pin", "465 VAC/655 VDC"'
+    package: PinSocket_1x03
+    footprint: Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical
+    pins: {"1": +3V3, "2": GND, "3": ADC_1_IN}
+    origin: chosen
+    note: "any 1x3 2.54 mm socket fits"
+  - refs: [J7]
+    function: analog input 2
+    family: connector
+    mpn: SSW-103-01-T-S
+    manufacturer: Samtec
+    rating: {current_max: 4.7, voltage_max: 465}
+    source: 'Samtec SSW/SSQ catalogue page 1: "(SSW/TSM) = 4.7 A per pin", "465 VAC/655 VDC"'
+    package: PinSocket_1x03
+    footprint: Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical
+    pins: {"1": +3V3, "2": GND, "3": ADC_2_IN}
+    origin: chosen
+    note: "any 1x3 2.54 mm socket fits"
+  - refs: [J8]
+    function: PWM-DAC output 1
+    family: connector
+    mpn: SSW-103-01-T-S
+    manufacturer: Samtec
+    rating: {current_max: 4.7, voltage_max: 465}
+    source: 'Samtec SSW/SSQ catalogue page 1: "(SSW/TSM) = 4.7 A per pin", "465 VAC/655 VDC"'
+    package: PinSocket_1x03
+    footprint: Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical
+    pins: {"1": +3V3, "2": GND, "3": DAC_1_OUT}
+    origin: chosen
+    note: "any 1x3 2.54 mm socket fits"
+  - refs: [J9]
+    function: PWM-DAC output 2
+    family: connector
+    mpn: SSW-103-01-T-S
+    manufacturer: Samtec
+    rating: {current_max: 4.7, voltage_max: 465}
+    source: 'Samtec SSW/SSQ catalogue page 1: "(SSW/TSM) = 4.7 A per pin", "465 VAC/655 VDC"'
+    package: PinSocket_1x03
+    footprint: Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical
+    pins: {"1": +3V3, "2": GND, "3": DAC_2_OUT}
+    origin: chosen
+    note: "any 1x3 2.54 mm socket fits"
+  - refs: [R81]
+    function: "input filter, 1.6 kHz with 100 nF"
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 1k Ohm 1/16W 0402"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": "ADC_1_IN", "2": "ADC_1"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R82]
+    function: "input filter, 1.6 kHz with 100 nF"
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 1k Ohm 1/16W 0402"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": "ADC_2_IN", "2": "ADC_2"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R83]
+    function: "PWM filter, 1.6 kHz with 100 nF"
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 1k Ohm 1/16W 0402"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": "DAC_1", "2": "DAC_1_OUT"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [R84]
+    function: "PWM filter, 1.6 kHz with 100 nF"
+    family: resistor
+    value: "1k"
+    mpn: RC0402JR-071KL
+    manufacturer: Yageo
+    rating: {power: 0.0625}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 1k Ohm 1/16W 0402"
+    package: "0402"
+    footprint: Resistor_SMD:R_0402_1005Metric
+    pins: {"1": "DAC_2", "2": "DAC_2_OUT"}
+    origin: chosen
+    across: 3.3
+    note: "worst case, a full 3.3 V logic level across it"
+  - refs: [C77]
+    function: "filter capacitor"
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    rating: {voltage: 16}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Capacitor MLCC 100nF 16V 0402"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": "ADC_1", "2": "GND"}
+    origin: chosen
+  - refs: [C78]
+    function: "filter capacitor"
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    rating: {voltage: 16}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Capacitor MLCC 100nF 16V 0402"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": "ADC_2", "2": "GND"}
+    origin: chosen
+  - refs: [C79]
+    function: "filter capacitor"
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    rating: {voltage: 16}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Capacitor MLCC 100nF 16V 0402"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": "DAC_1_OUT", "2": "GND"}
+    origin: chosen
+  - refs: [C80]
+    function: "filter capacitor"
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    rating: {voltage: 16}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Capacitor MLCC 100nF 16V 0402"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": "DAC_2_OUT", "2": "GND"}
+    origin: chosen

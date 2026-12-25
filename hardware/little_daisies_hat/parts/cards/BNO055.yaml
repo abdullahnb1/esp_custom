@@ -1,0 +1,82 @@
+# Part card for BNO055 (format: kb/SCHEMA.md, "Part card"). From rev 1.8 (October 2021). Rev 1.2 (2014, also cached) said ground pins 10, 15 and 16 and CAP 100 nF: superseded by table 5-1 and figure 9 of rev 1.8 (do not connect; 1 uF).
+card: 1
+mpn: "BNO055"
+manufacturer: Bosch Sensortec
+family: sensor
+package: 
+  name: LGA-28
+  pins: 28
+datasheet: {url: 'https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf', sha256: "5bab02a74fb63c261d6e25a05a44c34855f33fdebfd7a775d68705e41d7552f2",
+  pages: 117, title: 'BNO055 Intelligent 9-axis absolute orientation sensor, BST-BNO055-DS000-18, rev 1.8'}
+status: checked
+checked_by: cards-sense
+checked: {by: "cards-sense", sha256: "acbb1589bdc18d7608fa85d9b1236677f10b00af11e5b17a67be58fa874ccd27", date: 2026-12-25}
+facts:
+  vdd_abs_max: {value: 4.2, unit: V, page: 18, quote: "Voltage at Supply Pin VDD Pin -0.3 4.2 V"}
+  vddio_abs_max: {value: 3.6, unit: V, page: 18, quote: "VDDIO Pin -0.3 3.6 V"}
+  vdd_max: {value: 3.6, unit: V, page: 13, quote: "VDD -- 2.4 -- 3.6 V", column: Max}
+  vdd_min: {value: 2.4, unit: V, page: 13, quote: "VDD -- 2.4 -- 3.6 V", column: Min, unit_quote: V}
+  idd_max: {value: 12.3, unit: mA, page: 13, quote: "VDD = 3V, VDDIO = 2.5V -- -- 12.3 mA", column: Max}
+  io_max: {value: 0.3, unit: V, above: domain, page: 18, quote: "Voltage at any Logic Pin Vnon-supply Pin -0.3 VDDIO+0.3 V", column: Max, note: "with VDDIO off no logic pin may be above 0.3 V"}
+  i2c_address: {value: "0x28", unit: text, page: 100, quote: "Slave LOW 0x28", note: "COM3 low; high gives 0x29"}
+pins:
+  - {number: "1", name: PIN1, type: nc}
+  - {number: "2", name: GND, type: ground}
+  - {number: "3", name: VDD, type: power-in, abs_max: vdd_abs_max, max: vdd_max, min: vdd_min}
+  - {number: "4", name: nBOOT_LOAD_PIN, type: input, domain: VDDIO, tolerant: io_max}
+  - {number: "5", name: PS1, type: input, domain: VDDIO, tolerant: io_max}
+  - {number: "6", name: PS0, type: input, domain: VDDIO, tolerant: io_max}
+  - {number: "7", name: SWDIO, type: bidir, domain: VDDIO, tolerant: io_max}
+  - {number: "8", name: SWCLK, type: input, domain: VDDIO, tolerant: io_max}
+  - {number: "9", name: CAP, type: analog}
+  - {number: "10", name: BL_IND, type: output, domain: VDDIO}
+  - {number: "11", name: nRESET, type: input, domain: VDDIO, tolerant: io_max, function: reset-n}
+  - {number: "12", name: PIN12, type: nc}
+  - {number: "13", name: PIN13, type: nc}
+  - {number: "14", name: INT, type: output, domain: VDDIO, tolerant: io_max}
+  - {number: "15", name: PIN15, type: nc}
+  - {number: "16", name: PIN16, type: nc}
+  - {number: "17", name: COM3, type: input, domain: VDDIO, tolerant: io_max}
+  - {number: "18", name: COM2, type: bidir, domain: VDDIO, tolerant: io_max}
+  - {number: "19", name: COM1, type: bidir, domain: VDDIO, tolerant: io_max, function: i2c-scl}
+  - {number: "20", name: COM0, type: bidir, domain: VDDIO, tolerant: io_max, function: i2c-sda}
+  - {number: "21", name: PIN21, type: nc}
+  - {number: "22", name: PIN22, type: nc}
+  - {number: "23", name: PIN23, type: nc}
+  - {number: "24", name: PIN24, type: nc}
+  - {number: "25", name: GNDIO, type: ground}
+  - {number: "26", name: XOUT32, type: output}
+  - {number: "27", name: XIN32, type: input}
+  - {number: "28", name: VDDIO, type: power-in, abs_max: vddio_abs_max, max: vdd_max}
+decoupling:
+  - {pins: [VDD], min: 100nF, kind: ceramic, page: 107, quote: "100nF"}
+  - {pins: [VDDIO], min: 120nF, kind: ceramic, page: 107, quote: "120nF"}
+  - {pins: [CAP], min: 1uF, kind: ceramic, page: 107, quote: "1uF"}
+pullups:
+  - {pin: nBOOT_LOAD_PIN, to: VDDIO, min: 10k, max: 10k, page: 107, quote: "10kΩ"}
+  - {pin: nRESET, to: VDDIO, min: 10k, max: 10k, or: driven, page: 107, quote: "10kΩ"}
+  - {pin: COM0, to: VDDIO, page: 100, quote: "Both lines are connected to VDDIO externally via pull-up resistors"}
+  - {pin: COM1, to: VDDIO, page: 100, quote: "Both lines are connected to VDDIO externally via pull-up resistors"}
+unused_pins:
+  - {pin: "1", handling: float, page: 106, quote: "1 PIN1 -- Do not connect DNC"}
+  - {pin: "12", handling: float, page: 106, quote: "12 PIN12 -- Do not connect DNC"}
+  - {pin: "13", handling: float, page: 106, quote: "13 PIN13 -- Do not connect DNC"}
+  - {pin: "15", handling: float, page: 106, quote: "15 PIN15 -- Do not connect DNC"}
+  - {pin: "16", handling: float, page: 106, quote: "16 PIN16 -- Do not connect DNC"}
+  - {pin: "21", handling: float, page: 106, quote: "21 PIN21 -- Do not connect DNC"}
+  - {pin: "22", handling: float, page: 106, quote: "22 PIN22 -- Do not connect DNC"}
+  - {pin: "23", handling: float, page: 106, quote: "23 PIN23 -- Do not connect DNC"}
+  - {pin: "24", handling: float, page: 106, quote: "24 PIN24 -- Do not connect DNC"}
+  - {pin: BL_IND, handling: float, page: 106, quote: "10 BL_IND Digital Boot loader DNC"}
+  - {pin: SWDIO, handling: float, page: 106, quote: "7 SWDIO Digital I/O Debugger interface SWDIO", note: "optional debugger connection (page 107)"}
+  - {pin: SWCLK, handling: float, page: 106, quote: "8 SWCLK Digital In Debugger interface SWCLK", note: "optional debugger connection (page 107)"}
+  - {pin: XIN32, handling: float, page: 111, quote: "both pins XIN32 and XOUT32 can be left open"}
+  - {pin: XOUT32, handling: float, page: 111, quote: "both pins XIN32 and XOUT32 can be left open"}
+layout_notes:
+  - {text: "Keep magnetic parts and high currents away from the magnetometer", page: 51, quote: "certain precautions need to be taken into account during the positioning of the sensor in the PCB", by_eye: "the distances are in the HSMI application note, not here"}
+reference:
+  source: {document: BNO055 datasheet rev 1.8, figure: Figure 9, page: 107}
+  roles:
+    - {role: decoupling, pins: [VDD], value: 100nF, count: 1, page: 107, quote: "100nF"}
+    - {role: decoupling, pins: [VDDIO], value: 120nF, count: 1, page: 107, quote: "120nF"}
+    - {role: decoupling, pins: [CAP], value: 1uF, count: 1, page: 107, quote: "1uF"}

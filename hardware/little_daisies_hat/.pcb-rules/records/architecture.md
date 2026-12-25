@@ -1,0 +1,29 @@
+# Stage architecture: Architecture: the block plan, approved before drawing
+
+- Passed by: Claude Code, 2026-12-26T01:11:26
+- Blocks: (the stage is not done by block)
+- Board: little_daisies_hat.kicad_pcb sha256 5433d16e8b06e409
+- Brief read: brief-architecture.md sha 19adf921ad0e621a
+
+## What was done
+
+Heat limit corrected after the final review: 4 W up to about 30 C air, 3 W at 45 C in still air, or a fan.
+
+## Evidence
+
+- holds: all exit conditions met
+- notes: ARCH-DISSIPATION: rail RP_1V1: linear from +3V3, (3.3 - 1.1) V x 0.05 A = 0.11 W; the card of RP2040 has no theta_ja or tj_max; ARCH-DISSIPATION: rail +3V3_SENS: linear from +12V, (12.6 - 3.3) V x 0.056 A = 0.521 W; the card of MAX6793TPSD2+ has no theta_ja or tj_max; ARCH-DISSIPATION: rail +5V_AUX: linear from +12V, (12.6 - 5) V x 0.01 A = 0.076 W; the card of MAX6793TPSD2+ has no theta_ja or tj_max
+- check: {"verdict": "pass", "counts": {"error": 0, "warning": 101, "waived": 0}, "time": "2026-12-26T01:11:00", "current": true}
+- inspect: {"verdict": "pass", "counts": {"error": 0, "advisory": 0, "warning": 303, "info": 168, "waived": 2, "waived_warnings": 0}, "time": "2026-12-26T01:05:15", "current": true, "by_section": {"widths": 1, "pairs": 7, "planes": 58, "craft": 58, "layers": 2, "reference": 1, "guide": 88, "returns": 1, "ground": 37, "assembly": 2, "guides": 34, "corners": 2, "crosstalk": 14}}
+- routing: {"connections": 443, "unrouted": 0, "worst_detour": [["/comms/can/CANH", 2.41], ["/comms/rs485/RS485_B", 1.7], ["/comms/rs485/RS485_A", 1.52], ["/comms/rs485/RS485_A", 1.45], ["/motion/stepper/STEP_OB2", 1.29]], "hints": 74}
+- blocks: 27
+- leaves: ["power_in", "buck_5v", "ldo_3v3", "monitor", "sensor_ldo", "power_out", "usb", "esp32", "dc_motors", "stepper", "servos", "rp2040", "can", "rs485", "ttl_uart", "ext_i2c", "ext_spi", "pi_header", "oled", "status_leds", "imu", "analog"]
+- critical: ["power_in", "buck_5v", "ldo_3v3", "monitor", "usb", "esp32", "dc_motors", "stepper", "rp2040", "pi_header"]
+- sha: "12e13ec52b4e7542"
+- rails: [{"rail": "RP_1V1", "voltage": 1.1, "from": "+3V3", "source": null, "kind": "linear", "block": "rp2040", "ref": "U11", "demand": 0.05, "capacity": 0.1, "capacity_from": "declared", "allowed": 0.08, "loads": {"rp2040": 0.05}, "lower_bound": false, "also_by": []}, {"rail": "+3V3", "voltage": 3.3, "from": "+5V_SYS", "source": null, "kind": "linear", "block": "ldo_3v3", "ref": "U2", "demand": 0.514, "capacity": 1.0, "capacity_from": "card AMS1117-3.3 iout_max", "allowed": 0.8, "loads": {"esp32": 0.25, "rp2040": 0.01, "can": 0.07, "rs485": 0.06, "ttl_uart": 0.005, "ext_spi": 0.03, "oled": 0.001, "analog": 0.02, "dc_motors": 0.005, "stepper": 0.01, "power_out": 0.002, "monitor": 0.001}, "lower_bound": false, "also_by": []}, {"rail": "+3V3_SENS", "voltage": 3.3, "from": "+12V", "source": null, "kind": "linear", "block": "sensor_ldo", "ref": "U8", "demand": 0.056, "capacity": 0.15, "capacity_from": "card MAX6793TPSD2+ iout_max", "allowed": 0.12, "loads": {"imu": 0.02, "monitor": 0.005, "ext_i2c": 0.03, "power_out": 0.001}, "lower_bound": false, "also_by": []}, {"rail": "OLED_VBAT", "voltage": 3.78, "from": "+5V_SYS", "source": null, "kind": "linear", "block": "oled", "ref": "U20", "demand": 0.03, "capacity": 0.5, "capacity_from": "card SPX3819M5-L/TR iout_max", "allowed": 0.4, "loads": {"oled": 0.03}, "lower_bound": false, "also_by": []}, {"rail": "LED_VDD", "voltage": 4.7, "from": "+5V", "source": null, "kind": "diode", "block": "status_leds", "ref": "D13", "demand": 0.15, "capacity": 1.0, "capacity_from": "card B5819W if_max", "allowed": 0.8, "loads": {"status_leds": 0.15}, "lower_bound": false, "also_by": []}, {"rail": "VBUS", "voltage": 5.0, "from": null, "source": "input", "kind": null, "block": null, "ref": null, "demand": 0.01, "capacity": 0.5, "capacity_from": "declared", "allowed": 0.4, "loads": {"usb": 0.01}, "lower_bound": false, "also_by": []}, {"rail": "+5V", "voltage": 5.0, "from": "+12V", "source": null, "kind": "switching", "block": "buck_5v", "ref": "U4", "demand": 2.204, "capacity": 3.0, "capacity_from": "card LM2596S-5.0 iout_max", "allowed": 2.4, "loads": {"servos": 1.2, "power_out": 0.1, "can": 0.05, "rs485": 0.05, "ttl_uart": 0.05}, "lower_bound": false, "also_by": []}, {"rail": "+5V_SYS", "voltage": 5.0, "from": "+5V", "source": null, "kind": "switch", "block": "ldo_3v3", "ref": "Q8", "demand": 0.544, "capacity": 2.0, "capacity_from": "declared", "allowed": 1.6, "loads": {}, "lower_bound": false, "also_by": [{"ref": "D10", "from": "VBUS", "limit": 0.5, "reason": "feeds the logic supply only while +5V is off or lower", "source": "USB default current 0.5 A"}]}, {"rail": "V_I2C", "voltage": 5.0, "from": "+5V", "source": null, "kind": "switch", "block": "ext_i2c", "ref": "SW4", "demand": 0.03, "capacity": 0.3, "capacity_from": "declared", "allowed": 0.24, "loads": {"ext_i2c": 0.03}, "lower_bound": false, "also_by": []}, {"rail": "V_SPI", "voltage": 5.0, "from": "+5V", "source": null, "kind": "switch", "block": "ext_spi", "ref": "SW5", "demand": 0.03, "capacity": 0.3, "capacity_from": "declared", "allowed": 0.24, "loads": {"ext_spi": 0.03}, "lower_bound": false, "also_by": []}, {"rail": "+5V_AUX", "voltage": 5.0, "from": "+12V", "source": null, "kind": "linear", "block": "sensor_ldo", "ref": "U8", "demand": 0.01, "capacity": 0.15, "capacity_from": "card MAX6793TPSD2+ iout_max", "allowed": 0.12, "loads": {"power_out": 0.01}, "lower_bound": false, "also_by": []}, {"rail": "+12V", "voltage": 12.6, "from": null, "source": "input", "kind": null, "block": null, "ref": null, "demand": 3.859254, "capacity": 6.0, "capacity_from": "declared", "allowed": 4.8, "loads": {"dc_motors": 1.4, "stepper": 0.8, "power_out": 0.5}, "lower_bound": false, "also_by": []}]
+- power_margin: 0.8
+- documents as recorded: requirements 2609fe443a0d4400, interview ed8c2f6c47a7b902, blocks 12e13ec52b4e7542
+
+## Deviations
+
+- none

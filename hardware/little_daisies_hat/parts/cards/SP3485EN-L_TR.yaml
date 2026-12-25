@@ -1,0 +1,43 @@
+# Part card for SP3485EN-L/TR (cards-comms, stage parts). Page 8 (NSOIC-8, JEDEC MS-012 AA: pitch 1.27, body 3.90 x 4.90 mm) is a picture without text.
+card: 1
+mpn: SP3485EN-L/TR
+manufacturer: MaxLinear
+family: interface
+package:
+  name: SOIC-8
+  pins: 8
+  land: {source: ipc-7351}
+datasheet:
+  url: "https://www.maxlinear.com/ds/sp3485.pdf"
+  sha256: "e3f71227b89ae4ba0a925dec9138f2ea2746c5651ec593b52bce275cb67dbc70"
+  pages: 9
+  title: "SP3485 3.3V Low Power Half-Duplex RS-485 Transceiver, Rev. 2.0.2"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "8a1e0a179ee9e9c8ce9adc8188c5db2d654ad12c36d5f9b419b5c4bce03c600b", date: 2026-12-25}
+facts:
+  vcc_abs_max: {value: 6.0, unit: V, page: 2, quote: "6.0V"}
+  vcc_max: {not_stated: true, page: 2, quote: "Unless otherwise noted: TAMB = TMIN to TMAX and VCC = 3.3V ±5%.", note: "no recommended range; the tables hold for 3.3 V +-5 %, 3.135 to 3.465 V"}
+  vcc_min: {not_stated: true, page: 2, quote: "Unless otherwise noted: TAMB = TMIN to TMAX and VCC = 3.3V ±5%.", note: "see vcc_max: 3.135 V"}
+  logic_abs_max: {value: 6.0, unit: V, page: 2, quote: "Logic...................................... -0.3V to 6.0V"}
+  bus_abs_max: {value: 15, unit: V, page: 2, quote: "Receivers............................................ ±15V"}
+  esd_hbm: {value: 2, unit: kV, page: 2, quote: "±2kV"}
+  vod_min_54ohm: {value: 1.5, unit: V, page: 2, quote: "Differential output voltage 1.5 Vcc Volts With Load; R = 27Ω (RS-485); Figure 1", column: "MIN.", unit_quote: "Volts"}
+  vth_max: {value: 0.2, unit: V, page: 3, quote: "Differential input threshold -0.2 0.2 Volts -7V ≤ VCM ≤ 12V", column: "MAX.", unit_quote: "Volts"}
+  rin_min: {value: 12, unit: kohm, page: 7, quote: "is 12kΩ minimum"}
+  ro_disabled: {value: "Three-state (high impedance) output current", unit: text, page: 3, quote: "Three-state (high impedance) output current", at: "RO is high impedance while RE is high"}
+pins:
+  - {number: "1", name: RO, type: output, domain: VCC, function: uart-tx}
+  - {number: "2", name: RE, type: input, domain: VCC, tolerant: logic_abs_max, function: enable-n}
+  - {number: "3", name: DE, type: input, domain: VCC, tolerant: logic_abs_max, function: enable}
+  - {number: "4", name: DI, type: input, domain: VCC, tolerant: logic_abs_max, function: uart-rx}
+  - {number: "5", name: GND, type: ground}
+  - {number: "6", name: A, type: bidir, tolerant: bus_abs_max}
+  - {number: "7", name: B, type: bidir, tolerant: bus_abs_max}
+  - {number: "8", name: VCC, type: power-in}
+decoupling: []       # the datasheet states none; 100 nF is good practice
+pullups: []
+pulldowns: []
+unused_pins: []
+layout_notes: []
+reference: {source: none published, reason: "no layout or application section in the datasheet"}

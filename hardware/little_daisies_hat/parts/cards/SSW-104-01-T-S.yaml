@@ -1,0 +1,24 @@
+# Part card for SSW-104-01-T-S (Samtec SSW socket, one row of 4, 2.54 mm, tin, body 8.51 mm high), from the SSW/SSQ catalogue page.
+card: 1
+mpn: SSW-104-01-T-S
+manufacturer: Samtec
+family: connector
+package:
+  name: PinSocket_1x04
+  pins: 4
+  pitch: {value: 2.54, unit: mm, page: 1, quote: "(2.54 mm) .100\" PITCH • SSW/SSQ SERIES"}
+datasheet: {url: 'https://suddendocs.samtec.com/catalog_english/ssq_th.pdf', sha256: "6d89f5c186a49e0f52f37d7bf7b5095081aff8f98e5ba18a85b0811caaf6f509",
+  pages: 1, title: 'SSW/SSQ series .025 in SQ post socket'}
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "eb70e41d067707894262dab0518172bc20caeabc657c05693f4f58ba305f3347", date: 2026-12-25}
+facts:
+  current_max: {value: 4.7, unit: A, page: 1, quote: "(SSW/TSM) = 4.7 A per pin", at: "2 pins powered"}
+  voltage_max: {value: 465, unit: V, page: 1, quote: "465 VAC", unit_quote: "V", at: "AC value; 655 V DC"}
+pins:
+  - {number: "1", name: P1, type: passive}
+  - {number: "2", name: P2, type: passive}
+  - {number: "3", name: P3, type: passive}
+  - {number: "4", name: P4, type: passive}
+layout_notes: []
+reference: {source: none published, reason: "connector catalogue page"}

@@ -1,0 +1,29 @@
+# P-channel: the datasheet prints voltages and currents with a minus sign; magnitudes here, read on page 1 by claude.
+card: 1
+mpn: AO3401A
+manufacturer: Alpha & Omega Semiconductor
+family: mosfet
+package: {name: SOT-23, pins: 3, land: {source: ipc-7351}}
+datasheet:
+  url: https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf?productCode=C15127
+  sha256: "0d8e3261ae280e007b5837fff60c55142f2d92af71edc4d02aee6f7a760a785c"
+  pages: 5
+  title: 'AO3401A 30V P-Channel MOSFET (Rev 3.1)'
+status: draft
+checked_by: null
+facts:
+  vds_max: {value: 30, unit: V, page: 1, quote: "30V P-Channel MOSFET"}
+  vgs_max: {value: 12, unit: V, page: 1, quote: "±12", unit_quote: "V"}
+  id_max: {value: 3.2, unit: A, page: 1, quote: "-3.2", unit_quote: "A", at: "TA = 70 degC; 4 A at 25 degC"}
+  rds_on: {value: 60, unit: mohm, page: 1, quote: "< 60mW", unit_quote: "mW", at: "VGS = -4.5 V; the PDF font turns the ohm sign into W"}
+  tj_max: {value: 150, unit: degC, page: 1, quote: "-55 to 150", unit_quote: "°C"}
+pins:
+  - {number: "1", name: G, type: input}
+  - {number: "2", name: S, type: passive}
+  - {number: "3", name: D, type: passive}
+decoupling: []
+pullups: []
+required_parts: []
+unused_pins: []
+layout_notes: []
+reference: {source: none published, reason: "a transistor datasheet without a layout section or evaluation board"}

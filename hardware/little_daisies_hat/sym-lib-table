@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+
+  (lib (name "little_daisies") (type "KiCad") (uri "${KIPRJMOD}/libs/little_daisies.kicad_sym") (options "") (descr "")))

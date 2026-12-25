@@ -1,0 +1,70 @@
+# Part card for MAX6793TPSD2+ (format: kb/SCHEMA.md, "Part card"). Suffix: S = OUT1 3.3 V with 2.888 V reset threshold, D2 = 12.5 ms reset timeout; order code with T = tape and reel.
+card: 1
+mpn: "MAX6793TPSD2+"
+manufacturer: Analog Devices (Maxim)
+family: regulator-linear
+package: 
+  name: TQFN-20
+  pins: 21
+  body: {length: 5, width: 5, unit: mm, page: 23, quote: "5mm x 5mm", drawing: true, unit_quote: mm}
+datasheet: {url: 'https://datasheet.lcsc.com/datasheet/pdf/77cd318019851ad2614cf1fc9706fed1.pdf?productCode=C1354502', sha256: "550ee7d56995e60e86c473e22ee775f0bd2a7cf6ea747500b6316775bb7bacd8",
+  pages: 24, title: 'MAX6791-MAX6796 High-Voltage, Micropower, Single/Dual Linear Regulators with Supervisory Functions (19-3875 Rev 3)'}
+status: checked
+checked_by: cards-sense
+checked: {by: "cards-sense", sha256: "4d7b2347f95788fbbc3f1a1fb08505bd984dd7b88fa2eeb689d138d6df348217", date: 2026-12-25}
+facts:
+  vin_abs_max: {value: 80, unit: V, page: 2, quotes: ["IN to GND.", "to +80V"]}
+  vin_max: {value: 72, unit: V, page: 1, quote: "Wide 5V to 72V Supply Voltage Range"}
+  vin_min: {value: 5, unit: V, page: 1, quote: "Wide 5V to 72V Supply Voltage Range"}
+  iout_max: {value: 150, unit: mA, page: 1, quote: "Dual Outputs Up to 150mA per Output"}
+  dropout: {value: 840, unit: mV, page: 1, quote: "840mV (typ) at 100mA (Dual)", at: "100 mA, typical"}
+  dropout_out1_worst: {value: "1700 2400", unit: text, page: 3, quote: "T/S, ILOAD = 150mA (Note 3) 1700 2400", note: "mV typical and maximum, 3.3 V output at 150 mA, VIN = 6 V"}
+  tj_max: {value: 150, unit: degC, page: 2, quote: "Junction Temperature (TJ). ................................................ 150°C"}
+  theta_ja: {not_stated: true, page: 2, quote: "20-Pin TQFN (derate 33.3mW/°C above +70°C)....2666.7mW", note: "only as derating: 1 / 33.3 mW/degC = 30 degC/W, with the pad on 1 in2 of copper (page 17)"}
+  vout1_range: {value: "3.175 3.263 3.351", unit: text, page: 3, quote: "3.175 3.263 3.351", note: "V, min typ max at 150 mA, VIN = 6 V"}
+  vout2_range: {value: "4.811 4.945 5.079", unit: text, page: 3, quote: "ILOAD2 = 150mA 4.811 4.945 5.079", note: "V, min typ max at 150 mA"}
+  reset_threshold: {value: 2.888, unit: V, page: 21, quote: "MAX6793TPSD2+ 3.3 12.5 2.888", column: "RESET THRESHOLD (V)"}
+  reset_timeout: {value: 12.5, unit: ms, page: 21, quote: "MAX6793TPSD2+ 3.3 12.5 2.888", column: "RESET TIMEOUT PERIOD (ms)"}
+  pfi_min: {value: 1.199, unit: V, page: 6, quote: "PFI Threshold VPFI 1.199 1.231 1.263 V", column: MIN, unit_quote: V}
+  pfi_threshold: {value: 1.231, unit: V, page: 6, quote: "PFI Threshold VPFI 1.199 1.231 1.263 V", column: TYP, unit_quote: V}
+  pfi_max: {value: 1.263, unit: V, page: 6, quote: "PFI Threshold VPFI 1.199 1.231 1.263 V", column: MAX}
+  reset_output: {value: "Open drain", unit: text, page: 21, quote: "MAX6793TP_D_ Open drain 2"}
+  od_abs_max: {value: 12, unit: V, page: 2, quotes: ["CSRT, CSWT.", "to +12V"], note: "OUT1, OUT2, PFO, RESET (open-drain versions), CSRT, CSWT"}
+pins:
+  - {number: "1", name: OUT1, type: power-out, current_max: iout_max}
+  - {number: "2", name: OUT1, type: power-out, current_max: iout_max}
+  - {number: "3", name: SET1, type: input}
+  - {number: "4", name: PFO, type: open-drain, domain: OUT1, tolerant: od_abs_max}
+  - {number: "5", name: CSWT, type: analog}
+  - {number: "6", name: CSRT, type: analog}
+  - {number: "7", name: GND, type: ground}
+  - {number: "8", name: RESET, type: open-drain, domain: OUT1, tolerant: od_abs_max, function: reset-n}
+  - {number: "9", name: WD_DIS, type: input, domain: OUT1}
+  - {number: "10", name: NC, type: nc}
+  - {number: "11", name: WDI, type: input, domain: OUT1}
+  - {number: "12", name: HOLD, type: input, domain: OUT1, internal: pull-up, page: 11, quote: "HOLD is internally connected to OUT/OUT1 through a 2µA current source."}
+  - {number: "13", name: OUT2, type: power-out, current_max: iout_max}
+  - {number: "14", name: OUT2, type: power-out, current_max: iout_max}
+  - {number: "15", name: EN2, type: input, domain: IN, function: enable, internal: pull-down, page: 11, quote: "ENABLE2 is internally connected to ground through a 0.5µA current sink."}
+  - {number: "16", name: PFI, type: analog}
+  - {number: "17", name: IN, type: power-in, abs_max: vin_abs_max, max: vin_max, min: vin_min}
+  - {number: "18", name: IN, type: power-in, abs_max: vin_abs_max, max: vin_max, min: vin_min}
+  - {number: "19", name: GATEP, type: output}
+  - {number: "20", name: EN1, type: input, domain: IN, function: enable, internal: pull-down, page: 11, quote: "ENABLE1 is internally connected to ground through a 0.5µA current sink."}
+  - {number: "21", name: EP, type: ground}
+decoupling:
+  - {pins: [IN], min: 1uF, kind: any, shared: true, page: 11, quote: "Bypass IN with a 1µF capacitor to GND."}
+  - {pins: [OUT1], min: 10uF, kind: any, shared: true, page: 19, quote: "use a 10µF (min) output capacitor with an ESR < 0.5Ω"}
+  - {pins: [OUT2], min: 10uF, kind: any, shared: true, page: 11, quote: "Connect a 10µF (min) capacitor from OUT2 to GND."}
+pullups: []      # RESET and PFO are open drain; the datasheet gives no resistor value
+required_parts: []
+unused_pins:
+  - {pin: HOLD, handling: supply, page: 11, quote: "Connect HOLD to OUT1/OUT or leave unconnected if unused."}
+layout_notes:
+  - {text: "Exposed pad to the ground plane with vias; pin 7 is the electrical ground", page: 16, quote: "Connect the exposed pad and GND to the system ground using a large pad or ground plane, or multiple vias to the ground plane layer.", role: thermal-vias}
+reference:
+  source: {document: MAX6791-MAX6796 datasheet, figure: Typical Application Circuit, page: 22}
+  roles:
+    - {role: input-cap, pins: [IN], value: 1uF, page: 11, quote: "Bypass IN with a 1µF capacitor to GND."}
+    - {role: output-cap, pins: [OUT1, OUT2], value: 10uF, page: 11, quote: "Connect a 10µF (min) capacitor from OUT2 to GND."}
+    - {role: thermal-vias, pins: [EP], count: 4, basis: house, page: 16, quote: "Connect the exposed pad and GND to the system ground using a large pad or ground plane, or multiple vias to the ground plane layer."}

@@ -1,0 +1,37 @@
+# Stage verification: Final inspection and independent review
+
+- Passed by: Independent reviewer (separate Claude agent), 2026-12-26T02:18:21
+- Blocks: (the stage is not done by block)
+- Board: little_daisies_hat.kicad_pcb sha256 5433d16e8b06e409
+- Brief read: brief-verification.md sha cd8032940991d1ff
+
+## What was done
+
+Second reviewer, who did none of the layout, re-measured the first review findings and judged the board fit to manufacture. 67 priority 1 review questions answered: 52 yes, 15 no; each no is covered by an exception D-007 to D-021 accepted by the owner on 2026-12-26. Gate 0 errors, ERC 0, nothing unconnected. Left: buy U8 before ordering boards (D-020); heat, current and radio figures are calculated and must be measured on the first board.
+
+## Evidence
+
+- holds: needs an independent reviewer (--by)
+- check: {"verdict": "pass", "counts": {"error": 0, "warning": 101, "waived": 0}, "time": "2026-12-26T01:11:00", "current": true}
+- inspect: {"verdict": "pass", "counts": {"error": 0, "advisory": 0, "warning": 303, "info": 168, "waived": 2, "waived_warnings": 0}, "time": "2026-12-26T01:05:15", "current": true, "by_section": {"widths": 1, "pairs": 7, "planes": 58, "craft": 58, "layers": 2, "reference": 1, "guide": 88, "returns": 1, "ground": 37, "assembly": 2, "guides": 34, "corners": 2, "crosstalk": 14}}
+- routing: {"connections": 443, "unrouted": 0, "worst_detour": [["/comms/can/CANH", 2.41], ["/comms/rs485/RS485_B", 1.7], ["/comms/rs485/RS485_A", 1.52], ["/comms/rs485/RS485_A", 1.45], ["/motion/stepper/STEP_OB2", 1.29]], "hints": 74}
+- documents as recorded: requirements 2609fe443a0d4400, interview ed8c2f6c47a7b902, blocks 12e13ec52b4e7542
+
+## Deviations
+
+- D-006 N-01: Fifteen answers of the final review that are literally no and that the reviewer recommends to accept (rows of this entry). Reason: Heat: only with the load limits of the README or a fan. RS-485 without extra ESD part. USB alone can dip to 3.03 V. U8 has no confirmed stock: buy it before ordering boards. The other eleven are layout guide values with no effect on function; see docs/review/final_review_points.md. Accepted by: WITHDRAWN by claude
+- D-007 SCHREV-7956f3: The RS-485 socket has no extra protection against static electricity; a spark from a hand or cable can destroy the RS-485 chip, but nothing else is likely to fail.. Reason: for the first boards: plug the RS-485 cable with the power off; add a protection part (SM712) in the next version. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-008 SCHREV-922248: With a poor or long USB cable the 3.3 V supply can fall slightly too low, and the ESP32 may restart; with 12 V alone there is no problem.. Reason: use a short, good USB cable and do not run the motors with USB plugged in. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-009 N-01: On a hot day (45 C) the board works only with reduced load, or with a small fan; at normal room temperature it works within the load limits of the README.. Reason: keep the limits of the README (4 W up to 30 C, 3 W at 45 C) and measure the ESP32 temperature on the first board. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-010 DEC-001: Some small supply capacitors of the RP2040 and of the display regulator sit on the other side of the board, directly behind the chip; this is common practice and works.. Reason: there is no room on the chip's own side. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-011 PWR-005: The capacitors and the diode of the 5 V converter stand close to its coil, because they belong to it; one of our guides would like more air.. Reason: the coil is a shielded type. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-012 PLN-006: The USB lines pass a 1 mm hole area in the ground layer right at the socket; at this USB speed it makes no difference.. Reason: the independent reviewer recommends to accept it: no effect on the function of the board. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-013 PWR-004: The stepper tracks are a little narrower than one guide wishes; they get about 10 C warmer at full current, half of the allowed rise.. Reason: the independent reviewer recommends to accept it: no effect on the function of the board. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-014 RTE-003: One stepper track runs near the board edge, and the flash memory lines pass above the coil; this can make slightly more radio noise, not a fault.. Reason: a full ground layer lies between the flash lines and the coil. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-015 REF-001: One support capacitor for the logic supply of the DC motor driver is 14 mm away instead of 10 mm; that supply takes only about 1 mA.. Reason: the independent reviewer recommends to accept it: no effect on the function of the board. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-016 RTE-004: Some thin tracks pass under resistors and capacitors; the distances are within the rules, it only makes later repair by hand harder.. Reason: the independent reviewer recommends to accept it: no effect on the function of the board. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-017 CRF-001: Some tracks do not end exactly in the middle of their pads; this matters only for later editing in KiCad, not for the finished board.. Reason: the independent reviewer recommends to accept it: no effect on the function of the board. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-018 MIX-001: Two programming lines of the RP2040 pass between the analog sockets; they are silent while the board works.. Reason: do not trust analog readings while a debugger is connected. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-019 PAR-003: Some slow lines come closer to the USB lines than a guide for very fast signals asks; this USB port is slow enough.. Reason: the independent reviewer recommends to accept it: no effect on the function of the board. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-020 T-02: No shop has confirmed stock of the sensor supply chip U8 (MAX6793); without it the motion sensor, the current monitor and the I2C bus do not work.. Reason: only if U8 (or MAX6795TPSD2+, which fits the same pads) is bought before the boards are ordered. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")
+- D-021 FLOW-ff09fc: The names of the test points TP3 and TP4 are printed above, not beside them, so one can mix up the two 3.3 V pads.. Reason: the pinout document says which is which; both carry 3.3 V, a mix-up does no harm. Accepted by: Zafer Doğan Budak (recorded by Claude Code: "I accept everything commit and push everything")

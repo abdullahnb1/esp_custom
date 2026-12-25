@@ -1,0 +1,436 @@
+(kicad_sch
+	(version 20250610)
+	(generator "copperpour")
+	(generator_version "10.0")
+	(uuid "aa6b2faa-34fe-4bce-98eb-862d40028476")
+	(paper "A4")
+	(title_block
+		(title "Little Daisies Robotics HAT")
+		(date "2026-12-25")
+		(rev "4.0")
+		(company "ROMER")
+	)
+	(lib_symbols)
+	(wire
+		(pts
+			(xy 38.1 40.64) (xy 43.18 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3eca2346-5ace-401c-bbe0-0a439623d05f")
+	)
+	(wire
+		(pts
+			(xy 38.1 45.72) (xy 43.18 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c638a361-f1b0-495a-a925-7be5071199b3")
+	)
+	(wire
+		(pts
+			(xy 38.1 50.8) (xy 43.18 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fa7fdf8-4957-41bd-a20d-64a9036d690f")
+	)
+	(wire
+		(pts
+			(xy 38.1 55.88) (xy 43.18 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ca404db-498b-4665-9e33-30f91defd4ef")
+	)
+	(wire
+		(pts
+			(xy 38.1 60.96) (xy 43.18 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9d5de93-0981-4313-aa57-054ee50756a4")
+	)
+	(wire
+		(pts
+			(xy 38.1 78.74) (xy 43.18 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a66bdfaf-1d02-4a25-93cb-bd75f1d0b094")
+	)
+	(wire
+		(pts
+			(xy 127 40.64) (xy 121.92 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "892a57be-76fe-4f61-8fea-9a823b589f00")
+	)
+	(wire
+		(pts
+			(xy 127 43.18) (xy 121.92 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b757ff3c-0715-4f74-a975-86c202cd84bc")
+	)
+	(wire
+		(pts
+			(xy 127 45.72) (xy 121.92 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc4457cf-ed8a-4cf7-92d3-00c859009a56")
+	)
+	(wire
+		(pts
+			(xy 127 48.26) (xy 121.92 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "867684cc-5c54-4940-80ef-61c86a5254e5")
+	)
+	(wire
+		(pts
+			(xy 127 50.8) (xy 121.92 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c097077-cd9c-4c6e-bcd0-9b01328f3e29")
+	)
+	(wire
+		(pts
+			(xy 127 78.74) (xy 121.92 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84ad7c8f-93bc-45e3-8a2b-0ab734d94354")
+	)
+	(label "SPI1_SCK"
+		(at 43.18 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "12e8e15d-ba0f-41d3-b7c6-8bfc0952ed26")
+	)
+	(label "SPI1_MOSI"
+		(at 43.18 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad7a6f6a-b2aa-42f7-92ae-753cc032a442")
+	)
+	(label "OLED_CS"
+		(at 43.18 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aa52c87b-5fe8-41b9-b9c6-be37b2780199")
+	)
+	(label "OLED_DC"
+		(at 43.18 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "279577ef-e7ca-41cd-98dd-f06b25192562")
+	)
+	(label "OLED_RST"
+		(at 43.18 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4c3a9e17-5703-4258-9e97-b498a85135bc")
+	)
+	(label "LED_DATA"
+		(at 43.18 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "942d45bc-6782-4605-af6f-8d7cc1991053")
+	)
+	(label "SPI1_SCK"
+		(at 121.92 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "40ce79d1-061e-49ef-8d21-399a64bbda99")
+	)
+	(label "SPI1_MOSI"
+		(at 121.92 43.18 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "197f4861-7042-420c-aca8-0a121583b50c")
+	)
+	(label "OLED_CS"
+		(at 121.92 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2965db60-7b2b-490b-9683-3cda6ed71e16")
+	)
+	(label "OLED_DC"
+		(at 121.92 48.26 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fd0bbf38-9499-4044-87a3-4deb27ccf235")
+	)
+	(label "OLED_RST"
+		(at 121.92 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "37e6722d-854a-436a-b60d-a7f5be92ce35")
+	)
+	(label "LED_DATA"
+		(at 121.92 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "39d65a8f-4a42-4ac1-905d-05cba9dba2db")
+	)
+	(hierarchical_label "SPI1_SCK"
+		(shape input)
+		(at 38.1 40.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "809fa1af-3868-424e-bf3a-4a021e52c33e")
+	)
+	(hierarchical_label "SPI1_MOSI"
+		(shape input)
+		(at 38.1 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e7b55fcd-670e-4fb8-8d3a-eff1dba8ff51")
+	)
+	(hierarchical_label "OLED_CS"
+		(shape input)
+		(at 38.1 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9252ace1-1b46-43fe-bde4-1b9c1ad65697")
+	)
+	(hierarchical_label "OLED_DC"
+		(shape input)
+		(at 38.1 55.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c67d61b9-1c51-44d4-bb72-e706cd43379f")
+	)
+	(hierarchical_label "OLED_RST"
+		(shape input)
+		(at 38.1 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "36d753b2-3b13-4123-97e8-a32747a00529")
+	)
+	(hierarchical_label "LED_DATA"
+		(shape input)
+		(at 38.1 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "24cc89bd-f75c-4e52-8049-c6cbfd11e863")
+	)
+	(sheet
+		(at 127 38.1)
+		(size 50.8 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "b6a624a4-eaae-4be9-9f80-b25f1a5b9c00")
+		(property "Sheetname" "oled"
+			(at 127 37.465 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "oled.kicad_sch"
+			(at 127 56.515 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "SPI1_SCK" input
+			(at 127 40.64 180)
+			(uuid "16f3765a-68bf-45a9-b159-ad5a38ab34c0")
+		)
+		(pin "SPI1_MOSI" input
+			(at 127 43.18 180)
+			(uuid "170518fd-271c-40ae-b1a1-92bc4d945702")
+		)
+		(pin "OLED_CS" input
+			(at 127 45.72 180)
+			(uuid "1d0b4c87-2d73-4f1a-979c-2ab556339e5c")
+		)
+		(pin "OLED_DC" input
+			(at 127 48.26 180)
+			(uuid "9ba43d30-d41a-42e7-bbd1-22391dcf7bb4")
+		)
+		(pin "OLED_RST" input
+			(at 127 50.8 180)
+			(uuid "c878a3d1-8aad-4177-8e99-782f3fe2dc01")
+		)
+		(instances
+			(project "little_daisies_hat"
+				(path "/c366124f-4260-459b-af6e-c02d95d02c8f/24d7974a-67f5-4900-a0b6-08d80d62c01e"
+					(page "24")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 127 76.2)
+		(size 50.8 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "5b3aab9c-5514-4d50-80b5-1b242ba66d57")
+		(property "Sheetname" "status_leds"
+			(at 127 75.565 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "status_leds.kicad_sch"
+			(at 127 86.995 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "LED_DATA" input
+			(at 127 78.74 180)
+			(uuid "d22ce4c1-cf96-4ccb-b8d5-5c7558d76772")
+		)
+		(instances
+			(project "little_daisies_hat"
+				(path "/c366124f-4260-459b-af6e-c02d95d02c8f/24d7974a-67f5-4900-a0b6-08d80d62c01e"
+					(page "25")
+				)
+			)
+		)
+	)
+)

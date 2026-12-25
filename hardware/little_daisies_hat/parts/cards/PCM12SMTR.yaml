@@ -1,0 +1,29 @@
+# Part card for PCM12SMTR (cards-comms, stage parts). Pads 1, 2, 3 at -2.25, +0.75, +2.25 mm on the PC mounting drawing, plus four body lands and two 0.9 mm holes; pad 2 is the common.
+card: 1
+mpn: PCM12SMTR
+manufacturer: C&K
+family: switch
+package:
+  name: PCM12
+  pins: 3
+  land: {source: datasheet, page: 1, quote: "PC MOUNTING"}
+datasheet:
+  url: "https://datasheet.lcsc.com/datasheet/pdf/677f227074f0d201058521a10a93c772.pdf?productCode=C221841"
+  sha256: "b7be9ce3968847b3a7374b3101c8e75eb81f0b322ec030844288103869208d04"
+  pages: 2
+  title: "PCM Series Ultraminiature Surface Mount Slide Switches"
+status: checked
+checked_by: claude
+checked: {by: "claude", sha256: "89b35a30136dfc045541c12671674bd345c27fa60d00f3ecd55c6e947dc7fa17", date: 2026-12-25}
+facts:
+  voltage_max: {value: 6, unit: V, page: 1, quote: "6 VDC", unit_quote: "V"}
+  current_max: {value: 0.3, unit: A, page: 1, quote: "CONTACT RATING: 0.3A @ 6 VDC."}
+  # contact resistance 70 m ohm max., operating temperature -10 to +85 C (page 1)
+  connections: {value: "CONN. TERMINALS 1-2 2-3", unit: text, page: 1, quote: "CONN. TERMINALS 1-2 2-3", at: "position 1: 1-2, position 2: 2-3"}
+  transfer: {not_stated: true, note: "break-before-make or make-before-break is not stated"}
+pins:
+  - {number: "1", name: THROW1, type: passive}
+  - {number: "2", name: COM, type: passive}
+  - {number: "3", name: THROW2, type: passive}
+layout_notes: []
+reference: {source: none published, reason: "switch datasheet with a land pattern only"}

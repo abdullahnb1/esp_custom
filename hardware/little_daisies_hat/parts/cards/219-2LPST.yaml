@@ -1,0 +1,29 @@
+# Part card for 219-2LPST (cards-comms, stage parts). Drawings are pictures: pitch 2.54, pad 2.44 x 1.13, row spacing 8.60 mm (page 4). Low profile, top tape seal, gull wing, tube.
+card: 1
+mpn: 219-2LPST
+manufacturer: CTS
+family: switch
+package:
+  name: SW_DIP
+  pins: 4
+  land: {source: datasheet, page: 4, quote: "Figure 2 – Surface Mount Gull Wing Terminal"}
+datasheet:
+  url: "https://www.ctscorp.com/wp-content/uploads/219.pdf"
+  sha256: "295865d1f06f93ecde67625b4cfcbb4c8f54cc855423c85b6d0c95c442bedb05"
+  pages: 7
+  title: "Series 219 SMD DIP Switch, 2025-11-20 Rev. D"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "99d62ff5ef3aff5c7ee19810fbdc542252999a92f5743f961c9c317f0d8b1e7e", date: 2026-12-25}
+facts:
+  voltage_max: {value: 20, unit: V, page: 2, quote: "20 VDC", unit_quote: "V", at: "switching"}
+  current_max: {value: 0.1, unit: A, page: 2, quote: "100mA @ 20 VDC", at: "switching"}
+  # contact resistance 25 m ohm initial, 50 m ohm at end of life; carry (not switched) rating 100 mA or 50 VDC (page 2)
+  shipped: {value: "Ship at ON position", unit: text, page: 1, quote: "Ship at ON position", at: "blank suffix: shipped in the ON position"}
+pins:                # the drawing numbers the switches 1, 2; pads counter-clockwise: switch 1 = 1-4, switch 2 = 2-3
+  - {number: "1", name: SW1_A, type: passive}
+  - {number: "2", name: SW2_A, type: passive}
+  - {number: "3", name: SW2_B, type: passive}
+  - {number: "4", name: SW1_B, type: passive}
+layout_notes: []
+reference: {source: none published, reason: "switch datasheet with a land pattern only"}

@@ -1,0 +1,253 @@
+# Symbol and pin-number map of every part, derived from parts.yaml, the part cards and the KiCad symbols by the librarian.
+# ref: {symbol: Lib:Name, pins: {number: net or NC}}. NC pins get a no-connect flag (hidden no_connect pins need none).
+J6: {symbol: 'Connector:Conn_01x03_Socket', pins: {'1': '+3V3', '2': 'GND', '3': 'ADC_1_IN'}}
+J7: {symbol: 'Connector:Conn_01x03_Socket', pins: {'1': '+3V3', '2': 'GND', '3': 'ADC_2_IN'}}
+J8: {symbol: 'Connector:Conn_01x03_Socket', pins: {'1': '+3V3', '2': 'GND', '3': 'DAC_1_OUT'}}
+J9: {symbol: 'Connector:Conn_01x03_Socket', pins: {'1': '+3V3', '2': 'GND', '3': 'DAC_2_OUT'}}
+R81: {symbol: 'Device:R', pins: {'1': 'ADC_1_IN', '2': 'ADC_1'}}
+R82: {symbol: 'Device:R', pins: {'1': 'ADC_2_IN', '2': 'ADC_2'}}
+R83: {symbol: 'Device:R', pins: {'1': 'DAC_1', '2': 'DAC_1_OUT'}}
+R84: {symbol: 'Device:R', pins: {'1': 'DAC_2', '2': 'DAC_2_OUT'}}
+C77: {symbol: 'Device:C', pins: {'1': 'ADC_1', '2': 'GND'}}
+C78: {symbol: 'Device:C', pins: {'1': 'ADC_2', '2': 'GND'}}
+C79: {symbol: 'Device:C', pins: {'1': 'DAC_1_OUT', '2': 'GND'}}
+C80: {symbol: 'Device:C', pins: {'1': 'DAC_2_OUT', '2': 'GND'}}
+U4: {symbol: 'Regulator_Switching:LM2596S-5', pins: {'1': '+12V', '2': 'BUCK_SW', '3': 'GND', '4': '+5V_BUCK', '5': 'GND'}}
+C19: {symbol: 'Device:C_Polarized', pins: {'1': '+12V', '2': 'GND'}}
+C62: {symbol: 'Device:C_Polarized', pins: {'1': '+12V', '2': 'GND'}}
+C61: {symbol: 'Device:C', pins: {'1': '+12V', '2': 'GND'}}
+D2: {symbol: 'Device:D_Schottky', pins: {'1': 'BUCK_SW', '2': 'GND'}}
+L1: {symbol: 'Device:L', pins: {'1': 'BUCK_SW', '2': '+5V_BUCK'}}
+C20: {symbol: 'Device:C_Polarized', pins: {'1': '+5V_BUCK', '2': 'GND'}}
+C25: {symbol: 'Device:C', pins: {'1': '+5V_BUCK', '2': 'GND'}}
+U14: {symbol: 'Interface_CAN_LIN:MCP2515-xST', pins: {'1': 'CAN_TXD', '2': 'CAN_RXD', '3': 'NC', '4': 'NC', '5': 'NC', '6': 'NC', '7': 'NC', '8': 'CAN_OSC2', '9': 'CAN_OSC1', '10': 'GND', '11': 'NC', '12': 'NC', '13': 'CAN_INT', '14': 'SPI1_SCK', '15': 'NC', '16': 'SPI1_MOSI', '17': 'SPI1_MISO', '18': 'CAN_CS', '19': 'CAN_RST_N', '20': '+3V3'}}
+R46: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'CAN_RST_N'}}
+C43: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+Y3: {symbol: 'Device:Crystal_GND24', pins: {'1': 'CAN_OSC1', '2': 'GND', '3': 'CAN_OSC2', '4': 'GND'}}
+C41: {symbol: 'Device:C', pins: {'1': 'CAN_OSC1', '2': 'GND'}}
+C42: {symbol: 'Device:C', pins: {'1': 'CAN_OSC2', '2': 'GND'}}
+U15: {symbol: 'Interface_CAN_LIN:SN65HVD230', pins: {'1': 'CAN_TXD', '2': 'GND', '3': '+3V3', '4': 'CAN_RXD', '5': 'NC', '6': 'CANL', '7': 'CANH', '8': 'GND'}}
+C44: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+SW6: {symbol: 'Switch:SW_DIP_x02', pins: {'1': 'CANH', '2': 'CANH', '3': 'CAN_T2', '4': 'CAN_T1'}}
+R45: {symbol: 'Device:R', pins: {'1': 'CAN_T1', '2': 'CANL'}}
+R51: {symbol: 'Device:R', pins: {'1': 'CAN_T2', '2': 'CANL'}}
+J23: {symbol: 'Connector_Generic_MountingPin:Conn_01x04_MountingPin', pins: {'1': '+5V', '2': 'CANH', '3': 'CANL', '4': 'GND', 'MP': 'GND'}}
+U6: {symbol: 'Driver_Motor:TB6612FNG', pins: {'1': 'DC_A_P', '2': 'DC_A_P', '3': 'GND', '4': 'GND', '5': 'DC_A_N', '6': 'DC_A_N', '7': 'DC_B_N', '8': 'DC_B_N', '9': 'GND', '10': 'GND', '11': 'DC_B_P', '12': 'DC_B_P', '13': '+12V', '14': '+12V', '15': 'PWMB', '16': 'BIN2', '17': 'BIN1', '18': 'GND', '19': 'MOTOR_STBY', '20': '+3V3', '21': 'AIN1', '22': 'AIN2', '23': 'PWMA', '24': '+12V'}}
+J15: {symbol: 'Connector:Screw_Terminal_01x02', pins: {'1': 'DC_A_P', '2': 'DC_A_N'}}
+J10: {symbol: 'Connector:Screw_Terminal_01x02', pins: {'1': 'DC_B_P', '2': 'DC_B_N'}}
+C11: {symbol: 'Device:C_Polarized', pins: {'1': '+12V', '2': 'GND'}}
+C65: {symbol: 'Device:C', pins: {'1': '+12V', '2': 'GND'}}
+C12: {symbol: 'Device:C', pins: {'1': '+12V', '2': 'GND'}}
+C10: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C90: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+R11: {symbol: 'Device:R', pins: {'1': 'MOTOR_STBY', '2': 'GND'}}
+U3: {symbol: 'RF_Module:ESP32-S3-WROOM-1', pins: {'1': 'GND', '2': '+3V3', '3': 'ESP_EN', '4': 'PWMA', '5': 'AIN1', '6': 'MOTOR_STBY', '7': 'BIN1', '8': 'BIN2', '9': 'PWMB', '10': 'TTL_TX', '11': 'TTL_RX', '12': 'AIN2', '13': 'USB_DN_MCU', '14': 'USB_DP_MCU', '15': 'NC', '16': 'NC', '17': 'STEP', '18': 'STEP_EN_N', '19': 'DIR', '20': 'STEP_DIAG', '21': 'STEP_UART', '22': 'EXT_MISO', '23': 'EXT_MOSI', '24': 'EXT_SCK', '25': 'EXT_CS', '26': 'NC', '27': 'ESP_BOOT', '28': 'SERVO_4', '29': 'SERVO_3', '30': 'SERVO_2', '31': 'SERVO_1', '32': 'PWR_FAIL_N', '33': 'ESP_LINK_RX', '34': 'ESP_LINK_TX', '35': 'NC', '36': 'ESP_RXD0', '37': 'ESP_TXD0', '38': 'MON_ALERT_N', '39': 'NC', '40': 'GND', '41': 'GND'}}
+C7: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C8: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C13: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+R4: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'ESP_EN'}}
+C5: {symbol: 'Device:C', pins: {'1': 'ESP_EN', '2': 'GND'}}
+SW1: {symbol: 'Switch:SW_Push', pins: {'1': 'ESP_EN_SW', '2': 'GND'}}
+R5: {symbol: 'Device:R', pins: {'1': 'ESP_EN', '2': 'ESP_EN_SW'}}
+R6: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'ESP_BOOT'}}
+SW2: {symbol: 'Switch:SW_Push', pins: {'1': 'ESP_BOOT_SW', '2': 'GND'}}
+R10: {symbol: 'Device:R', pins: {'1': 'ESP_BOOT', '2': 'ESP_BOOT_SW'}}
+Q2: {symbol: 'Transistor_FET:BSS138', pins: {'1': 'ESP_RST_G', '2': 'GND', '3': 'ESP_EN'}}
+R7: {symbol: 'Device:R', pins: {'1': 'ESP_RST_REQ', '2': 'ESP_RST_G'}}
+R61: {symbol: 'Device:R', pins: {'1': 'ESP_RST_G', '2': 'GND'}}
+TP7: {symbol: 'Connector:TestPoint', pins: {'1': 'ESP_TXD0'}}
+TP8: {symbol: 'Connector:TestPoint', pins: {'1': 'ESP_RXD0'}}
+SW4: {symbol: 'Switch:SW_SPDT', pins: {'1': '+3V3_SENS', '2': 'V_I2C', '3': '+5V'}}
+U18: {symbol: 'Logic_LevelTranslator:TXS0102DCU', pins: {'1': 'EXT_SCL', '2': 'GND', '3': '+3V3_SENS', '4': 'SCL', '5': 'SDA', '6': 'I2C_OE', '7': 'V_I2C', '8': 'EXT_SDA'}}
+C48: {symbol: 'Device:C', pins: {'1': '+3V3_SENS', '2': 'GND'}}
+C59: {symbol: 'Device:C', pins: {'1': 'V_I2C', '2': 'GND'}}
+R59: {symbol: 'Device:R', pins: {'1': '+3V3_SENS', '2': 'I2C_OE'}}
+R22: {symbol: 'Device:R', pins: {'1': 'V_I2C', '2': 'EXT_SDA'}}
+R23: {symbol: 'Device:R', pins: {'1': 'V_I2C', '2': 'EXT_SCL'}}
+J14: {symbol: 'Connector:Conn_01x04_Socket', pins: {'1': 'GND', '2': 'V_I2C', '3': 'EXT_SCL', '4': 'EXT_SDA'}}
+SW5: {symbol: 'Switch:SW_SPDT', pins: {'1': '+3V3', '2': 'V_SPI', '3': '+5V'}}
+U19: {symbol: 'Logic_LevelTranslator:TXS0104EPW', pins: {'1': '+3V3', '2': 'EXT_CS', '3': 'EXT_SCK', '4': 'EXT_MISO', '5': 'EXT_MOSI', '6': 'NC', '7': 'GND', '8': 'SPI_OE', '9': 'NC', '10': 'EXT_MOSI_HV', '11': 'EXT_MISO_HV', '12': 'EXT_SCK_HV', '13': 'EXT_CS_HV', '14': 'V_SPI'}}
+C50: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C51: {symbol: 'Device:C', pins: {'1': 'V_SPI', '2': 'GND'}}
+R53: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'SPI_OE'}}
+J11: {symbol: 'Connector:Conn_01x06_Pin', pins: {'1': 'V_SPI', '2': 'GND', '3': 'EXT_SCK_HV', '4': 'EXT_MOSI_HV', '5': 'EXT_MISO_HV', '6': 'EXT_CS_HV'}}
+U9: {symbol: 'Sensor_Motion:BNO055', pins: {'1': 'NC', '2': 'GND', '3': '+3V3_SENS', '4': 'BNO_BOOT', '5': 'GND', '6': 'GND', '7': 'NC', '8': 'NC', '9': 'BNO_CAP', '10': 'NC', '11': 'BNO_NRST', '12': 'NC', '13': 'NC', '14': 'IMU_INT', '15': 'NC', '16': 'NC', '17': 'GND', '18': 'GND', '19': 'SCL', '20': 'SDA', '21': 'NC', '22': 'NC', '23': 'NC', '24': 'NC', '25': 'GND', '26': 'NC', '27': 'NC', '28': '+3V3_SENS'}}
+C21: {symbol: 'Device:C', pins: {'1': '+3V3_SENS', '2': 'GND'}}
+C22: {symbol: 'Device:C', pins: {'1': '+3V3_SENS', '2': 'GND'}}
+C23: {symbol: 'Device:C', pins: {'1': 'BNO_CAP', '2': 'GND'}}
+R27: {symbol: 'Device:R', pins: {'1': '+3V3_SENS', '2': 'BNO_BOOT'}}
+R28: {symbol: 'Device:R', pins: {'1': '+3V3_SENS', '2': 'BNO_NRST'}}
+R20: {symbol: 'Device:R', pins: {'1': '+3V3_SENS', '2': 'SDA'}}
+R21: {symbol: 'Device:R', pins: {'1': '+3V3_SENS', '2': 'SCL'}}
+D10: {symbol: 'Diode:SS34', pins: {'1': '+5V_SYS', '2': 'VBUS'}}
+U2: {symbol: 'Regulator_Linear:AMS1117-3.3', pins: {'1': 'GND', '2': '+3V3_REG', '3': '+5V_SYS'}}
+C3: {symbol: 'Device:C', pins: {'1': '+5V_SYS', '2': 'GND'}}
+C4: {symbol: 'Device:C_Polarized', pins: {'1': '+3V3_REG', '2': 'GND'}}
+Q8: {symbol: 'Transistor_FET:AO3401A', pins: {'1': 'VBUS', '2': '+5V_SYS', '3': '+5V'}}
+R97: {symbol: 'Device:R', pins: {'1': 'VBUS', '2': 'GND'}}
+TP11: {symbol: 'Connector:TestPoint', pins: {'1': '+5V_SYS'}}
+R24: {symbol: 'Device:R', pins: {'1': '+12V_IN', '2': '+12V'}}
+R25: {symbol: 'Device:R', pins: {'1': '+5V_BUCK', '2': '+5V'}}
+R26: {symbol: 'Device:R', pins: {'1': '+3V3_REG', '2': '+3V3_RAW'}}
+FB1: {symbol: 'Device:FerriteBead', pins: {'1': '+3V3_RAW', '2': '+3V3'}}
+C6: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+U10: {symbol: 'Power_Management:INA3221', pins: {'1': '+3V3_RAW', '2': '+3V3_REG', '3': 'GND', '4': '+3V3_SENS', '5': 'GND', '6': 'SCL', '7': 'SDA', '8': 'MON_ALERT_N', '9': 'MON_ALERT_N', '10': 'NC', '11': '+12V', '12': '+12V_IN', '13': 'NC', '14': '+5V', '15': '+5V_BUCK', '16': '+3V3_SENS', '17': 'GND'}}
+C24: {symbol: 'Device:C', pins: {'1': '+3V3_SENS', '2': 'GND'}}
+R29: {symbol: 'Device:R', pins: {'1': '+3V3_SENS', '2': 'MON_ALERT_N'}}
+DISP1: {symbol: 'little_daisies:ER-OLED0.91-3W', pins: {'1': 'OLED_C2P', '2': 'OLED_C2N', '3': 'OLED_C1P', '4': 'OLED_C1N', '5': 'OLED_VBAT', '6': 'GND', '7': '+3V3', '8': 'OLED_CS', '9': 'OLED_RST', '10': 'OLED_DC', '11': 'SPI1_SCK', '12': 'SPI1_MOSI', '13': 'OLED_IREF', '14': 'OLED_VCOMH', '15': 'OLED_VCC', 'MP': 'GND'}}
+U20: {symbol: 'Regulator_Linear:SPX3819M5-L', pins: {'1': '+5V_SYS', '2': 'GND', '3': 'OLED_RST', '4': 'OLED_VBAT_FB', '5': 'OLED_VBAT'}}
+R80: {symbol: 'Device:R', pins: {'1': 'OLED_VBAT', '2': 'OLED_VBAT_FB'}}
+R85: {symbol: 'Device:R', pins: {'1': 'OLED_VBAT_FB', '2': 'GND'}}
+R58: {symbol: 'Device:R', pins: {'1': 'OLED_IREF', '2': 'GND'}}
+R57: {symbol: 'Device:R', pins: {'1': 'OLED_RST', '2': 'GND'}}
+C53: {symbol: 'Device:C', pins: {'1': 'OLED_C2P', '2': 'OLED_C2N'}}
+C54: {symbol: 'Device:C', pins: {'1': 'OLED_C1P', '2': 'OLED_C1N'}}
+C55: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C83: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C56: {symbol: 'Device:C', pins: {'1': 'OLED_VBAT', '2': 'GND'}}
+C81: {symbol: 'Device:C', pins: {'1': '+5V_SYS', '2': 'GND'}}
+C57: {symbol: 'Device:C', pins: {'1': 'OLED_VCOMH', '2': 'GND'}}
+C58: {symbol: 'Device:C', pins: {'1': 'OLED_VCC', '2': 'GND'}}
+C82: {symbol: 'Device:C', pins: {'1': 'OLED_VCC', '2': 'GND'}}
+TP14: {symbol: 'Connector:TestPoint', pins: {'1': 'OLED_VBAT'}}
+J13: {symbol: 'Connector_Generic:Conn_02x20_Odd_Even', pins: {'1': 'PI_3V3', '2': 'NC', '3': 'PI_SDA', '4': 'NC', '5': 'PI_SCL', '6': 'GND', '7': 'NC', '8': 'PI_TXD_H', '9': 'GND', '10': 'PI_RXD_H', '11': 'PI_IRQ_H', '12': 'NC', '13': 'RP_RST_REQ', '14': 'GND', '15': 'ESP_RST_REQ', '16': 'NC', '17': 'PI_3V3', '18': 'PI_SWDIO_H', '19': 'PI_MOSI_H', '20': 'GND', '21': 'PI_MISO_H', '22': 'PI_SWCLK_H', '23': 'PI_SCLK_H', '24': 'PI_CE0_H', '25': 'GND', '26': 'NC', '27': 'NC', '28': 'NC', '29': 'NC', '30': 'GND', '31': 'NC', '32': 'NC', '33': 'NC', '34': 'GND', '35': 'NC', '36': 'NC', '37': 'NC', '38': 'NC', '39': 'GND', '40': 'NC'}}
+R71: {symbol: 'Device:R', pins: {'1': 'PI_TXD_H', '2': 'PI_TX'}}
+R72: {symbol: 'Device:R', pins: {'1': 'PI_RXD_H', '2': 'PI_RX'}}
+R76: {symbol: 'Device:R', pins: {'1': 'PI_CE0_H', '2': 'PI_CE0'}}
+R77: {symbol: 'Device:R', pins: {'1': 'PI_IRQ_H', '2': 'PI_IRQ'}}
+R73: {symbol: 'Device:R', pins: {'1': 'PI_SCLK_H', '2': 'PI_SCLK'}}
+R74: {symbol: 'Device:R', pins: {'1': 'PI_MOSI_H', '2': 'PI_MOSI'}}
+R75: {symbol: 'Device:R', pins: {'1': 'PI_MISO_H', '2': 'PI_MISO'}}
+R78: {symbol: 'Device:R', pins: {'1': 'PI_SWDIO_H', '2': 'SWDIO'}}
+R79: {symbol: 'Device:R', pins: {'1': 'PI_SWCLK_H', '2': 'SWCLK'}}
+Q4: {symbol: 'Transistor_FET:BSS138', pins: {'1': 'PI_3V3', '2': 'PI_SDA', '3': 'SDA_ISO'}}
+Q5: {symbol: 'Transistor_FET:BSS138', pins: {'1': 'PI_3V3', '2': 'PI_SCL', '3': 'SCL_ISO'}}
+H1: {symbol: 'Mechanical:MountingHole', pins: {}}
+H2: {symbol: 'Mechanical:MountingHole', pins: {}}
+H3: {symbol: 'Mechanical:MountingHole', pins: {}}
+H4: {symbol: 'Mechanical:MountingHole', pins: {}}
+Q6: {symbol: 'Transistor_FET:BSS138', pins: {'1': '+3V3_SENS', '2': 'SDA', '3': 'SDA_ISO'}}
+Q7: {symbol: 'Transistor_FET:BSS138', pins: {'1': '+3V3_SENS', '2': 'SCL', '3': 'SCL_ISO'}}
+R93: {symbol: 'Device:R', pins: {'1': 'PI_3V3', '2': 'GND'}}
+J16: {symbol: 'Connector:Screw_Terminal_01x02', pins: {'1': 'VIN', '2': 'GND'}}
+F1: {symbol: 'Device:Fuse', pins: {'1': 'VIN', '2': 'VIN_FUSED'}}
+Q1: {symbol: 'little_daisies:AO4407A', pins: {'1': '+12V_IN', '2': '+12V_IN', '3': '+12V_IN', '4': 'RPP_GATE', '5': 'VIN_FUSED', '6': 'VIN_FUSED', '7': 'VIN_FUSED', '8': 'VIN_FUSED'}}
+R60: {symbol: 'Device:R', pins: {'1': 'RPP_GATE', '2': 'GND'}}
+D11: {symbol: 'Device:D_Zener', pins: {'1': '+12V_IN', '2': 'GND'}}
+C60: {symbol: 'Device:C', pins: {'1': '+12V_IN', '2': 'GND'}}
+J28: {symbol: 'Connector_Generic:Conn_01x02', pins: {'1': '+12V_OUT', '2': 'GND'}}
+J32: {symbol: 'Connector_Generic:Conn_01x02', pins: {'1': '+5V', '2': 'GND'}}
+D7: {symbol: 'Device:LED', pins: {'1': 'GND', '2': 'LED_3V3_A'}}
+R49: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'LED_3V3_A'}}
+D8: {symbol: 'Device:LED', pins: {'1': 'GND', '2': 'LED_5V_A'}}
+R50: {symbol: 'Device:R', pins: {'1': '+5V', '2': 'LED_5V_A'}}
+D9: {symbol: 'Device:LED', pins: {'1': 'GND', '2': 'LED_12V_A'}}
+R52: {symbol: 'Device:R', pins: {'1': '+12V', '2': 'LED_12V_A'}}
+TP1: {symbol: 'Connector:TestPoint', pins: {'1': '+12V'}}
+TP2: {symbol: 'Connector:TestPoint', pins: {'1': '+5V'}}
+TP3: {symbol: 'Connector:TestPoint', pins: {'1': '+3V3'}}
+TP4: {symbol: 'Connector:TestPoint', pins: {'1': '+3V3_SENS'}}
+TP5: {symbol: 'Connector:TestPoint', pins: {'1': '+5V_AUX'}}
+TP6: {symbol: 'Connector:TestPoint', pins: {'1': 'GND'}}
+F2: {symbol: 'Device:Fuse', pins: {'1': '+12V', '2': '+12V_OUT'}}
+U11: {symbol: 'MCU_RaspberryPi:RP2040', pins: {'1': '+3V3', '2': 'PI_RX', '3': 'PI_TX', '4': 'RS485_TX', '5': 'RS485_DE', '6': 'SDA', '7': 'RS485_RX', '8': 'IMU_INT', '9': 'BNO_NRST', '10': '+3V3', '11': 'LED_DATA', '12': 'DAC_2', '13': 'SPI1_SCK', '14': 'OLED_RST', '15': 'DAC_1', '16': 'OLED_DC', '17': 'OLED_CS', '18': 'SPI1_MOSI', '19': 'GND', '20': 'RP_XIN', '21': 'RP_XOUT', '22': '+3V3', '23': 'RP_1V1', '24': 'SWCLK', '25': 'SWDIO', '26': 'RP_RUN', '27': 'PI_MOSI', '28': 'PI_CE0', '29': 'PI_IRQ', '30': 'PI_MISO', '31': 'ESP_LINK_RX', '32': 'ESP_LINK_TX', '33': '+3V3', '34': 'PI_SCLK', '35': 'MON_ALERT_N', '36': 'SPI1_MISO', '37': 'SCL', '38': 'ADC_1', '39': 'ADC_2', '40': 'CAN_CS', '41': 'CAN_INT', '42': '+3V3', '43': '+3V3', '44': '+3V3', '45': 'RP_1V1', '46': 'RP_USB_DM', '47': 'RP_USB_DP', '48': '+3V3', '49': '+3V3', '50': 'RP_1V1', '51': 'QSPI_SD3', '52': 'QSPI_SCLK', '53': 'QSPI_SD0', '54': 'QSPI_SD2', '55': 'QSPI_SD1', '56': 'QSPI_SS', '57': 'GND'}}
+U12: {symbol: 'Memory_Flash:W25Q16JVSS', pins: {'1': 'QSPI_SS', '2': 'QSPI_SD1', '3': 'QSPI_SD2', '4': 'GND', '5': 'QSPI_SD0', '6': 'QSPI_SCLK', '7': 'QSPI_SD3', '8': '+3V3'}}
+C35: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C36: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C37: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C40: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C67: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C68: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C69: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C70: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C71: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C34: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C38: {symbol: 'Device:C', pins: {'1': 'RP_1V1', '2': 'GND'}}
+C39: {symbol: 'Device:C', pins: {'1': 'RP_1V1', '2': 'GND'}}
+C72: {symbol: 'Device:C', pins: {'1': 'RP_1V1', '2': 'GND'}}
+Y2: {symbol: 'Device:Crystal_GND24', pins: {'1': 'RP_XIN', '2': 'GND', '3': 'RP_XOUT_R', '4': 'GND'}}
+R42: {symbol: 'Device:R', pins: {'1': 'RP_XOUT', '2': 'RP_XOUT_R'}}
+C32: {symbol: 'Device:C', pins: {'1': 'RP_XIN', '2': 'GND'}}
+C33: {symbol: 'Device:C', pins: {'1': 'RP_XOUT_R', '2': 'GND'}}
+R40: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'QSPI_SS'}}
+R41: {symbol: 'Device:R', pins: {'1': 'QSPI_SS', '2': 'BOOTSEL_SW'}}
+SW3: {symbol: 'Switch:SW_Push', pins: {'1': 'BOOTSEL_SW', '2': 'GND'}}
+R43: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'RP_RUN'}}
+Q3: {symbol: 'Transistor_FET:BSS138', pins: {'1': 'RP_RST_G', '2': 'GND', '3': 'RP_RUN'}}
+R67: {symbol: 'Device:R', pins: {'1': 'RP_RST_REQ', '2': 'RP_RST_G'}}
+R68: {symbol: 'Device:R', pins: {'1': 'RP_RST_G', '2': 'GND'}}
+J17: {symbol: 'Connector:Conn_01x03_Pin', pins: {'1': 'SWCLK', '2': 'GND', '3': 'SWDIO'}}
+R69: {symbol: 'Device:R', pins: {'1': 'RP_USB_DP', '2': 'RP_USB_DP_TP'}}
+R70: {symbol: 'Device:R', pins: {'1': 'RP_USB_DM', '2': 'RP_USB_DM_TP'}}
+TP9: {symbol: 'Connector:TestPoint', pins: {'1': 'RP_USB_DP_TP'}}
+TP10: {symbol: 'Connector:TestPoint', pins: {'1': 'RP_USB_DM_TP'}}
+TP15: {symbol: 'Connector:TestPoint', pins: {'1': 'RP_1V1'}}
+U16: {symbol: 'Interface_UART:SP3485EN', pins: {'1': 'RS485_RX', '2': 'RS485_DE', '3': 'RS485_DE', '4': 'RS485_TX', '5': 'GND', '6': 'RS485_A', '7': 'RS485_B', '8': '+3V3'}}
+C45: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+R47: {symbol: 'Device:R', pins: {'1': 'RS485_A', '2': 'RS485_B'}}
+R54: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'RS485_A'}}
+R55: {symbol: 'Device:R', pins: {'1': 'RS485_B', '2': 'GND'}}
+R95: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'RS485_RX'}}
+R96: {symbol: 'Device:R', pins: {'1': 'RS485_DE', '2': 'GND'}}
+J24: {symbol: 'Connector_Generic_MountingPin:Conn_01x04_MountingPin', pins: {'1': '+5V', '2': 'RS485_A', '3': 'RS485_B', '4': 'GND', 'MP': 'GND'}}
+U8: {symbol: 'little_daisies:MAX6793TPSD2+', pins: {'1': '+3V3_SENS', '2': '+3V3_SENS', '3': 'GND', '4': 'PWR_FAIL_N', '5': '+3V3_SENS', '6': '+3V3_SENS', '7': 'GND', '8': 'BNO_NRST', '9': 'GND', '10': 'NC', '11': 'GND', '12': '+3V3_SENS', '13': '+5V_AUX', '14': '+5V_AUX', '15': '+12V', '16': 'PFI_DIV', '17': '+12V', '18': '+12V', '19': 'NC', '20': '+12V', '21': 'GND'}}
+C16: {symbol: 'Device:C', pins: {'1': '+12V', '2': 'GND'}}
+C17: {symbol: 'Device:C', pins: {'1': '+3V3_SENS', '2': 'GND'}}
+C18: {symbol: 'Device:C', pins: {'1': '+5V_AUX', '2': 'GND'}}
+R30: {symbol: 'Device:R', pins: {'1': '+12V', '2': 'PFI_DIV'}}
+R31: {symbol: 'Device:R', pins: {'1': 'PFI_DIV', '2': 'GND'}}
+R32: {symbol: 'Device:R', pins: {'1': '+3V3_SENS', '2': 'PWR_FAIL_N'}}
+R94: {symbol: 'Device:R', pins: {'1': 'PWR_FAIL_N', '2': 'PFI_DIV'}}
+C84: {symbol: 'Device:C', pins: {'1': 'PFI_DIV', '2': 'GND'}}
+J2: {symbol: 'Connector:Conn_01x03_Pin', pins: {'1': 'GND', '2': '+5V', '3': 'SERVO_1_OUT'}}
+J4: {symbol: 'Connector:Conn_01x03_Pin', pins: {'1': 'GND', '2': '+5V', '3': 'SERVO_2_OUT'}}
+J5: {symbol: 'Connector:Conn_01x03_Pin', pins: {'1': 'GND', '2': '+5V', '3': 'SERVO_3_OUT'}}
+J3: {symbol: 'Connector:Conn_01x03_Pin', pins: {'1': 'GND', '2': '+5V', '3': 'SERVO_4_OUT'}}
+R63: {symbol: 'Device:R', pins: {'1': 'SERVO_1', '2': 'SERVO_1_OUT'}}
+R64: {symbol: 'Device:R', pins: {'1': 'SERVO_2', '2': 'SERVO_2_OUT'}}
+R65: {symbol: 'Device:R', pins: {'1': 'SERVO_3', '2': 'SERVO_3_OUT'}}
+R66: {symbol: 'Device:R', pins: {'1': 'SERVO_4', '2': 'SERVO_4_OUT'}}
+C64: {symbol: 'Device:C_Polarized', pins: {'1': '+5V', '2': 'GND'}}
+D13: {symbol: 'Device:D_Schottky', pins: {'1': 'LED_VDD', '2': '+5V'}}
+C73: {symbol: 'Device:C', pins: {'1': 'LED_VDD', '2': 'GND'}}
+C47: {symbol: 'Device:C', pins: {'1': 'LED_VDD', '2': 'GND'}}
+C74: {symbol: 'Device:C', pins: {'1': 'LED_VDD', '2': 'GND'}}
+C75: {symbol: 'Device:C', pins: {'1': 'LED_VDD', '2': 'GND'}}
+C76: {symbol: 'Device:C', pins: {'1': 'LED_VDD', '2': 'GND'}}
+R48: {symbol: 'Device:R', pins: {'1': 'LED_DATA', '2': 'LED_D0'}}
+D3: {symbol: 'LED:WS2812B-2020', pins: {'1': 'LED_D1', '2': 'GND', '3': 'LED_D0', '4': 'LED_VDD'}}
+D4: {symbol: 'LED:WS2812B-2020', pins: {'1': 'LED_D2', '2': 'GND', '3': 'LED_D1', '4': 'LED_VDD'}}
+D5: {symbol: 'LED:WS2812B-2020', pins: {'1': 'LED_D3', '2': 'GND', '3': 'LED_D2', '4': 'LED_VDD'}}
+D6: {symbol: 'LED:WS2812B-2020', pins: {'1': 'NC', '2': 'GND', '3': 'LED_D3', '4': 'LED_VDD'}}
+TP13: {symbol: 'Connector:TestPoint', pins: {'1': 'LED_VDD'}}
+U13: {symbol: 'Driver_Motor:TMC2209-LA', pins: {'1': 'STEP_OB2', '2': 'STEP_EN_N', '3': 'GND', '4': 'STEP_CPO', '5': 'STEP_CPI', '6': 'STEP_VCP', '7': 'GND', '8': 'STEP_5VOUT', '9': 'GND', '10': 'GND', '11': 'STEP_DIAG', '12': 'NC', '13': 'GND', '14': 'STEP_PDN', '15': '+3V3', '16': 'STEP', '17': 'STEP_VREF', '18': 'GND', '19': 'DIR', '20': 'GND', '21': 'STEP_OA2', '22': '+12V', '23': 'STEP_BRA', '24': 'STEP_OA1', '25': GND, '26': 'STEP_OB1', '27': 'STEP_BRB', '28': '+12V', '29': 'GND'}}
+R62: {symbol: 'Device:R', pins: {'1': 'STEP_UART', '2': 'STEP_PDN'}}
+R90: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'STEP_PDN'}}
+R33: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'STEP_EN_N'}}
+R35: {symbol: 'Device:R', pins: {'1': 'STEP_BRA', '2': 'GND'}}
+R36: {symbol: 'Device:R', pins: {'1': 'STEP_BRB', '2': 'GND'}}
+R37: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'STEP_VREF'}}
+R38: {symbol: 'Device:R', pins: {'1': 'STEP_VREF', '2': 'GND'}}
+C26: {symbol: 'Device:C', pins: {'1': '+12V', '2': 'GND'}}
+C66: {symbol: 'Device:C', pins: {'1': '+12V', '2': 'GND'}}
+C27: {symbol: 'Device:C', pins: {'1': '+12V', '2': 'GND'}}
+C92: {symbol: 'Device:C', pins: {'1': '+12V', '2': 'GND'}}
+C91: {symbol: 'Device:C_Polarized', pins: {'1': '+12V', '2': 'GND'}}
+C28: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C29: {symbol: 'Device:C', pins: {'1': 'STEP_5VOUT', '2': 'GND'}}
+C30: {symbol: 'Device:C', pins: {'1': 'STEP_VCP', '2': '+12V'}}
+C31: {symbol: 'Device:C', pins: {'1': 'STEP_CPO', '2': 'STEP_CPI'}}
+J27: {symbol: 'Connector_Generic:Conn_01x04', pins: {'1': 'STEP_OA1', '2': 'STEP_OA2', '3': 'STEP_OB1', '4': 'STEP_OB2'}}
+U17: {symbol: 'Logic_LevelTranslator:TXS0102DCU', pins: {'1': 'TTL_RX_5V', '2': 'GND', '3': '+3V3', '4': 'TTL_RX', '5': 'TTL_TX', '6': 'TTL_OE', '7': '+5V', '8': 'TTL_TX_5V'}}
+C46: {symbol: 'Device:C', pins: {'1': '+3V3', '2': 'GND'}}
+C52: {symbol: 'Device:C', pins: {'1': '+5V', '2': 'GND'}}
+R56: {symbol: 'Device:R', pins: {'1': '+3V3', '2': 'TTL_OE'}}
+J25: {symbol: 'Connector_Generic_MountingPin:Conn_01x04_MountingPin', pins: {'1': '+5V', '2': 'TTL_TX_5V', '3': 'TTL_RX_5V', '4': 'GND', 'MP': 'GND'}}
+J1: {symbol: 'Connector:USB_C_Receptacle_USB2.0_16P', pins: {'A1': 'GND', 'A4': 'VBUS', 'A5': 'USB_CC1', 'A6': 'USB_DP_CON', 'A7': 'USB_DN_CON', 'A8': 'NC', 'A9': 'VBUS', 'A12': 'GND', 'B1': 'GND', 'B4': 'VBUS', 'B5': 'USB_CC2', 'B6': 'USB_DP_CON', 'B7': 'USB_DN_CON', 'B8': 'NC', 'B9': 'VBUS', 'B12': 'GND', 'SH': 'GND'}}
+R1: {symbol: 'Device:R', pins: {'1': 'USB_CC1', '2': 'GND'}}
+R2: {symbol: 'Device:R', pins: {'1': 'USB_CC2', '2': 'GND'}}
+U1: {symbol: 'Power_Protection:USBLC6-2SC6', pins: {'1': 'USB_DN_CON', '2': 'GND', '3': 'USB_DP_CON', '4': 'USB_DP', '5': 'VBUS', '6': 'USB_DN'}}
+C1: {symbol: 'Device:C', pins: {'1': 'VBUS', '2': 'GND'}}
+R91: {symbol: 'Device:R', pins: {'1': 'USB_DN', '2': 'USB_DN_MCU'}}
+R92: {symbol: 'Device:R', pins: {'1': 'USB_DP', '2': 'USB_DP_MCU'}}
+TP12: {symbol: 'Connector:TestPoint', pins: {'1': 'VBUS'}}

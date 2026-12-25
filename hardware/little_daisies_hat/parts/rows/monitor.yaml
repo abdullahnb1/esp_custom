@@ -1,0 +1,101 @@
+monitor:
+  - refs: [R24]
+    function: "current shunt +12V, INA3221 channel 1"
+    family: resistor
+    value: "10mR"
+    mpn: RL1206FR-7W0R01L
+    manufacturer: Yageo
+    rating: {power: 0.5}
+    source: "RS Components listing of RL1206FR-7W0R01L: 10 mohm 1206 +-1% 0.5 W (plain RL1206FR-070R01L is 1/4 W: Yageo RL datasheet, \"RL1206=1/4 W\")"
+    package: "1206"
+    footprint: Resistor_SMD:R_1206_3216Metric
+    pins: {"1": "+12V_IN", "2": "+12V"}
+    origin: chosen
+    dissipation: 0.25
+    note: "5.0 A worst case (project.yaml rail current) squared x 10 mohm"
+  - refs: [R25]
+    function: "current shunt +5V, INA3221 channel 2"
+    family: resistor
+    value: "10mR"
+    mpn: RL1206FR-7W0R01L
+    manufacturer: Yageo
+    rating: {power: 0.5}
+    source: "RS Components listing of RL1206FR-7W0R01L: 10 mohm 1206 +-1% 0.5 W (plain RL1206FR-070R01L is 1/4 W: Yageo RL datasheet, \"RL1206=1/4 W\")"
+    package: "1206"
+    footprint: Resistor_SMD:R_1206_3216Metric
+    pins: {"1": "+5V_BUCK", "2": "+5V"}
+    origin: chosen
+    dissipation: 0.09
+    note: "3.0 A worst case (project.yaml rail current) squared x 10 mohm"
+  - refs: [R26]
+    function: "current shunt +3V3, INA3221 channel 3"
+    family: resistor
+    value: "10mR"
+    mpn: RL1206FR-7W0R01L
+    manufacturer: Yageo
+    rating: {power: 0.5}
+    source: "RS Components listing of RL1206FR-7W0R01L: 10 mohm 1206 +-1% 0.5 W (plain RL1206FR-070R01L is 1/4 W: Yageo RL datasheet, \"RL1206=1/4 W\")"
+    package: "1206"
+    footprint: Resistor_SMD:R_1206_3216Metric
+    pins: {"1": "+3V3_REG", "2": "+3V3_RAW"}
+    origin: chosen
+    dissipation: 0.0064
+    note: "0.8 A worst case (project.yaml rail current) squared x 10 mohm"
+  - refs: [FB1]
+    function: ferrite bead from the 3.3 V shunt to +3V3
+    family: ferrite
+    value: 100R@100MHz
+    mpn: BLM18EG101TN1D
+    manufacturer: Murata
+    rating: {current_max: 2, impedance: 100, dcr: 0.045}
+    source: "Future Electronics / DigiKey listing: 100 ohm at 100 MHz, 2000 mA, 45 mohm max; ROMER stock"
+    package: "0603"
+    footprint: Inductor_SMD:L_0603_1608Metric
+    pins: {"1": +3V3_RAW, "2": +3V3}
+    origin: chosen
+  - refs: [C6]
+    function: "bulk on +3V3 after the ferrite"
+    family: capacitor-ceramic
+    value: 10uF
+    mpn: CL21B106KPQNNNE
+    manufacturer: Samsung
+    rating: {voltage: 10}
+    source: "DigiKey CL21B106KPQNNNE: 10 uF +-10% 10V X7R 0805 (the ROMER list says 16 V: wrong)"
+    package: "0805"
+    footprint: Capacitor_SMD:C_0805_2012Metric
+    pins: {"1": "+3V3", "2": "GND"}
+    origin: chosen
+  - refs: [U10]
+    function: three-channel current and voltage monitor, I2C address 0x40
+    mpn: INA3221AIRGVR
+    manufacturer: Texas Instruments
+    package: VQFN-16
+    footprint: Package_DFN_QFN:Texas_RGV0016A_VQFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm
+    card: INA3221AIRGVR
+    pins: {"1": +3V3_RAW, "2": +3V3_REG, "3": GND, "4": +3V3_SENS, "5": GND, "6": SCL, "7": SDA, "8": MON_ALERT_N, "9": MON_ALERT_N, "11": +12V, "12": +12V_IN, "14": +5V, "15": +5V_BUCK, "16": +3V3_SENS, "17": GND}
+    origin: chosen
+    note: "pins 10 (PV) and 13 (TC) not connected"
+  - refs: [C24]
+    function: "INA3221 VS bypass"
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    rating: {voltage: 16}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Capacitor MLCC 100nF 16V 0402"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": "+3V3_SENS", "2": "GND"}
+    origin: chosen
+  - refs: [R29]
+    function: "pull-up of the joined open-drain alerts"
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.25}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 10k Ohm 1/4W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "+3V3_SENS", "2": "MON_ALERT_N"}
+    origin: chosen

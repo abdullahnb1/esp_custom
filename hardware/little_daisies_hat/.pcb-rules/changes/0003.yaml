@@ -1,0 +1,203 @@
+# Change record (pcbrules change). Written by the tool; format in kb/SCHEMA.md ("Change records").
+id: '0003'
+text: 'Placement refined while routing by hand: CAN crystal moved next to the crystal
+  pins of U14 (it stood on the wrong side), U15 turned, C41-C44, R46 and R51 with
+  it; C36, C37, C12 and R69 shifted by up to 2 mm to free pins of the RP2040 and U6'
+by: Claude Code
+time: '2026-12-25T16:08:54'
+stage: placement
+asked_stage: null
+proposed: false
+blocks:
+- dc_motors
+- rp2040
+- can
+parts:
+  U14:
+  - can
+  U15:
+  - can
+  Y3:
+  - can
+  C41:
+  - can
+  C42:
+  - can
+  C43:
+  - can
+  C44:
+  - can
+  R46:
+  - can
+  R51:
+  - can
+  C36:
+  - rp2040
+  C37:
+  - rp2040
+  C12:
+  - dc_motors
+  R69:
+  - rp2040
+blocks_from:
+  how: named
+  why: '--parts: can (U14, U15, Y3, C41, C42, C43, C44, R46, R51), rp2040 (C36, C37,
+    R69), dc_motors (C12)'
+reopened:
+- placement/dc_motors
+- placement/rp2040
+- placement/can
+changed: []
+artifacts:
+  requirements: 2609fe443a0d440044c383c4a18d7ba3c4ec787a90f8c8becee65deee4696791
+  interview: ed8c2f6c47a7b902bab2f8dc804cdbfd6c802c92260ce361c8d715a851feb8fa
+  blocks: 42bafdc7001f8cb23ff6b6952131167aa13206b5234c2671b57b639d33170dbb
+  architecture: 4814fd18d2b1445d68f41e53e4c88f27acdc9c091cdd8bb7b09082cbedb3366a
+  parts/root: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/power: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/power_in: bec7b99ac3bf16cfa266201bf261a48a8d1dfec36bcd8312582affd942bc450c
+  parts/buck_5v: 31e4f20064b1e07f42c14ac609cc3d38a62e67c1335517c9540550bc793b9589
+  parts/ldo_3v3: 785e1dbd737259989bd79b49344b3bf447fb8a141c7852965922920f6ac673f0
+  parts/monitor: 5175e3bd8ad31b2d4b5c7a0a009e8a395e267e5d2bfc7cd568459e15fc7c1785
+  parts/sensor_ldo: a08c75d0decffb21f1f659e4bfe67956126b7739bec081d8da96141899105aae
+  parts/power_out: f20426e9d81f951afcfa18eed0433c17ae54f890bf82b1a608ac4ff6ccef6fe0
+  parts/motion: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/usb: 69b384250aea4ba439aa4c03db261f1c4e4f819dbf0f82067efe3e5ae93ff9fe
+  parts/esp32: 6630809ec5b6dcf99d5f5b94cb6cb7a2087c4f6accb26cf189b65a592dd4b436
+  parts/dc_motors: 1957b0ee1fd3d75cfa8205e21137817c25d15e8ceec2b0684a5b46ab5c610efb
+  parts/stepper: 63fb11c62a72ee07259ddf2eb9302dabfa7ef843e82c3887e4ecb5a53fb7d134
+  parts/servos: a802b9c04ac07b636f7bbe5386f52e1ab672c3aef59c88afbbb76712332f60d8
+  parts/comms: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/rp2040: 4a2b6db12c73010bb9c03d942a9c418ce2b212d40e1c5a139c1403f4850ee016
+  parts/can: 15f416ce67e5942d016fe855a9f7ca680cc099979d970e0c303754441f6ad0fc
+  parts/rs485: 24b54c75b9a68de7021a973cada5ca2f6503c05b9573303f1a593058337cd2cd
+  parts/ttl_uart: 3c01eeee7b0f66b53aac8bfe14ab980c061bbf05db720ad318d8b21852032a3c
+  parts/ext_i2c: 70965fa16794608faa3f6e621874de364933610783b23bc5d5060fd17a47546b
+  parts/ext_spi: e5cc7ad5adfa49c90838004c5057fc7628fa983bb62dcf2d49cdd808b91e080d
+  parts/pi_header: dad7840b47ebca4f7e6de22208f4381bdd8aa50e741588f428e90e6682e5df70
+  parts/ui: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/oled: 75a0197455af55da3e3047f83c30545504c6d40735d3c124f287b3d06b853006
+  parts/status_leds: cf5e531b048d2265649dcffa43b131799a77673a9a35497ad09a1b9c335e55d3
+  parts/sensors: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+  parts/imu: 3eedcec38f7e01f984fca08304a2562414a693d5d8a6592963c04a6bf38fc5ce
+  parts/analog: 67c7309baa494ac9329155ea6f079b711842a5988869e61d796a7ee45c206a91
+  parts.cards: f3648191d14bbe8951e27b1f91effb46f0f84d2887e56d1077c139ed040d696b
+  parts.cards.block/root: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/power: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/power_in: e35258bb26ca052992a2fb159559044f3533123c455ac685292ccdc94169aec8
+  parts.cards.block/buck_5v: 9fcee92a4c1429eb9a044170ca585505230623392a21f040617a36bf5aaecc88
+  parts.cards.block/ldo_3v3: 8f9eb91e6a4745b464728ce82241cde586731ebfe313051762e03a068e927ec3
+  parts.cards.block/monitor: c9bd3a6343f8e921bc1adc699429f94e3bcdad6cef8aaefe13e25ad335aed009
+  parts.cards.block/sensor_ldo: a80491373df6b2c928971b0a6d9555d6c33c3dfb87777cb283e0c24cb398bec8
+  parts.cards.block/power_out: 2ab6c0c2c28ff4e2b7d71e280a10c7ab68ab96b244b1b8338a129eae7b58496f
+  parts.cards.block/motion: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/usb: 4baf235d34e96723552f9ab27aab9fcc3050ea770a336baae9d829facc0a05c0
+  parts.cards.block/esp32: 7ebea4e817cd75c5ca48d9249da620349fd387dfe12b356b2c676117232cf0d4
+  parts.cards.block/dc_motors: 4a1b5a32a3787e322ba4a393f5cd71cc0d99b70c6da268f6108901466256a848
+  parts.cards.block/stepper: a262fc966c554b492cadebcfe0ad00f9fd8fe2c4039f2f809826345dd126bcd1
+  parts.cards.block/servos: 78f7cf37bc0944a3591231437113d2e4dd70b23541e6e8e125becf608759c66e
+  parts.cards.block/comms: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/rp2040: 8231a6b08ee498c42346c2c5afb3d5958ead10644b0f23e092c85fcaae999060
+  parts.cards.block/can: eb011504c54e3943993f4b5e2777b628e226de93de7341c518a1a21c97c9f7fc
+  parts.cards.block/rs485: dfc60f269264dbf0c29949347f924d163baf3e11b1680c3cca10a5600405ba3d
+  parts.cards.block/ttl_uart: dca2b4469f4c7fc6faee7e3508e733ab6b972cdd3a78e7ff459395544ee78461
+  parts.cards.block/ext_i2c: 211f2a9497a2f99a8650b4be93d9d2ab59341b8118050e266dd7a2b05cf17de4
+  parts.cards.block/ext_spi: a60a9d19d952116aaf9c10bfdc314389787f9d0c4237c61b986b91ada2a8b456
+  parts.cards.block/pi_header: ad09a9a344e1b748e15c3d9dd5364a289d4eed4b2dacc138c0fd5053476833e1
+  parts.cards.block/ui: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/oled: d7cbb4c84f9a6696b123cec7a4a0a297c31cb1e5fdbdcab1137d57aedf039b18
+  parts.cards.block/status_leds: 919aa45f27a784013e48014aa0f33587a13b094df25fe915807f695919658c0d
+  parts.cards.block/sensors: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.block/imu: 818fb2ce798263013fa366a580fd10563b3763840a762017c812fef6b1004c2a
+  parts.cards.block/analog: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+  parts.cards.each/0451002.MRL: 82b61f315e6d88db00a11de0a573abf382530cd39b80c39512c3983cda1d1130
+  parts.cards.each/0451007.MRL: 0b49a9d50ed6bff5fe18cef84251d0536789e9afc33e4f1e2126a11fe54ceca0
+  parts.cards.each/1725656: c94797df30dfd7865ae3c1f294d0200da83147ed541ea68c9e8c5b5f5bfb0ca0
+  parts.cards.each/19-213SURCS530-A3TR8: 44eff9cdcbfcbfdb07dd0b30a16d0830f2b912323b9ccf6d285699c0d3015ade
+  parts.cards.each/219-2LPST: 3106b42b366ad3fcebb0ba53c569c0e0794131d80ac93998d532772e6b0c1f15
+  parts.cards.each/ABM8-272-T3: 7245883ab467544d5c55acc6ad3a5d16efa9fd2e6b986e651e0191b5dfd5e249
+  parts.cards.each/ABM8G-16.000MHZ-4Y-T3: 9200f75404e90b28227804b9987635a1851e906413c9ce9f81a3753ce9451510
+  parts.cards.each/AMS1117-3.3: 30fa083933bebe0b89c616aa43699b4cefdb48b17781997db8f237397a3fbd9f
+  parts.cards.each/AO3401A: 7ca542bba089f25d238062261ef577c9db33ff484e14f119bf9e3e94de0be181
+  parts.cards.each/AO4407A: 29782aea370786c6a76a92cd6728ec05d1601fac4b112a4e72c9266a4c07f84a
+  parts.cards.each/B2B-XH-A: 5ca065a3b2d150e17fde71e35c2c9df1d600d9deb20252d5e3a88e2ec4a07d6c
+  parts.cards.each/B4B-XH-A: 80ae184de704a4ee5ecd8d09689e54046749c266fa6db6e4017ff24d9f88113c
+  parts.cards.each/B540C-13-F: 05d5b2e33ea3ba988287295c8b42926382508ef2d7ff71567dd45bf6bca1efd9
+  parts.cards.each/B5819W: 7bca2820ed8a055e89eb93c95f8341c2b49bbebaf2756d7c29abcd1d528aa233
+  parts.cards.each/BNO055: d3a6cf3e80e383428c98ac4b4253cef590dda50886c357ebc47bbe106f9334f6
+  parts.cards.each/BSS138: 6e09d91ef4ce5a1ee052123742ff40e568dbc22ebcac2cd9b841d12d2c268c1f
+  parts.cards.each/ER-OLED0.91-3W: a6b833ae301a244c60a5fd36260a5f384bc78ce543fe5471db1e188f6e798db3
+  parts.cards.each/ESP32-S3-WROOM-1-N16: 5a6791fdf186f265671c5146f10c2f78e98355131798403bec057363018acfcc
+  parts.cards.each/HL-PST-1608H203BC: 3bbd03213435ddeb3a44d7df6ab807c8d666c3c174ceec0fce02bcdfa57e51b5
+  parts.cards.each/HL-PST-1608U51GC: 00ddf09b7b4a52a89fcf1d62e84a8a604abd4fdcabd00d2d48ab9ebd817fc648
+  parts.cards.each/INA3221AIRGVR: db8b6822759f98f47a4944bfd64af513358cac883f80ad93db78cc2d069fec99
+  parts.cards.each/LM2596S-5.0: e32b6ddea2947c8423e01fca4e945d3bae761223f558303f0ea8eb3b5a623659
+  parts.cards.each/MAX6793TPSD2+: ef87b9b738dcbb0b062335d8a264a4e7481515fbffe51f26e0018eea097ed347
+  parts.cards.each/MCP2515-I_ST: 39a8d8a18d3a8b7e6b813fee8ffbf721deda4d75ae2117025ddabc163dc08360
+  parts.cards.each/PCM12SMTR: f457b6d874db6a92241ca932277c8787cc7b1574bb7a7e807da44323bbac44d3
+  parts.cards.each/PTS810SJS250SMTRLFS: c1b9337eaa4ac478adebecd8e6ef2778e50663ab7c9fe4289651f37acb400da0
+  parts.cards.each/RP2040: c88fa3d10654700c3aa6f24ecbe1557a67e93fd8a7c1242f0b02c8e7ef1e54eb
+  parts.cards.each/SM04B-GHS-TB: 7c3794d3e4462e3adf5f76376efd018e5fb8a923cc24d0feda2d2eee3d9d2eee
+  parts.cards.each/SMBJ13A: 843a8ce33980b7fef2442e21d4353fa412deff6d65f8f89ff0b2c37405e2be6e
+  parts.cards.each/SN65HVD230DR: ce3d0441af4913d1cde46de830ebf2b4f034ea7cac19d1f20cfe5d5fe1d0e79b
+  parts.cards.each/SP3485EN-L_TR: 2c7eaacd926817954a6a98aabf566927490c49067c745d8b913384ec5db13975
+  parts.cards.each/SPX3819M5-L_TR: 62c996934c6f69898bd17fad5b3765c91fde49963d22db13750308ba41779bfe
+  parts.cards.each/SS34: e6b616517ad73c12ead7cfff8ce7138a72b8026bf8506bdc23fe1f9f393aee2a
+  parts.cards.each/SSW-104-01-T-S: f72ace49386407d1a5c4d7260436456112009ec0d8c172366eba0f1308a3c158
+  parts.cards.each/TB6612FNG: c4ae29dbeab6a3632a00a8a3445741a21720f258cfec695ef3b41a228be8b053
+  parts.cards.each/TMC2209-LA-T: 89376580e9edc51d7c0d976d9dbe7ac3454821eeb651684607d68bfeaa30c9fc
+  parts.cards.each/TSW-103-07-G-S: 8c24415ff33fffd80d70f2bb01f5fa3982607323fab660d9d457e794d478ab14
+  parts.cards.each/TSW-106-07-G-S: 17126c07068883555f75ec68e30e413f4b0afee6efbed0a6c3bf3206dd83114f
+  parts.cards.each/TXS0102DCUR: 01e9792371f6ca2d28b04a7050df19b444a91eace60e26595635207b7c18d651
+  parts.cards.each/TXS0104EPWR: 937d4851a207fb4a822373ebbfc74770b80e9bc0dfce01d2406ea33641f1f2b9
+  parts.cards.each/UJ20-C-H-G-SMT-1-P16-TR: 6dea8f3e6b97ed226b6182ca8e5f496bca244d685d015d2ec46389052c9de0d5
+  parts.cards.each/USBLC6-2SC6: 5070dacca4d48f1c6af8f2422797e470ad2e2428f39eee5df3578bb119140486
+  parts.cards.each/W25Q16JVSSIQ: cd4176c1cb8ad3a9cfd93b8ad75b6bb7c436ab0696fbf50d29a8e4964fdbf3b1
+  parts.cards.each/WS2812B-2020: 7e5741102e563576c517298607c21664172511d273ed0e29ed68ccb97c81d468
+  library: null
+  declaration.profile: 2f58834b3ecf0b9fac8d8257efcad6c8d09a9a5ca89994272d8f81f5e198ce25
+  declaration.rails: 39d26d09e32115dcc682324e4b1834e04e7c61424c1eec48c26dfb12b04b7153
+  declaration.power: 964cc5defbb198b657424c8a4d7f31ea4ce1d981aa73462459bd258e49fe2bd6
+  declaration.compiled: 9cd35c6cc64dc507bd9f2aafd61bd688fbcf905275a0b4da414f40defb86317b
+  declaration.placement: a3fdfd24615fa3af69d39098226aef115b0c47c17481026b7957a06f99cb9edf
+  declaration.layout: 671ac182dbcc5ad5d58d52115f15a0bbb503b464d0213d6f4a4d573e936407de
+  declaration.mechanical: 0afd6d7757abe59f277183a50c78be246a8b3761531c73e8a024ecd9b58428e4
+  schematic/root: c8b88fbdf75fecd9098db8622a4e7a551e491b87b227deec76362b2e0f253838
+  schematic/power: 078b09a7c777e1ef0f4b9fa8a52ce3b0880c8a33c4ad29dcc31f83a1038d50b9
+  schematic/power_in: 5c159138432392a5f9f9b0f0264ec6e9627df24f54a6673500ee055f048768de
+  schematic/buck_5v: 19c1145f5dddf0a6d3659cb6ba5ca4b5198753b42fff36281c6f1f57c7572401
+  schematic/ldo_3v3: 73dafcc59d1d0d37d9329b4602a090aa6319c49509be26b5b54572e187ad9d41
+  schematic/monitor: 1ac16bc770255f46c5edaffd2c40160ef31d5050165a9f22b636acea8a333e9a
+  schematic/sensor_ldo: 06887a10fc47e96e29c66e998785e0019e3ec3a7100c2c730057f37d0c1d9b75
+  schematic/power_out: 76c2165c5f015c43fd034f7a1f5017c34f5a05d011e4cb134e5ebf42c91d8257
+  schematic/motion: 3ee85654235330db4f6d3ef34ba2a6af851119e762246aa5479c7db591fd5cdb
+  schematic/usb: ae160e0bd662683201f2c4c9df52a801fa9c668c0b97a54858cdd7d533e1a580
+  schematic/esp32: b41491e3e41688845c10de2bba7855af27a670059fcfb63f16ca3f9f15c5efe7
+  schematic/dc_motors: 6a6a173ae6c08eec1377abd2e2da94386d6b1bdce25c42493faba287b0b81d2e
+  schematic/stepper: 2253526b07514c0b7978ba59b3e20e5ec81735da438650987befc5a090cfee78
+  schematic/servos: c4f949e304e8570e10b2c2b263f90563c005edcabb94c8c073d2d4817fcf3755
+  schematic/comms: 450d465b0388599fdbf67b3678d7cb517e1139d56d267d619f4389f7c6483905
+  schematic/rp2040: 1b668d1b451f591a3a12ce33c9de048a3c82a886cbdc47765ab9a3244192b2d9
+  schematic/can: bdce298afdbb0f8b7a3af3e37aa8ed9f132b25196d9bc3dd50dbf5d0410e4c08
+  schematic/rs485: bc003e67784b1b7b22f5ff0a15a45ceb8812cdbbc1d630171c8a4f8f9558d845
+  schematic/ttl_uart: cbf0d9fc71b39b10915223297f578136ebda39d35c1d6199591ab0f8d10ce574
+  schematic/ext_i2c: b63b519c834e03616d312cd7b790abe020d17a38189b9a1e76ea6d1580021cfe
+  schematic/ext_spi: 01c9a8cd211539a4c66b3e94d4ceb4f7dc56d28eff38d9d2bcaeac65565d72e3
+  schematic/pi_header: 90c116962ccd31a8d78d63fc96a24b21340eb1605a3be35addf2227ed31277ff
+  schematic/ui: 6957cc802f0e91a8bbf2e5c06ff4efec14de4aee76d6b8fe93fd1bd0b20f0efd
+  schematic/oled: c55c5b9e4b80a5845b370db472f80f1e5827ae9b58fa78a681303793045561af
+  schematic/status_leds: 9093a2e707cacab1e73ca2da064350cb0c01ccd5828396c03c79784b844f1537
+  schematic/sensors: 3a3f8c7afb95e3de0b1a07a02856831945c0de8a670d7486ef82c530cd8dd73e
+  schematic/imu: 3555479287cb38b13d1758bfc08013ac2f4b65249feb4eefe5a2362315735b46
+  schematic/analog: 8717aeb2593006a124942c74b678274f58348bbb572abc537195909d7a6f2cd3
+  rules: 48728341e3559bc5223b591e09491e15ab9e7a34c771de1e8dabb432b6178f4c
+  rules.placement: null
+  rules.routing: 842b578280e583d65d91019edbe029e150a86f3c10eb2141270fd88ff4c9bce6
+  rules.all: b6195c7db83b6bdf2cd5362165993800a41f79f868b530fc7a78374ed7c8c849
+  mechanical.outline: 4bf52921b815f3f6897affb5d38cca5380004af2fc97cc798509de5171444e58
+  board.placement: 1b957927d5c2bdf20bc6e4807d061e13fafe76f682b0739df22c991e38b5bc02
+  floorplan: fffe408c89dbd9c99579dd62ec791c8e0c62864464d8169d6b1f70247bf3e89e
+  board: fd707aeef62345c93fd181a568bab0cec62bf668de8635f8c898451f7c32e208
+  release: null
+  bringup: null
+review: []

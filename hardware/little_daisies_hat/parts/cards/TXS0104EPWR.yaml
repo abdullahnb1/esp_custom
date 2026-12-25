@@ -1,0 +1,57 @@
+# Part card for TXS0104EPWR (cards-comms, stage parts). VCCA <= VCCB at all times during operation.
+card: 1
+mpn: TXS0104EPWR
+manufacturer: Texas Instruments
+family: interface
+package:
+  name: TSSOP-14
+  pins: 14
+  pitch: {value: 0.65, unit: mm, page: 43, quote: "12X 0.65", unit_quote: "All linear dimensions are in millimeters"}
+  land: {source: datasheet, page: 44, quote: "EXAMPLE BOARD LAYOUT"}
+datasheet:
+  url: "https://www.ti.com/lit/ds/symlink/txs0104e.pdf"
+  sha256: "88295316d8d520f1b967af2ce9c7dc4b7491c1e647968728b9690c6514fb7b41"
+  pages: 48
+  title: "TXS0104E 4-Bit Bidirectional Voltage-Level Translator, SCES651K"
+status: checked
+checked_by: cards-comms
+checked: {by: "cards-comms", sha256: "92a31bea9532d4a5a0bc24421634365929372288abf11b2ecabfec6f0a62bcad", date: 2026-12-25}
+rating_pins: {vcc_abs_max: [VCCA], vcc_max: [VCCA], vcc_min: [VCCA]}
+facts:
+  vcc_abs_max: {value: 4.6, unit: V, page: 8, quote: "Supply voltage, VCCA –0.5 4.6 V", column: "MAX", unit_quote: "V", at: VCCA}
+  vcc_max: {value: 3.6, unit: V, page: 9, quote: "VCCA Supply voltage(3) 1.65 3.6 V", column: "MAX", unit_quote: "V", at: VCCA}
+  vcc_min: {value: 1.65, unit: V, page: 9, quote: "VCCA Supply voltage(3) 1.65 3.6 V", column: "MIN", unit_quote: "V", at: VCCA}
+  vccb_abs_max: {value: 6.5, unit: V, page: 8, quote: "Supply voltage, VCCB –0.5 6.5 V", column: "MAX", unit_quote: "V"}
+  vccb_max: {value: 5.5, unit: V, page: 9, quote: "VCCB Supply voltage(3) 2.3 5.5 V", column: "MAX", unit_quote: "V"}
+  vccb_min: {value: 2.3, unit: V, page: 9, quote: "VCCB Supply voltage(3) 2.3 5.5 V", column: "MIN", unit_quote: "V"}
+  vil_max: {value: 0.15, unit: V, page: 9, quote: "A-port I/Os 1.65 V to 3.6 V 2.3 V to 5.5 V 0 0.15", column: "MAX", unit_quote: "V", at: "A and B ports"}
+  rail_order: {value: "during operation, VCCA must be less than or equal to VCCB", unit: text, page: 23, quote: "during operation, VCCA must be less than or equal to VCCB", at: "VCCA <= VCCB during operation"}
+  sequencing: {value: "power-supply rails can be ramped in any order", unit: text, page: 23, quote: "power-supply rails can be ramped in any order", at: "either supply first, no damage"}
+  oe_at_power_up: {value: "must not be enabled until", unit: text, page: 23, quote: "must not be enabled until", at: "OE low through a pull-down until both supplies are stable, for Hi-Z during ramps"}
+  internal_pullup: {value: 10, unit: kohm, page: 22, quote: "The TXS0104E device has 10-kΩ internal pullup resistors."}
+pins:
+  - {number: "1", name: "VCCA", type: power-in}
+  - {number: "2", name: "A1", type: bidir, domain: VCCA}
+  - {number: "3", name: "A2", type: bidir, domain: VCCA}
+  - {number: "4", name: "A3", type: bidir, domain: VCCA}
+  - {number: "5", name: "A4", type: bidir, domain: VCCA}
+  - {number: "6", name: "NC", type: nc}
+  - {number: "7", name: "GND", type: ground}
+  - {number: "8", name: "OE", type: input, domain: VCCA, tolerant: vccb_max, function: enable}
+  - {number: "9", name: "NC", type: nc}
+  - {number: "10", name: "B4", type: bidir, domain: VCCB}
+  - {number: "11", name: "B3", type: bidir, domain: VCCB}
+  - {number: "12", name: "B2", type: bidir, domain: VCCB}
+  - {number: "13", name: "B1", type: bidir, domain: VCCB}
+  - {number: "14", name: "VCCB", type: power-in, abs_max: vccb_abs_max, max: vccb_max, min: vccb_min}
+decoupling:
+  - {pins: [VCCA, VCCB], min: 0.1uF, kind: ceramic, page: 21, quote: "0.1 μF VCCA VCCB"}
+pullups: []
+pulldowns: []        # OE pull-down only asked for when Hi-Z is wanted during supply ramps (rail_order, oe_at_power_up)
+unused_pins: []
+layout_notes:
+  - {text: "Short traces: round trip below the 30 ns one-shot", page: 23, quote: "Short trace lengths should be used to avoid excessive loading", by_eye: "track length against the one-shot time is not measured"}
+reference:
+  source: {document: "TXS0104E datasheet", figure: "Figure 9-3", page: 23}
+  roles:
+    - {role: decoupling, pins: [VCCA, VCCB], value: 0.1uF, page: 23, quote: "Bypass capacitors should be used on power supplies"}

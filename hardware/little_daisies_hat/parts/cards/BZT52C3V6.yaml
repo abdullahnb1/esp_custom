@@ -1,0 +1,22 @@
+# Part card for BZT52C3V6 (cards-ui, stage parts). NOT used on the board after the check of block oled: the shunt cannot hold VBAT.
+card: 1
+mpn: BZT52C3V6
+manufacturer: Diodes Incorporated
+family: diode
+package: {name: SOD-123, pins: 2, land: {source: datasheet, page: 4, quote: "Suggested Pad Layout"}}
+datasheet: {url: 'https://www.diodes.com/assets/Datasheets/ds18004.pdf', sha256: "0fbd7d137524820f0160594065cbceb8c6b3188757c328416d08fceb7418202f", pages: 5, title: 'BZT52C2V0 - BZT52C51 Surface mount Zener diode (DS18004 Rev. 38-2)'}
+status: checked
+checked_by: cards-ui
+checked: {by: "cards-ui", sha256: "5df70a48c237985db5cf3764ab8ac4322c93b60d0c93b27641a4117ed368948c", date: 2026-12-25}
+facts:
+  vr_max: {value: 3.4, unit: V, page: 2, quote: "3.6 3.4 3.8", column: "Min (V)", note: "a Zener has no reverse rating: the lowest Zener voltage at 5 mA"}
+  vz_max: {value: 3.8, unit: V, page: 2, quote: "3.6 3.4 3.8", column: "Max (V)", at: "IZT = 5 mA, pulsed, 25 degC"}
+  if_max: {not_stated: true, note: "only 370 mW at 25 degC ambient (page 2, note 8) is given"}
+  zzt: {value: "90", unit: text, page: 2, quote: "95 90 90 90 80", at: "ohm, maximum impedance at IZT = 5 mA, 1 kHz; the columns are printed as blocks, read on the page image"}
+  pd_max: {value: "370", unit: text, page: 2, quote: "Value 500 370 338 150", at: "mW, TA = 25 degC, 1 inch copper pad (note 8)"}
+pins:
+  - {number: "1", name: K, type: passive}
+  - {number: "2", name: A, type: passive}
+decoupling: []
+unused_pins: []
+layout_notes: []

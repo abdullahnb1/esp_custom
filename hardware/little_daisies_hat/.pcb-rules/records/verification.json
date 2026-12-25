@@ -1,0 +1,330 @@
+{
+ "stage": "verification",
+ "title": "Final inspection and independent review",
+ "by": "Independent reviewer (separate Claude agent)",
+ "date": "2026-12-26",
+ "time": "2026-12-26T02:18:21",
+ "board_sha256": "5433d16e8b06e409d675bf08516bfdc30c9c0aedcde34dacec1af037fd2e4dd5",
+ "brief_sha256": "cd8032940991d1ff",
+ "done": "Second reviewer, who did none of the layout, re-measured the first review findings and judged the board fit to manufacture. 67 priority 1 review questions answered: 52 yes, 15 no; each no is covered by an exception D-007 to D-021 accepted by the owner on 2026-12-26. Gate 0 errors, ERC 0, nothing unconnected. Left: buy U8 before ordering boards (D-020); heat, current and radio figures are calculated and must be measured on the first board.",
+ "note": "",
+ "forced": false,
+ "evidence": {
+  "ok": true,
+  "why": "needs an independent reviewer (--by)"
+ },
+ "metrics": {
+  "check": {
+   "verdict": "pass",
+   "counts": {
+    "error": 0,
+    "warning": 101,
+    "waived": 0
+   },
+   "time": "2026-12-26T01:11:00",
+   "current": true
+  },
+  "inspect": {
+   "verdict": "pass",
+   "counts": {
+    "error": 0,
+    "advisory": 0,
+    "warning": 303,
+    "info": 168,
+    "waived": 2,
+    "waived_warnings": 0
+   },
+   "time": "2026-12-26T01:05:15",
+   "current": true,
+   "by_section": {
+    "widths": 1,
+    "pairs": 7,
+    "planes": 58,
+    "craft": 58,
+    "layers": 2,
+    "reference": 1,
+    "guide": 88,
+    "returns": 1,
+    "ground": 37,
+    "assembly": 2,
+    "guides": 34,
+    "corners": 2,
+    "crosstalk": 14
+   }
+  },
+  "routing": {
+   "connections": 443,
+   "unrouted": 0,
+   "worst_detour": [
+    [
+     "/comms/can/CANH",
+     2.41
+    ],
+    [
+     "/comms/rs485/RS485_B",
+     1.7
+    ],
+    [
+     "/comms/rs485/RS485_A",
+     1.52
+    ],
+    [
+     "/comms/rs485/RS485_A",
+     1.45
+    ],
+    [
+     "/motion/stepper/STEP_OB2",
+     1.29
+    ]
+   ],
+   "hints": 74
+  }
+ },
+ "settings_files": [],
+ "router_runs": [],
+ "deviations": [
+  {
+   "id": "D-006",
+   "requirement": "N-01",
+   "stage": "verification",
+   "what": "Fifteen answers of the final review that are literally no and that the reviewer recommends to accept (rows of this entry)",
+   "reason": "Heat: only with the load limits of the README or a fan. RS-485 without extra ESD part. USB alone can dip to 3.03 V. U8 has no confirmed stock: buy it before ordering boards. The other eleven are layout guide values with no effect on function; see docs/review/final_review_points.md",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": null,
+   "withdrawn_by": "claude",
+   "withdrawn_date": "2026-12-26"
+  },
+  {
+   "id": "D-007",
+   "requirement": "SCHREV-7956f3",
+   "stage": "verification",
+   "what": "The RS-485 socket has no extra protection against static electricity; a spark from a hand or cable can destroy the RS-485 chip, but nothing else is likely to fail.",
+   "reason": "for the first boards: plug the RS-485 cable with the power off; add a protection part (SM712) in the next version",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:08"
+  },
+  {
+   "id": "D-008",
+   "requirement": "SCHREV-922248",
+   "stage": "verification",
+   "what": "With a poor or long USB cable the 3.3 V supply can fall slightly too low, and the ESP32 may restart; with 12 V alone there is no problem.",
+   "reason": "use a short, good USB cable and do not run the motors with USB plugged in",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:08"
+  },
+  {
+   "id": "D-009",
+   "requirement": "N-01",
+   "stage": "verification",
+   "what": "On a hot day (45 C) the board works only with reduced load, or with a small fan; at normal room temperature it works within the load limits of the README.",
+   "reason": "keep the limits of the README (4 W up to 30 C, 3 W at 45 C) and measure the ESP32 temperature on the first board",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:08"
+  },
+  {
+   "id": "D-010",
+   "requirement": "DEC-001",
+   "stage": "verification",
+   "what": "Some small supply capacitors of the RP2040 and of the display regulator sit on the other side of the board, directly behind the chip; this is common practice and works.",
+   "reason": "there is no room on the chip's own side",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:08"
+  },
+  {
+   "id": "D-011",
+   "requirement": "PWR-005",
+   "stage": "verification",
+   "what": "The capacitors and the diode of the 5 V converter stand close to its coil, because they belong to it; one of our guides would like more air.",
+   "reason": "the coil is a shielded type",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:08"
+  },
+  {
+   "id": "D-012",
+   "requirement": "PLN-006",
+   "stage": "verification",
+   "what": "The USB lines pass a 1 mm hole area in the ground layer right at the socket; at this USB speed it makes no difference.",
+   "reason": "the independent reviewer recommends to accept it: no effect on the function of the board",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:08"
+  },
+  {
+   "id": "D-013",
+   "requirement": "PWR-004",
+   "stage": "verification",
+   "what": "The stepper tracks are a little narrower than one guide wishes; they get about 10 C warmer at full current, half of the allowed rise.",
+   "reason": "the independent reviewer recommends to accept it: no effect on the function of the board",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:08"
+  },
+  {
+   "id": "D-014",
+   "requirement": "RTE-003",
+   "stage": "verification",
+   "what": "One stepper track runs near the board edge, and the flash memory lines pass above the coil; this can make slightly more radio noise, not a fault.",
+   "reason": "a full ground layer lies between the flash lines and the coil",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:08"
+  },
+  {
+   "id": "D-015",
+   "requirement": "REF-001",
+   "stage": "verification",
+   "what": "One support capacitor for the logic supply of the DC motor driver is 14 mm away instead of 10 mm; that supply takes only about 1 mA.",
+   "reason": "the independent reviewer recommends to accept it: no effect on the function of the board",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:09"
+  },
+  {
+   "id": "D-016",
+   "requirement": "RTE-004",
+   "stage": "verification",
+   "what": "Some thin tracks pass under resistors and capacitors; the distances are within the rules, it only makes later repair by hand harder.",
+   "reason": "the independent reviewer recommends to accept it: no effect on the function of the board",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:09"
+  },
+  {
+   "id": "D-017",
+   "requirement": "CRF-001",
+   "stage": "verification",
+   "what": "Some tracks do not end exactly in the middle of their pads; this matters only for later editing in KiCad, not for the finished board.",
+   "reason": "the independent reviewer recommends to accept it: no effect on the function of the board",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:09"
+  },
+  {
+   "id": "D-018",
+   "requirement": "MIX-001",
+   "stage": "verification",
+   "what": "Two programming lines of the RP2040 pass between the analog sockets; they are silent while the board works.",
+   "reason": "do not trust analog readings while a debugger is connected",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:09"
+  },
+  {
+   "id": "D-019",
+   "requirement": "PAR-003",
+   "stage": "verification",
+   "what": "Some slow lines come closer to the USB lines than a guide for very fast signals asks; this USB port is slow enough.",
+   "reason": "the independent reviewer recommends to accept it: no effect on the function of the board",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:09"
+  },
+  {
+   "id": "D-020",
+   "requirement": "T-02",
+   "stage": "verification",
+   "what": "No shop has confirmed stock of the sensor supply chip U8 (MAX6793); without it the motion sensor, the current monitor and the I2C bus do not work.",
+   "reason": "only if U8 (or MAX6795TPSD2+, which fits the same pads) is bought before the boards are ordered",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:09"
+  },
+  {
+   "id": "D-021",
+   "requirement": "FLOW-ff09fc",
+   "stage": "verification",
+   "what": "The names of the test points TP3 and TP4 are printed above, not beside them, so one can mix up the two 3.3 V pads.",
+   "reason": "the pinout document says which is which; both carry 3.3 V, a mix-up does no harm",
+   "proposed_by": "claude",
+   "date": "2026-12-26",
+   "accepted_by": "Zafer Do\u011fan Budak",
+   "approval_recorded_by": "Claude Code",
+   "answer": "I accept everything commit and push everything",
+   "accepted_date": "2026-12-26",
+   "accepted_time": "2026-12-26T02:18:09"
+  }
+ ],
+ "checkpoint": null,
+ "blocks": [],
+ "evidence_items": {
+  "verification.gate_inspect_flow": {
+   "ok": true,
+   "why": "needs an independent reviewer (--by)"
+  },
+  "verification.review_answered": {
+   "ok": true,
+   "why": ""
+  }
+ },
+ "not_applicable": false,
+ "reason": "",
+ "schematic_sha256": "8e3726f11ef8356b61eeab9800d7580be618c1615f97e3073f2a41230585e1fc",
+ "first_time": "2026-12-26T02:18:21",
+ "documents": {
+  "requirements": "2609fe443a0d4400",
+  "interview": "ed8c2f6c47a7b902",
+  "blocks": "12e13ec52b4e7542"
+ }
+}

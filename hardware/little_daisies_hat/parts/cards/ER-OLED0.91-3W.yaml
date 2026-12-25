@@ -1,0 +1,62 @@
+# Part card for ER-OLED0.91-3W (cards-ui, stage parts). 128x32 OLED, SSD1306, 4-wire SPI only, internal charge pump used.
+# vcc_* are the logic supply VDD; the panel supply pin VCC is made by the charge pump (no external supply on it).
+card: 1
+mpn: ER-OLED0.91-3W
+manufacturer: EastRising (BuyDisplay)
+family: interface
+package: 
+  name: ER-OLED0.91-3W
+  pins: 15
+  pitch: {value: 0.5, unit: mm, page: 5, quote: "P0.50x(15-1)=7±0.05", unit_quote: "mm", drawing: true}
+  body: {length: 30, width: 11.5, height: 1.45, unit: mm, page: 5, quotes: ["30±0.2 (Panel Size)", "11.5±0.2 (Panel Size)", "1.45±0.1"], unit_quote: "mm", drawing: true}
+datasheet: {url: 'http://www.buydisplay.com/download/manual/ER-OLED0.91-3_Series_Datasheet.pdf', sha256: "7f3cd308b928181c152756f906fc101f43827124edb304aec222bdcd306cd65c", pages: 28, title: 'ER-OLED0.91-3 Series OLED Display Datasheet Rev 1.0'}
+status: checked
+checked_by: claude
+checked: {by: "claude", sha256: "e297128544da443b2dff4159740b37cd2838ed2196f552c1db48f6f9846b4e22", date: 2026-12-25}
+facts:
+  vcc_abs_max: {value: 4, unit: V, page: 7, quote: "Supply Voltage for Logic V DD -0.3 4 V"}
+  vcc_max: {value: 3.3, unit: V, page: 10, quote: "1.65~3.3V, it should be equal to MPU I/O voltage."}
+  vcc_min: {value: 1.65, unit: V, page: 8, quote: "Supply Voltage for Logic V DD 1.65 2.8 3.3 V", column: "Min", unit_quote: "V"}
+  vbat_abs_max: {value: 4.3, unit: V, page: 7, quote: "Supply Voltage for DC/DC V bat -0.3 4.3 V"}
+  vbat_max: {value: 4.2, unit: V, page: 10, quote: "3.5~4.2V"}
+  vbat_min: {value: 3.5, unit: V, page: 10, quote: "3.5~4.2V"}
+  i_vbat_max: {value: 29, unit: mA, page: 8, quote: "23.0 29.0 mA", column: "Max", at: "100 % of the area on; 23 mA typical"}
+  i_vdd_max: {value: 300, unit: uA, page: 8, quote: "Operating Current for V DD I DD - 180 300 μA", column: "Max"}
+  panel_vcc_max: {value: 9, unit: V, page: 8, quote: "9 V", at: "made by the internal DC/DC, 6.4 V minimum"}
+  panel_vcc_abs_max: {value: 16, unit: V, page: 7, quote: "Supply Voltage for Display V CC 0 16 V"}
+  iref_max: {value: "12.5", unit: text, page: 6, quote: "Set the current at 12.5A maximum.", at: "microampere: the text layer drops the micro sign, the page image shows it"}
+  t_cycle_min: {value: 500, unit: ns, page: 9, quote: "Clock Cycle Time 500 - ns", at: "2 MHz at most; data setup 300 ns and hold 300 ns are printed too"}
+  tail_thickness: {value: "0.3±0.03", unit: text, page: 5, quote: "0.3±0.03", at: "mm, at the contacts, stiffener included"}
+  tail_exposed: {value: "2.5±0.3", unit: text, page: 5, quote: "2.5±0.3", at: "mm of bare contact; stiffener 4 +/- 0.2 mm, tail 12 +/- 0.3 mm beyond the glass"}
+pins:
+  - {number: "1", name: "C2P", type: passive}
+  - {number: "2", name: "C2N", type: passive}
+  - {number: "3", name: "C1P", type: passive}
+  - {number: "4", name: "C1N", type: passive}
+  - {number: "5", name: "VBAT", type: power-in, abs_max: vbat_abs_max, max: vbat_max, min: vbat_min}
+  - {number: "6", name: "VSS", type: ground}
+  - {number: "7", name: "VDD", type: power-in, abs_max: vcc_abs_max, max: vcc_max, min: vcc_min}
+  - {number: "8", name: "CS#", type: input, domain: VDD, function: spi-cs}
+  - {number: "9", name: "RES#", type: input, domain: VDD, function: reset-n, page: 6, quote: "When the pin is low, initialization of the chip is executed."}
+  - {number: "10", name: "D/C#", type: input, domain: VDD}
+  - {number: "11", name: "SCLK", type: input, domain: VDD, function: spi-sck}
+  - {number: "12", name: "SDIN", type: input, domain: VDD, function: spi-mosi}
+  - {number: "13", name: "IREF", type: analog}
+  - {number: "14", name: "VCOMH", type: analog}
+  - {number: "15", name: "VCC", type: analog, tolerant: panel_vcc_abs_max}
+# vcc_* are the logic supply VDD (pin 7); VBAT (pin 5) has its own vbat_* limits in the pin table.
+rating_pins: {vcc_abs_max: [VDD, "7"], vcc_max: [VDD, "7"], vcc_min: [VDD, "7"]}
+decoupling:
+  - {pins: [VDD], min: 0.1uF, kind: ceramic, page: 10, quote: "0.1μF / 6.3V, X5R"}
+  - {pins: [VDD], min: 4.7uF, kind: ceramic, page: 10, quote: "4.7μF / 6.3V, X5R"}
+pullups: []
+pulldowns: []
+required_parts:
+  - {between: [C1P, C1N], family: capacitor-ceramic, min: 1uF, page: 10, quote: "1μF / 16V, X7R"}
+  - {between: [C2P, C2N], family: capacitor-ceramic, min: 1uF, page: 10, quote: "1μF / 16V, X7R"}
+  - {between: [VCOMH, GND], family: capacitor-ceramic, min: 2.2uF, page: 10, quote: "2.2μF/ 16V, X7R"}
+  - {between: [VCC, GND], family: capacitor-ceramic, min: 4.7uF, page: 10, quote: "4.7μF / 16V, X7R"}
+  - {between: [IREF, GND], family: resistor, min: 560k, page: 10, quote: "560KΩ, R3 = (Voltage at IREF - VSS) / IREF"}
+unused_pins: []
+layout_notes: []
+reference: {source: none published, reason: "application circuit on page 10 only, no layout section"}

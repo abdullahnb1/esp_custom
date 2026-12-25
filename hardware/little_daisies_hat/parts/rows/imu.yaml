@@ -1,0 +1,99 @@
+imu:
+  - refs: [U9]
+    function: 9-axis orientation sensor, I2C address 0x28
+    mpn: BNO055
+    manufacturer: Bosch Sensortec
+    package: LGA-28
+    footprint: Package_LGA:LGA-28_5.2x3.8mm_P0.5mm
+    card: BNO055
+    pins: {"2": GND, "3": +3V3_SENS, "4": BNO_BOOT, "5": GND, "6": GND, "9": BNO_CAP, "11": BNO_NRST, "14": IMU_INT, "17": GND, "18": GND, "19": SCL, "20": SDA, "25": GND, "28": +3V3_SENS}
+    origin: chosen
+    note: "COM0 (20) is SDA and COM1 (19) is SCL; pins 1, 7, 8, 10, 12, 13, 15, 16, 21 to 24, 26 and 27 stay open (rev 1.8)"
+  - refs: [C21]
+    function: "VDD bypass (pin 3)"
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung
+    rating: {voltage: 16}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Capacitor MLCC 100nF 16V 0402"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": "+3V3_SENS", "2": "GND"}
+    origin: chosen
+  - refs: [C22]
+    function: "VDDIO bypass (pin 28)"
+    family: capacitor-ceramic
+    value: 1uF
+    mpn: CL05A105KO5NNNC
+    manufacturer: Samsung
+    rating: {voltage: 16}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Capacitor MLCC 1uF 16V 0402"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": "+3V3_SENS", "2": "GND"}
+    origin: chosen
+    note: "datasheet figure 9: 120 nF; 1 uF from ROMER stock"
+  - refs: [C23]
+    function: "CAP pin capacitor"
+    family: capacitor-ceramic
+    value: 1uF
+    mpn: CL05A105KO5NNNC
+    manufacturer: Samsung
+    rating: {voltage: 16}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Capacitor MLCC 1uF 16V 0402"
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": "BNO_CAP", "2": "GND"}
+    origin: chosen
+    note: "datasheet rev 1.8 figure 9: 1 uF (rev 1.2 said 100 nF)"
+  - refs: [R27]
+    function: "boot pin pull-up"
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.25}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 10k Ohm 1/4W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "+3V3_SENS", "2": "BNO_BOOT"}
+    origin: chosen
+  - refs: [R28]
+    function: "reset pull-up (MAX6793 RESET is open drain)"
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    manufacturer: Uniroyal
+    rating: {power: 0.25}
+    source: "ROMER stock list (manufacturing/purchase_list.xlsx): Resistor 10k Ohm 1/4W 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "+3V3_SENS", "2": "BNO_NRST"}
+    origin: chosen
+  - refs: [R20]
+    function: "I2C pull-up SDA"
+    family: resistor
+    value: "4.7k"
+    mpn: RC0603FR-074K7L
+    manufacturer: Yageo
+    rating: {power: 0.1}
+    source: "purchase list, same series (RC0603FR-0715KL): 1% 1/10W Resistor 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "+3V3_SENS", "2": "SDA"}
+    origin: chosen
+    note: "was 2k: with the 1.8 k in the Pi the low level current is 3.5 mA, above the 3 mA of the INA3221 VOL test"
+  - refs: [R21]
+    function: "I2C pull-up SCL"
+    family: resistor
+    value: "4.7k"
+    mpn: RC0603FR-074K7L
+    manufacturer: Yageo
+    rating: {power: 0.1}
+    source: "purchase list, same series (RC0603FR-0715KL): 1% 1/10W Resistor 0603"
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": "+3V3_SENS", "2": "SCL"}
+    origin: chosen
+    note: "was 2k: with the 1.8 k in the Pi the low level current is 3.5 mA, above the 3 mA of the INA3221 VOL test"

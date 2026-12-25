@@ -1,0 +1,27 @@
+# Part card for 0451002.MRL (format: kb/SCHEMA.md, "Part card"). Written by cards-power from the cached PDF.
+# There is no fuse family in kb/parts/families: `connector` is used for its two ratings (rated current and voltage).
+card: 1
+mpn: 0451002.MRL
+manufacturer: Littelfuse
+family: connector
+datasheet:
+  url: 'https://www.farnell.com/datasheets/1788341.pdf'
+  sha256: "e3ea1c794bc59c165ca72601aa18d6c7ba44c9d08d34e0765a42d5e97f5158f1"
+  pages: 4
+  title: '451/453 Series NANO2 very fast-acting surface mount fuse (12/19/13)'
+status: checked
+checked_by: claude
+checked: {by: "claude", sha256: "395b2197e9f82b35664dd3f8bf96de68657b405e20215555ec11938769868e35", date: 2026-12-25}
+package:
+  name: NANO2 2410
+  pins: 2
+  land: {source: datasheet, page: 4, quote: "Recommended pad layout"}
+facts:
+  current_max: {value: 2, unit: A, page: 2, quote: "2.00 002. 125 0.0367 0.530 x x x", column: "Ampere", unit_quote: "(A)", at: "25 degC; continuous use 75 % of it (page 3 note)"}
+  voltage_max: {value: 125, unit: V, page: 2, quote: "2.00 002. 125 0.0367 0.530 x x x", column: "(V)"}
+  rcold: {value: 0.0367, unit: ohm, page: 2, quote: "2.00 002. 125 0.0367 0.530 x x x", unit_quote: "(Ohms)", column: "Resistance"}
+  continuous_derating: {value: "25%", unit: text, page: 3, quote: "Derating depicted in this curve is in addition to the standard derating of 25% for"}
+  opening_time_200: {value: "5 sec., Maximum", unit: text, page: 1, quote: "1/16 –10 5 sec., Maximum", at: "at 200 % of the rating (4 A); at 100 % it holds at least 4 hours"}
+pins:
+  - {number: "1", name: "1", type: passive}
+  - {number: "2", name: "2", type: passive}

@@ -1,0 +1,1483 @@
+(kicad_symbol_lib
+  (version 20251024)
+  (generator "copperpour")
+  (generator_version "10.0")
+
+  (symbol "+12V_IN"
+  	(power global)
+  	(pin_numbers
+  		(hide yes)
+  	)
+  	(pin_names
+  		(offset 0)
+  		(hide yes)
+  	)
+  	(exclude_from_sim no)
+  	(in_bom yes)
+  	(on_board yes)
+  	(in_pos_files yes)
+  	(duplicate_pin_numbers_are_jumpers no)
+  	(property "Reference" "#PWR"
+  		(at 0 -3.81 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Value" "+12V_IN"
+  		(at 0 3.556 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Footprint" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Datasheet" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Description" "Power symbol creates a global label with name \"+12V_IN\""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "ki_keywords" "global power"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(symbol "+12V_IN_0_1"
+  		(polyline
+  			(pts
+  				(xy -0.762 1.27) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 2.54) (xy 0.762 1.27)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 0) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  	)
+  	(symbol "+12V_IN_1_1"
+  		(pin power_in line
+  			(at 0 0 90)
+  			(length 0)
+  			(name ""
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "1"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  	)
+  	(embedded_fonts no)
+  )
+  (symbol "+3V3_REG"
+  	(power global)
+  	(pin_numbers
+  		(hide yes)
+  	)
+  	(pin_names
+  		(offset 0)
+  		(hide yes)
+  	)
+  	(exclude_from_sim no)
+  	(in_bom yes)
+  	(on_board yes)
+  	(in_pos_files yes)
+  	(duplicate_pin_numbers_are_jumpers no)
+  	(property "Reference" "#PWR"
+  		(at 0 -3.81 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Value" "+3V3_REG"
+  		(at 0 3.556 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Footprint" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Datasheet" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Description" "Power symbol creates a global label with name \"+3V3_REG\""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "ki_keywords" "global power"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(symbol "+3V3_REG_0_1"
+  		(polyline
+  			(pts
+  				(xy -0.762 1.27) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 2.54) (xy 0.762 1.27)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 0) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  	)
+  	(symbol "+3V3_REG_1_1"
+  		(pin power_in line
+  			(at 0 0 90)
+  			(length 0)
+  			(name ""
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "1"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  	)
+  	(embedded_fonts no)
+  )
+  (symbol "+3V3_SENS"
+  	(power global)
+  	(pin_numbers
+  		(hide yes)
+  	)
+  	(pin_names
+  		(offset 0)
+  		(hide yes)
+  	)
+  	(exclude_from_sim no)
+  	(in_bom yes)
+  	(on_board yes)
+  	(in_pos_files yes)
+  	(duplicate_pin_numbers_are_jumpers no)
+  	(property "Reference" "#PWR"
+  		(at 0 -3.81 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Value" "+3V3_SENS"
+  		(at 0 3.556 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Footprint" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Datasheet" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "ki_keywords" "global power"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(symbol "+3V3_SENS_0_1"
+  		(polyline
+  			(pts
+  				(xy -0.762 1.27) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 2.54) (xy 0.762 1.27)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 0) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  	)
+  	(symbol "+3V3_SENS_1_1"
+  		(pin power_in line
+  			(at 0 0 90)
+  			(length 0)
+  			(name ""
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "1"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  	)
+  	(embedded_fonts no)
+  )
+  (symbol "+5V_AUX"
+  	(power global)
+  	(pin_numbers
+  		(hide yes)
+  	)
+  	(pin_names
+  		(offset 0)
+  		(hide yes)
+  	)
+  	(exclude_from_sim no)
+  	(in_bom yes)
+  	(on_board yes)
+  	(in_pos_files yes)
+  	(duplicate_pin_numbers_are_jumpers no)
+  	(property "Reference" "#PWR"
+  		(at 0 -3.81 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Value" "+5V_AUX"
+  		(at 0 3.556 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Footprint" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Datasheet" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Description" "Power symbol creates a global label with name \"+5V_AUX\""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "ki_keywords" "global power"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(symbol "+5V_AUX_0_1"
+  		(polyline
+  			(pts
+  				(xy -0.762 1.27) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 2.54) (xy 0.762 1.27)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 0) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  	)
+  	(symbol "+5V_AUX_1_1"
+  		(pin power_in line
+  			(at 0 0 90)
+  			(length 0)
+  			(name ""
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "1"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  	)
+  	(embedded_fonts no)
+  )
+  (symbol "+5V_BUCK"
+  	(power global)
+  	(pin_numbers
+  		(hide yes)
+  	)
+  	(pin_names
+  		(offset 0)
+  		(hide yes)
+  	)
+  	(exclude_from_sim no)
+  	(in_bom yes)
+  	(on_board yes)
+  	(in_pos_files yes)
+  	(duplicate_pin_numbers_are_jumpers no)
+  	(property "Reference" "#PWR"
+  		(at 0 -3.81 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Value" "+5V_BUCK"
+  		(at 0 3.556 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Footprint" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Datasheet" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Description" "Power symbol creates a global label with name \"+5V_BUCK\""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "ki_keywords" "global power"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(symbol "+5V_BUCK_0_1"
+  		(polyline
+  			(pts
+  				(xy -0.762 1.27) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 2.54) (xy 0.762 1.27)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 0) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  	)
+  	(symbol "+5V_BUCK_1_1"
+  		(pin power_in line
+  			(at 0 0 90)
+  			(length 0)
+  			(name ""
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "1"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  	)
+  	(embedded_fonts no)
+  )
+  (symbol "+5V_SYS"
+  	(power global)
+  	(pin_numbers
+  		(hide yes)
+  	)
+  	(pin_names
+  		(offset 0)
+  		(hide yes)
+  	)
+  	(exclude_from_sim no)
+  	(in_bom yes)
+  	(on_board yes)
+  	(in_pos_files yes)
+  	(duplicate_pin_numbers_are_jumpers no)
+  	(property "Reference" "#PWR"
+  		(at 0 -3.81 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Value" "+5V_SYS"
+  		(at 0 3.556 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Footprint" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Datasheet" ""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "Description" "Power symbol creates a global label with name \"+5V_SYS\""
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "ki_keywords" "global power"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(symbol "+5V_SYS_0_1"
+  		(polyline
+  			(pts
+  				(xy -0.762 1.27) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 2.54) (xy 0.762 1.27)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0 0) (xy 0 2.54)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  	)
+  	(symbol "+5V_SYS_1_1"
+  		(pin power_in line
+  			(at 0 0 90)
+  			(length 0)
+  			(name ""
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "1"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  	)
+  	(embedded_fonts no)
+  )
+  (symbol "AO4407A"
+  	(pin_names
+  		(hide yes)
+  	)
+  	(exclude_from_sim no)
+  	(in_bom yes)
+  	(on_board yes)
+  	(in_pos_files yes)
+  	(duplicate_pin_numbers_are_jumpers no)
+  	(property "Reference" "Q"
+  		(at 5.08 1.905 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  			(justify left)
+  		)
+  	)
+  	(property "Value" "AO4407A"
+  		(at 5.08 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  			(justify left)
+  		)
+  	)
+  	(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+  		(at 5.08 -1.905 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  				(italic yes)
+  			)
+  			(justify left)
+  		)
+  	)
+  	(property "Datasheet" "https://www.aosmd.com/res/datasheets/AO4407A.pdf"
+  		(at 5.08 -3.81 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  			(justify left)
+  		)
+  	)
+  	(property "Description" "-12 A Id, -30 V Vds, P-Channel MOSFET, SOIC-8"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "ki_keywords" "P-Channel MOSFET"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
+  		(at 0 0 0)
+  		(show_name no)
+  		(do_not_autoplace no)
+  		(hide yes)
+  		(effects
+  			(font
+  				(size 1.27 1.27)
+  			)
+  		)
+  	)
+  	(symbol "AO4407A_0_1"
+  		(polyline
+  			(pts
+  				(xy 0.254 1.905) (xy 0.254 -1.905)
+  			)
+  			(stroke
+  				(width 0.254)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0.254 0) (xy -2.54 0)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0.762 2.286) (xy 0.762 1.27)
+  			)
+  			(stroke
+  				(width 0.254)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0.762 0.508) (xy 0.762 -0.508)
+  			)
+  			(stroke
+  				(width 0.254)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 0.762 -1.27) (xy 0.762 -2.286)
+  			)
+  			(stroke
+  				(width 0.254)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(circle
+  			(center 1.651 0)
+  			(radius 2.794)
+  			(stroke
+  				(width 0.254)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type outline)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 2.54 2.54) (xy 2.54 1.778)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(circle
+  			(center 2.54 1.778)
+  			(radius 0.254)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type outline)
+  			)
+  		)
+  		(circle
+  			(center 2.54 -1.778)
+  			(radius 0.254)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type outline)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 2.794 -0.508) (xy 2.921 -0.381) (xy 3.683 -0.381) (xy 3.81 -0.254)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  		(polyline
+  			(pts
+  				(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+  			)
+  			(stroke
+  				(width 0)
+  				(type default)
+  			)
+  			(fill
+  				(type none)
+  			)
+  		)
+  	)
+  	(symbol "AO4407A_1_1"
+  		(pin passive line
+  			(at 2.54 -5.08 90)
+  			(length 2.54)
+  			(name "S"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "1"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  		(pin passive line
+  			(at 2.54 -5.08 90)
+  			(length 2.54)
+  			(hide yes)
+  			(name "S"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "2"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  		(pin passive line
+  			(at 2.54 -5.08 90)
+  			(length 2.54)
+  			(hide yes)
+  			(name "S"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "3"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  		(pin passive line
+  			(at -5.08 0 0)
+  			(length 2.54)
+  			(name "G"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "4"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  		(pin passive line
+  			(at 2.54 5.08 270)
+  			(length 2.54)
+  			(name "D"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "5"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  		(pin passive line
+  			(at 2.54 5.08 270)
+  			(length 2.54)
+  			(hide yes)
+  			(name "D"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "6"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  		(pin passive line
+  			(at 2.54 5.08 270)
+  			(length 2.54)
+  			(hide yes)
+  			(name "D"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "7"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  		(pin passive line
+  			(at 2.54 5.08 270)
+  			(length 2.54)
+  			(hide yes)
+  			(name "D"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  			(number "8"
+  				(effects
+  					(font
+  						(size 1.27 1.27)
+  					)
+  				)
+  			)
+  		)
+  	)
+  	(embedded_fonts no)
+  )
+  (symbol "MAX6793TPSD2+"
+    (pin_names
+      (offset 1.016))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (duplicate_pin_numbers_are_jumpers no)
+    (property "Reference" "U" (at 0 17.7800 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Value" "MAX6793TPSD2+" (at 0 -20.3200 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/77cd318019851ad2614cf1fc9706fed1.pdf?productCode=C1354502" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Description" "Dual 150 mA LDO 3.3 V and 5 V, 5 V to 72 V input, power-fail comparator, 2.888 V reset, watchdog, TQFN-20" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_keywords" "dual LDO supervisor reset power-fail" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_fp_filters" "TQFN-20*5x5mm*P0.65mm*" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (symbol "MAX6793TPSD2+_0_1"
+      (rectangle (start -12.7000 -17.7800) (end 12.7000 15.2400)
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
+    (pin power_in line (at -15.24 12.7 0)
+      (length 2.54)
+      (name "IN" (effects (font (size 1.27 1.27))))
+      (number "17" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.24 12.7 0)
+      (length 2.54)
+      (hide yes)
+      (name "IN" (effects (font (size 1.27 1.27))))
+      (number "18" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 10.16 0)
+      (length 2.54)
+      (name "EN1" (effects (font (size 1.27 1.27))))
+      (number "20" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 7.62 0)
+      (length 2.54)
+      (name "EN2" (effects (font (size 1.27 1.27))))
+      (number "15" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 2.54 0)
+      (length 2.54)
+      (name "PFI" (effects (font (size 1.27 1.27))))
+      (number "16" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 0 0)
+      (length 2.54)
+      (name "SET1" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 -2.54 0)
+      (length 2.54)
+      (name "~{HOLD}" (effects (font (size 1.27 1.27))))
+      (number "12" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 -5.08 0)
+      (length 2.54)
+      (name "WDI" (effects (font (size 1.27 1.27))))
+      (number "11" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 -7.62 0)
+      (length 2.54)
+      (name "~{WD_DIS}" (effects (font (size 1.27 1.27))))
+      (number "9" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.24 -10.16 0)
+      (length 2.54)
+      (name "CSRT" (effects (font (size 1.27 1.27))))
+      (number "6" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.24 -12.7 0)
+      (length 2.54)
+      (name "CSWT" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+    (pin power_out line (at 15.24 12.7 180)
+      (length 2.54)
+      (name "OUT1" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 12.7 180)
+      (length 2.54)
+      (hide yes)
+      (name "OUT1" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin power_out line (at 15.24 7.62 180)
+      (length 2.54)
+      (name "OUT2" (effects (font (size 1.27 1.27))))
+      (number "13" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 7.62 180)
+      (length 2.54)
+      (hide yes)
+      (name "OUT2" (effects (font (size 1.27 1.27))))
+      (number "14" (effects (font (size 1.27 1.27))))
+    )
+    (pin open_collector line (at 15.24 2.54 180)
+      (length 2.54)
+      (name "~{PFO}" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin open_collector line (at 15.24 -2.54 180)
+      (length 2.54)
+      (name "~{RESET}" (effects (font (size 1.27 1.27))))
+      (number "8" (effects (font (size 1.27 1.27))))
+    )
+    (pin output line (at 15.24 -7.62 180)
+      (length 2.54)
+      (name "GATEP" (effects (font (size 1.27 1.27))))
+      (number "19" (effects (font (size 1.27 1.27))))
+    )
+    (pin no_connect line (at 15.24 -12.7 180)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "10" (effects (font (size 1.27 1.27))))
+    )
+    (pin power_in line (at -2.54 -20.32 90)
+      (length 2.54)
+      (name "GND" (effects (font (size 1.27 1.27))))
+      (number "7" (effects (font (size 1.27 1.27))))
+    )
+    (pin power_in line (at 2.54 -20.32 90)
+      (length 2.54)
+      (name "EP" (effects (font (size 1.27 1.27))))
+      (number "21" (effects (font (size 1.27 1.27))))
+    )
+    )
+    (embedded_fonts no)
+  )
+
+  (symbol "ER-OLED0.91-3W"
+    (pin_names
+      (offset 1.016))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (in_pos_files yes)
+    (duplicate_pin_numbers_are_jumpers no)
+    (property "Reference" "DISP" (at 0 20.3200 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Value" "ER-OLED0.91-3W" (at 0 -17.7800 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "little_daisies:Hirose_FH19SC-15S-0.5SH_ER-OLED0.91-3W" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "http://www.buydisplay.com/download/manual/ER-OLED0.91-3_Series_Datasheet.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "Description" "128x32 0.91 inch OLED panel, SSD1306, 4-wire SPI, 15-pin 0.5 mm FPC tail in a Hirose FH19SC-15S-0.5SH(09) connector" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (property "ki_keywords" "OLED display SSD1306 SPI FPC" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+    (symbol "ER-OLED0.91-3W_0_1"
+      (rectangle (start -12.7000 -15.2400) (end 12.7000 17.7800)
+        (stroke (width 0.254) (type default))
+        (fill (type background))
+      )
+    (pin power_in line (at -2.54 20.32 270)
+      (length 2.54)
+      (name "VDD" (effects (font (size 1.27 1.27))))
+      (number "7" (effects (font (size 1.27 1.27))))
+    )
+    (pin power_in line (at 2.54 20.32 270)
+      (length 2.54)
+      (name "VBAT" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 7.62 0)
+      (length 2.54)
+      (name "~{CS}" (effects (font (size 1.27 1.27))))
+      (number "8" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 5.08 0)
+      (length 2.54)
+      (name "SCLK" (effects (font (size 1.27 1.27))))
+      (number "11" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 2.54 0)
+      (length 2.54)
+      (name "SDIN" (effects (font (size 1.27 1.27))))
+      (number "12" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 0 0)
+      (length 2.54)
+      (name "D/~{C}" (effects (font (size 1.27 1.27))))
+      (number "10" (effects (font (size 1.27 1.27))))
+    )
+    (pin input line (at -15.24 -2.54 0)
+      (length 2.54)
+      (name "~{RES}" (effects (font (size 1.27 1.27))))
+      (number "9" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 10.16 180)
+      (length 2.54)
+      (name "C1P" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 7.62 180)
+      (length 2.54)
+      (name "C1N" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 5.08 180)
+      (length 2.54)
+      (name "C2P" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 2.54 180)
+      (length 2.54)
+      (name "C2N" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 -2.54 180)
+      (length 2.54)
+      (name "IREF" (effects (font (size 1.27 1.27))))
+      (number "13" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 -5.08 180)
+      (length 2.54)
+      (name "VCOMH" (effects (font (size 1.27 1.27))))
+      (number "14" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 -7.62 180)
+      (length 2.54)
+      (name "VCC" (effects (font (size 1.27 1.27))))
+      (number "15" (effects (font (size 1.27 1.27))))
+    )
+    (pin power_in line (at -2.54 -17.78 90)
+      (length 2.54)
+      (name "VSS" (effects (font (size 1.27 1.27))))
+      (number "6" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 2.54 -17.78 90)
+      (length 2.54)
+      (name "MP" (effects (font (size 1.27 1.27))))
+      (number "MP" (effects (font (size 1.27 1.27))))
+    )
+    )
+    (embedded_fonts no)
+  )
+)

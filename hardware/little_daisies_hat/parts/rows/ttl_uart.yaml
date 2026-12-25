@@ -1,0 +1,56 @@
+ttl_uart:
+  - refs: [U17]
+    function: UART level shifter 3.3 V to 5 V
+    mpn: TXS0102DCUR
+    manufacturer: Texas Instruments
+    package: VSSOP-8
+    footprint: Package_SO:VSSOP-8_2.3x2mm_P0.5mm
+    card: "TXS0102DCUR"
+    pins: {"1": TTL_RX_5V, "2": GND, "3": +3V3, "4": TTL_RX, "5": TTL_TX, "6": TTL_OE, "7": +5V, "8": TTL_TX_5V}
+    origin: chosen
+  - refs: [C46]
+    function: VCCA decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +3V3, "2": GND}
+    origin: chosen
+  - refs: [C52]
+    function: VCCB decoupling
+    family: capacitor-ceramic
+    value: 100nF
+    mpn: CL05B104KO5NNNC
+    manufacturer: Samsung Electro-Mechanics
+    rating: {voltage: 16}
+    source: "ROMER purchase list, feeder 3: \"Capacitor MLCC 100nF 16V 0402\""
+    package: "0402"
+    footprint: Capacitor_SMD:C_0402_1005Metric
+    pins: {"1": +5V, "2": GND}
+    origin: chosen
+  - refs: [R56]
+    function: OE pull-up to VCCA
+    family: resistor
+    value: "10k"
+    mpn: PS03W4F1002T5E
+    rating: {power: 0.25}
+    source: "ROMER purchase list, feeder 13: \"Resistor 10k Ohm 1/4W 0603\""
+    package: "0603"
+    footprint: Resistor_SMD:R_0603_1608Metric
+    pins: {"1": +3V3, "2": TTL_OE}
+    origin: chosen
+    note: "enabled during supply ramps; TI asks for a pull-down only to keep the ports Hi-Z then"
+  - refs: [J25]
+    function: 5 V UART connector
+    mpn: SM04B-GHS-TB
+    manufacturer: JST
+    package: JST_GH_SM04B-GHS-TB
+    footprint: Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal
+    card: "SM04B-GHS-TB"
+    pins: {"1": +5V, "2": TTL_TX_5V, "3": TTL_RX_5V, "4": GND, "MP": GND}
+    origin: chosen
+    note: "1.0 A per contact; +5V has no current limit of its own at this connector"
