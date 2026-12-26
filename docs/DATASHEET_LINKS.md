@@ -1,3 +1,5 @@
+> **This page describes the old board v3.1. Do not build it and do not order its files.** The current board is [little daisies HAT v4](../hardware/little_daisies_hat/README.md). The pin map and the connectors are different.
+
 # Official Datasheet & Supplier Links (`esp_custom` v3)
 
 | RefDes | Component | Manufacturer | Official Datasheet / Product Page |

@@ -3,6 +3,19 @@
 A robot controller board that sits on a Raspberry Pi 4B. It drives motors, talks to CAN, RS-485 and serial devices, and measures position, current and battery voltage.
 Two microcontrollers share the work: an ESP32-S3 for motion and Wi-Fi, and an RP2040 for communication and sensors.
 
+![The finished board](docs/images/board_angle_top.jpg)
+
+*Computer picture of revision A. The display, the RGB LEDs, the coil, the fuses, U10 and U13 are simple stand-in shapes.*
+
+**New here? Read [docs/how_it_works.md](docs/how_it_works.md) first.** It explains the whole board with pictures.
+
+| Status on 2026-12-26 | |
+| --- | --- |
+| Schematic, layout, independent review | finished, rule check without errors |
+| Order files | revision A, frozen: see [docs/ordering.md](docs/ordering.md) |
+| First real board | not built yet |
+| Firmware | not written yet |
+
 This is a new design. The old board (v3.1) is in the folders above this one. Its pin map is **not** valid here: see `docs/differences_v3_to_v4.md`.
 
 ## What the board does
@@ -25,6 +38,14 @@ This is a new design. The old board (v3.1) is in the folders above this one. Its
 | Raspberry Pi link: UART, SPI, I2C, interrupt, resets, programming of the RP2040 | RP2040 | J13, bottom side |
 | USB-C of the ESP32-S3 | native USB | J1 |
 | 12 V output and 5 V output | - | J28, J32 JST-XH |
+
+## Where things are
+
+![Top side with names](docs/images/map_top.png)
+
+![Bottom side with names](docs/images/map_bottom.png)
+
+Without names: [top](docs/images/board_top.jpg), [bottom](docs/images/board_bottom.jpg), [bottom from the side](docs/images/board_angle_bottom.jpg). The four copper layers: [top](docs/review/traces_1_top.png), [ground](docs/review/traces_2_ground.png), [supplies](docs/review/traces_3_power.png), [bottom](docs/review/traces_4_bottom.png).
 
 ## Block overview
 
@@ -70,6 +91,7 @@ With USB plugged in, the logic takes its supply from USB, not from the 12 V inpu
 
 For users and firmware writers:
 
+- `docs/how_it_works.md`: the whole board explained, from the 12 V plug to the turning motor.
 - `docs/pinout.md`: all connectors, GPIO tables, buses, switches, LEDs, test points.
 - `docs/firmware_notes.md`: what the firmware must do and must not do.
 - `docs/first_power.md`: how to switch on a new board for the first time.
@@ -84,7 +106,8 @@ For the design:
 - `parts.yaml`: every part with value, order number and the reason for it.
 - `parts/cards/`: one card per part with facts from its datasheet and the page numbers.
 - `parts/symbols.yaml`: symbol and net of every pin.
-- `docs/review/`: pictures of the placement and a PDF of the schematic. They can be older than the KiCad files.
+- `docs/images/`: pictures of the board for these documents.
+- `docs/review/`: copper pictures, the PDF of the schematic and the points of the final review. `docs/review/wip/` and the floorplan pictures show earlier states of the work.
 - `docs/ordering.md`: how to order: which file goes to JLCPCB and which to ROMER, and the settings.
 - `release/A/`: the released files of revision A. `romer_assembly/`: the files for ROMER, with the script that makes them.
 - `.pcb-rules/project.yaml`: board class, manufacturer, supplies, mechanical limits.

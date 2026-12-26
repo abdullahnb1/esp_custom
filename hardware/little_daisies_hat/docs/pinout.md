@@ -6,7 +6,9 @@ The pin numbers and the net names come from the schematic netlist, not from the 
 - Reference numbers (J1, U3, SW4, ...) are the ones on the schematic and on the board.
 - "Out" means the board drives the pin or supplies it. "In" means the board receives. In the GPIO tables the direction is seen from that MCU.
 - All logic is 3.3 V unless the table says something else. The MCU pins do not accept 5 V.
-- Firmware rules are in `firmware_notes.md`.
+- Firmware rules are in `firmware_notes.md`. What the parts do is explained in `how_it_works.md`.
+
+![Top side with names](images/map_top.png)
 
 **Names of the serial lines.** A net has one name, but it has two ends. Read the names like this:
 

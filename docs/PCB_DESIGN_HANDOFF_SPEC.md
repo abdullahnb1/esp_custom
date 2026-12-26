@@ -1,3 +1,5 @@
+> **This page describes the old board v3.1. Do not build it and do not order its files.** The current board is [little daisies HAT v4](../hardware/little_daisies_hat/README.md). The pin map and the connectors are different.
+
 # Little Daisies Robotics HAT (`esp_custom` v3.1) — Hardware Design & Handoff Specification
 
 > **Audience:** PCB Design & Hardware Engineer taking over layout, schematic refinement, or revision work on the **Little Daisies Robotics HAT (`esp_custom`)**.

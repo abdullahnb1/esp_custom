@@ -1,3 +1,5 @@
+> **This page describes the old board v3.1. Do not build it and do not order its files.** The current board is [little daisies HAT v4](../hardware/little_daisies_hat/README.md). The pin map and the connectors are different.
+
 # JLCPCB Low-Cost Ordering & ROMER Assembly Guide (`esp_custom` v3)
 
 Step-by-step instructions to manufacture the **Little Daisies Dual-MCU Robotics HAT v3 (`85.0 × 56.0 mm`, 4-layer, double-sided)** on **JLCPCB's lowest-cost standard 4-layer tier (ZERO extra drill/trace fees)** and assemble it using **ROMER's in-house SMT feeders** plus the verified Excel purchase list.

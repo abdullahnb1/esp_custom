@@ -1,3 +1,5 @@
+> **This page describes the old board v3.1. Do not build it and do not order its files.** The current board is [little daisies HAT v4](../hardware/little_daisies_hat/README.md). The pin map and the connectors are different.
+
 # Little Daisies Dual-MCU Robotics HAT v3 — Component Specifications
 
 Detailed specifications for all active ICs, display, power rails, and connectors in **v3 (ROMER Edition)**. For full supplier stock, MPNs, and pricing, see [`../manufacturing/purchase_list.xlsx`](../manufacturing/purchase_list.xlsx).
